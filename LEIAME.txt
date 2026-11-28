@@ -259,3 +259,6 @@ v42 - AVALIACAO GUIADA SO NOS PLANOS PROFISSIONAL E ESCOLA
 - Quem usa o app sem licenca (gratis) continua vendo so Letras, Leitura e Numeros (1 aluno).
 - Texto da tela de relatorio sem mencao a Netlify/Claude.
 - Para mudar quais telas sao so dos planos maiores: lista PRO_V em src/24-licenca.js (e rode node build.js). Cache v42.
+
+v43 - ASSINATURA MENSAL
+- A venda passa a ser por assinatura mensal (Kiwify/Hotmart). O Worker libera na compra aprovada ou renovada e trava em cancelamento, atraso, reembolso ou chargeback. O app confere a cada 3 dias. Textos do app sem "pagamento unico". Cache v43.

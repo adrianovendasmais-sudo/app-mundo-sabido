@@ -3318,7 +3318,7 @@ screens.premium=(m,arg)=>{
   <div class="panel"><h3>Para continuar, peça a um adulto</h3>
   <p>A versão gratuita tem os mundos das Letras, da Leitura e dos Números. A versão completa libera:</p>
   <p>• <b>todos os mundos</b> (Relógios, Dinheiro, Cores e formas, Mente, Quebra-cabeças e Inglês com histórias)<br>• relatório do aluno, metas e projetos<br>• nos planos <b>Profissional</b> e <b>Escola</b>: avaliação guiada, relatório da turma e painel da escola</p>
-  <p><b>Pagamento único</b>, sem mensalidade. Há planos para 1 criança (2 aparelhos), até 2 crianças (3 aparelhos), Profissional (alunos ilimitados, 2 aparelhos) e Escola (alunos ilimitados, 20 aparelhos).</p>
+  <p><b>Assinatura mensal</b>, cancele quando quiser. Há planos para 1 criança (2 aparelhos), até 2 crianças (3 aparelhos), Profissional (alunos ilimitados, 2 aparelhos) e Escola (alunos ilimitados, 20 aparelhos).</p>
   ${buy?`<div class="row">${buy}</div>`:''}</div>
   <div class="panel"><h3>Já comprei</h3>
   <p>Digite o <b>mesmo e-mail usado na compra</b> para liberar neste aparelho.</p>
@@ -3349,10 +3349,10 @@ function licPanelHTML(){
    ?`<div class="panel"><h3>Versão completa</h3><p>✅ Ativa neste aparelho${S.lic&&S.lic.email?' ('+esc(maskMail(S.lic.email))+')':''}.${S.lic&&PLANO_NOME[S.lic.plano]?' Plano: '+esc(PLANO_NOME[S.lic.plano])+'.':''}</p><div class="row"><button class="chip" data-act="licOff">Desativar neste aparelho</button></div></div>`
    :`<div class="panel"><h3>Versão completa</h3><p>Você está na versão gratuita (Letras, Leitura e Números, 1 aluno).</p><div class="row"><button class="btn primary" data-go="premium">Ver a versão completa</button></div></div>`;
 }
-/* confere de vez em quando se a compra continua válida (reembolso trava de novo). Sem internet, nada muda. */
+/* confere a cada 3 dias se a assinatura continua ativa (cancelamento, atraso ou reembolso travam de novo). Sem internet, nada muda. */
 async function licBoot(){
   if(!licOn()||!S.lic||!S.lic.ok||!S.lic.email)return;
-  if(Date.now()-(S.lic.chk||0)<7*864e5)return;
+  if(Date.now()-(S.lic.chk||0)<3*864e5)return;
   try{
     const j=await licCall('/checar',S.lic.email);
     if(j&&j.ok){S.lic.chk=Date.now();if(j.plano){S.lic.plano=j.plano;S.lic.perfis=+j.perfis||0;}save();}
