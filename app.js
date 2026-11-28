@@ -18,9 +18,14 @@ const praise=()=>PRAISE[rand(PRAISE.length)];
 /* ========== progresso salvo ========== */
 const KEY='ferias-sabidas-v1';
 const PRIV_V=3;                /* suba este número se o uso dos dados mudar: o aviso inicial volta a aparecer */
-const LIC_URL='';              /* endereço do Worker de licença (veja worker/LEIAME.md). Vazio = app 100% liberado, sem venda. */
+const LIC_URL='https://mundo-licenca.adriano-vendasmais.workers.dev';              /* endereço do Worker de licença (veja worker/LEIAME.md). Vazio = app 100% liberado, sem venda. */
 const BUY_HOTMART='';          /* link de compra no Hotmart */
-const BUY_KIWIFY='';           /* link de compra na Kiwify */
+const BUY_KIWIFY=[           /* links de compra na Kiwify, um por plano */
+  {k:'familia1',nome:'Família 1 criança',preco:'R$ 9,90/mês',url:'https://pay.kiwify.com.br/d0Jzc7K'},
+  {k:'familia2',nome:'Família até 2 crianças',preco:'R$ 14,90/mês',url:'https://pay.kiwify.com.br/usJmX67'},
+  {k:'pro',nome:'Profissional',preco:'R$ 49,90/mês',url:'https://pay.kiwify.com.br/DeJeY34'},
+  {k:'escola',nome:'Escola',preco:'R$ 149,90/mês',url:'https://pay.kiwify.com.br/uMbySQH'}
+];
 const PRIV_CONTACT='';         /* nome e e-mail do responsável pelo app (preencher antes de divulgar) */
 /* Preferências ficam em cada aluno (P.prefs) e são lidas por S.rate, S.sound, S.fx... (propriedades não enumeráveis).
    Estrelas, rodadas, dia e tema também ficam no aluno. S guarda só a lista de alunos e o aluno atual. */
@@ -3294,6 +3299,7 @@ async function licCall(path,email){
   }finally{clearTimeout(tm);}
 }
 const maskMail=e=>{const p=String(e||'').split('@');return p.length<2?'':p[0].slice(0,2)+'***@'+p[1];};
+const buyKiwify=(only)=>BUY_KIWIFY.filter(x=>!only||only.includes(x.k)).map(x=>`<a class="btn primary" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nome)} · ${esc(x.preco)}</a>`).join('');
 screens.premium=(m,arg)=>{
   const why=arg&&arg.why;
   if(why==='plano'){
@@ -3301,7 +3307,7 @@ screens.premium=(m,arg)=>{
     <div class="panel"><h3>Este recurso não está no seu plano</h3>
     <p>A <b>avaliação guiada</b>, o <b>relatório da turma</b> e o <b>painel da escola</b> fazem parte dos planos <b>Profissional</b> e <b>Escola</b>. O seu plano${S.lic&&PLANO_NOME[S.lic.plano]?' ('+esc(PLANO_NOME[S.lic.plano])+')':''} inclui todos os mundos de atividades, o relatório do aluno, as metas e os projetos.</p>
     <p>Para usar a avaliação guiada, adquira o plano Profissional ou o plano Escola${PRIV_CONTACT?' ou fale com o suporte: '+esc(PRIV_CONTACT):''}.</p>
-    <div class="row">${BUY_HOTMART?`<a class="btn primary" href="${esc(BUY_HOTMART)}" target="_blank" rel="noopener">Ver planos no Hotmart</a>`:''}${BUY_KIWIFY?`<a class="btn primary" href="${esc(BUY_KIWIFY)}" target="_blank" rel="noopener">Ver planos na Kiwify</a>`:''}</div></div>`;
+    <div class="row">${BUY_HOTMART?`<a class="btn primary" href="${esc(BUY_HOTMART)}" target="_blank" rel="noopener">Ver planos no Hotmart</a>`:''}${buyKiwify(['pro','escola'])}</div></div>`;
     return;
   }
   if(licensed()&&!why)return go('home',undefined,{replace:true});
@@ -3313,7 +3319,7 @@ screens.premium=(m,arg)=>{
     ${licensed()?'':'<div class="row"><button class="btn primary" data-go="premium">Ver a versão completa</button></div>'}</div>`;
     return;
   }
-  const buy=(BUY_HOTMART?`<a class="btn primary" href="${esc(BUY_HOTMART)}" target="_blank" rel="noopener">Comprar pelo Hotmart</a>`:'')+(BUY_KIWIFY?`<a class="btn primary" href="${esc(BUY_KIWIFY)}" target="_blank" rel="noopener">Comprar pela Kiwify</a>`:'');
+  const buy=(BUY_HOTMART?`<a class="btn primary" href="${esc(BUY_HOTMART)}" target="_blank" rel="noopener">Comprar pelo Hotmart</a>`:'')+buyKiwify();
   m.innerHTML=`${backBtn('home')}<h2 class="mtitle" style="--c:var(--c-letras)">Versão completa</h2>
   <div class="panel"><h3>Para continuar, peça a um adulto</h3>
   <p>A versão gratuita tem os mundos das Letras, da Leitura e dos Números. A versão completa libera:</p>
