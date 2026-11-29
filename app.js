@@ -3267,7 +3267,7 @@ const PRO_PLANOS=['pro','escola'];
 const proOk=()=>!licOn()||(licensed()&&(!S.lic||!S.lic.plano||PRO_PLANOS.indexOf(S.lic.plano)>=0));
 const proLock=()=>licOn()&&!proOk()?' 🔒':'';
 const licOn=()=>!!LIC_URL;
-const licensed=()=>!licOn()||!!(S.lic&&S.lic.ok);
+const licensed=()=>!licOn()||!!(S.lic&&S.lic.ok&&(!S.lic.exp||S.lic.exp>Date.now()));
 const FREE_PERFIS=1;
 const PLANO_NOME={familia1:'Família (1 criança)',familia2:'Família (até 2 crianças)',pro:'Profissional',escola:'Escola'};
 function perfisMax(){if(!licOn())return 0;if(licensed())return +(S.lic&&S.lic.perfis)||0;return FREE_PERFIS;}
@@ -3291,10 +3291,10 @@ function devId(){
   if(!S.dev){S.dev='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);save();}
   return S.dev;
 }
-async function licCall(path,email){
+async function licCall(path,email,extra){
   const ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=setTimeout(()=>{try{ctl&&ctl.abort();}catch(e){}},12000);
   try{
-    const r=await fetch(LIC_URL.replace(/\/+$/,'')+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,dev:devId()}),signal:ctl?ctl.signal:undefined});
+    const r=await fetch(LIC_URL.replace(/\/+$/,'')+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({email:email,dev:devId()},extra||{})),signal:ctl?ctl.signal:undefined});
     return await r.json();
   }finally{clearTimeout(tm);}
 }
@@ -3332,7 +3332,15 @@ screens.premium=(m,arg)=>{
   <input id="lic-email" class="inp" type="email" inputmode="email" autocomplete="email" maxlength="120" value="${esc(S.licMail||'')}">
   <div class="row"><button class="btn primary" data-act="licGo">Liberar versão completa</button></div>
   <p id="licMsg" role="status" aria-live="polite"></p>
-  <p><small>O e-mail é enviado apenas para conferir a compra. Os dados dos alunos continuam somente neste aparelho.</small></p></div>`;
+  <p><small>O e-mail é enviado apenas para conferir a compra. Os dados dos alunos continuam somente neste aparelho.</small></p></div>
+  <div class="panel"><h3>Tenho um cupom</h3>
+  <p>Se você recebeu um código de cupom, digite o código e o seu e-mail para liberar a versão completa até a data de validade do cupom.</p>
+  <label class="fl" for="cup-code">Código do cupom</label>
+  <input id="cup-code" class="inp" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="20" placeholder="MUNDO-XXXXXX">
+  <label class="fl" for="cup-email">Seu e-mail</label>
+  <input id="cup-email" class="inp" type="email" inputmode="email" autocomplete="email" maxlength="120" value="${esc(S.licMail||'')}">
+  <div class="row"><button class="btn primary" data-act="licCupom">Usar cupom</button></div>
+  <p id="cupMsg" role="status" aria-live="polite"></p></div>`;
   S.licBack=arg&&arg.from||null;
 };
 actions.licGo=async b=>{
@@ -3344,7 +3352,21 @@ actions.licGo=async b=>{
   if(b)b.disabled=false;
   if(!j){if(msg)msg.textContent='Não consegui conferir agora. Veja se há internet e tente de novo.';return;}
   if(!j.ok){if(msg)msg.textContent=j.msg||'Não encontramos uma compra aprovada com esse e-mail.';return;}
-  S.lic={ok:1,email:email,at:Date.now(),chk:Date.now(),plano:j.plano||'',perfis:+j.perfis||0};S.licMail=email;save();
+  S.lic={ok:1,email:email,at:Date.now(),chk:Date.now(),plano:j.plano||'',perfis:+j.perfis||0,exp:+j.exp||0};S.licMail=email;save();
+  const from=S.licBack;S.licBack=null;
+  go(from&&from.name!=='premium'?from.name:'home',from&&from.name!=='premium'?from.arg:undefined,{replace:true});
+};
+actions.licCupom=async b=>{
+  const ci=$('#cup-code'),ei=$('#cup-email'),msg=$('#cupMsg'),cod=(ci?ci.value:'').trim(),email=(ei?ei.value:'').trim().toLowerCase();
+  if(cod.replace(/[^A-Za-z0-9]/g,'').length<6){if(msg)msg.textContent='Digite o código do cupom.';return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){if(msg)msg.textContent='Digite um e-mail válido.';return;}
+  if(b)b.disabled=true;if(msg)msg.textContent='Conferindo o cupom…';
+  let j=null;
+  try{j=await licCall('/cupom',email,{codigo:cod});}catch(e){j=null;}
+  if(b)b.disabled=false;
+  if(!j){if(msg)msg.textContent='Não consegui conferir agora. Veja se há internet e tente de novo.';return;}
+  if(!j.ok){if(msg)msg.textContent=j.msg||'Cupom inválido.';return;}
+  S.lic={ok:1,email:email,at:Date.now(),chk:Date.now(),plano:j.plano||'',perfis:+j.perfis||0,exp:+j.exp||0};S.licMail=email;save();
   const from=S.licBack;S.licBack=null;
   go(from&&from.name!=='premium'?from.name:'home',from&&from.name!=='premium'?from.arg:undefined,{replace:true});
 };
@@ -3352,16 +3374,17 @@ actions.licOff=()=>{delete S.lic;save();render();};
 function licPanelHTML(){
   if(!licOn())return '';
   return licensed()
-   ?`<div class="panel"><h3>Versão completa</h3><p>✅ Ativa neste aparelho${S.lic&&S.lic.email?' ('+esc(maskMail(S.lic.email))+')':''}.${S.lic&&PLANO_NOME[S.lic.plano]?' Plano: '+esc(PLANO_NOME[S.lic.plano])+'.':''}</p><div class="row"><button class="chip" data-act="licOff">Desativar neste aparelho</button></div></div>`
+   ?`<div class="panel"><h3>Versão completa</h3><p>✅ Ativa neste aparelho${S.lic&&S.lic.email?' ('+esc(maskMail(S.lic.email))+')':''}.${S.lic&&PLANO_NOME[S.lic.plano]?' Plano: '+esc(PLANO_NOME[S.lic.plano])+'.':''}${S.lic&&S.lic.exp?' Cupom válido até '+esc(new Date(S.lic.exp).toLocaleDateString('pt-BR'))+'.':''}</p><div class="row"><button class="chip" data-act="licOff">Desativar neste aparelho</button></div></div>`
    :`<div class="panel"><h3>Versão completa</h3><p>Você está na versão gratuita (Letras, Leitura e Números, 1 aluno).</p><div class="row"><button class="btn primary" data-go="premium">Ver a versão completa</button></div></div>`;
 }
 /* confere a cada 3 dias se a assinatura continua ativa (cancelamento, atraso ou reembolso travam de novo). Sem internet, nada muda. */
 async function licBoot(){
   if(!licOn()||!S.lic||!S.lic.ok||!S.lic.email)return;
+  if(S.lic.exp&&S.lic.exp<=Date.now()){delete S.lic;save();render();return;}
   if(Date.now()-(S.lic.chk||0)<3*864e5)return;
   try{
     const j=await licCall('/checar',S.lic.email);
-    if(j&&j.ok){S.lic.chk=Date.now();if(j.plano){S.lic.plano=j.plano;S.lic.perfis=+j.perfis||0;}save();}
+    if(j&&j.ok){S.lic.chk=Date.now();if(j.plano){S.lic.plano=j.plano;S.lic.perfis=+j.perfis||0;}S.lic.exp=+j.exp||0;save();}
     else if(j&&j.revoked){delete S.lic;save();render();}
   }catch(e){}
 }
