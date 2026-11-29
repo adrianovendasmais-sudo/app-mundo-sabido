@@ -2,22 +2,175 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mundo das Descobertas · app educativo para crianças de 4 a 12 anos</title>
+<meta name="description" content="Letras, números, leitura, inglês e quebra-cabeças com a Capi como guia. Sem anúncios, com áudio, direto no celular. Teste grátis.">
 <meta name="theme-color" content="#3B5BDB">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Descobertas">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
-<title>Mundo das Descobertas</title>
-<link rel="preload" href="fonts/nunito-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mundo das Descobertas">
+<meta property="og:description" content="Aprender brincando, de 4 a 12 anos. Sem anúncios, com áudio. Teste grátis.">
+<meta property="og:image" content="https://app-mundo-sabido.pages.dev/vendas/compartilhar.jpg">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="../icon-192.png">
+<style>
+@font-face{font-family:F;font-weight:700;font-display:swap;src:url(../fonts/fredoka-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:N;font-weight:600;font-display:swap;src:url(../fonts/nunito-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:N;font-weight:800;font-display:swap;src:url(../fonts/nunito-latin-800-normal.woff2) format('woff2')}
+:root{--sky:#6EC1FF;--sky2:#B9E5FF;--blue:#2F6FD6;--navy:#1F3F8F;--ink:#1B2447;--muted:#4A5A8A;--sun:#FFD43B;--green:#5DB82B;--bg:#F4F9FF;--card:#fff;--line:#D4E3F7;--soft:#EAF5FF}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:600 17px/1.55 N,system-ui,sans-serif;color:var(--ink);background:var(--bg);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+img{max-width:100%}
+a{color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:F,N,sans-serif;font-weight:700;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(1.7rem,4.5vw,2.4rem);color:var(--navy);margin-bottom:10px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:62ch}
+section{padding:46px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.top b{font:700 1.25rem F;color:var(--navy)}
+.top a{font-weight:800;text-decoration:none;color:var(--blue);padding:10px 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 26px;border-radius:30px;font:800 1.05rem N;text-decoration:none;background:var(--blue);color:#fff;box-shadow:0 5px 0 #1b4aa0;border:0;cursor:pointer;text-align:center}
+.btn:hover{filter:brightness(1.06)}.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn.alt{background:#fff;color:var(--navy);box-shadow:0 5px 0 rgba(31,77,176,.25);border:2px solid var(--line)}
+.btn.wide{width:100%}
+.hero{background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 60%,var(--bg) 100%);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));position:relative;overflow:hidden}
+.sun{position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#FFE98A 0,var(--sun) 55%,rgba(255,212,59,0) 70%)}
+.hero .wrap{position:relative;padding-bottom:0}.herogrid{display:grid;grid-template-columns:1.2fr .8fr;gap:10px;align-items:end}
+.hero h1{font-size:clamp(2.3rem,7vw,3.9rem);color:#fff;text-shadow:0 4px 0 var(--blue),0 8px 18px rgba(20,60,140,.3);margin:18px 0 12px}
+.hero h1 span{color:var(--sun)}
+.hero p.sub{font-size:1.2rem;color:var(--navy);font-weight:800;max-width:30ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 8px}
+.hero small{display:block;color:var(--navy);font-weight:800;margin-bottom:26px}
+.hero img.capy{width:100%;max-width:340px;justify-self:center;align-self:end;display:block}
+.video{background:#0e1b3d;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(20,40,100,.25)}
+.video video{display:block;width:100%;height:auto}
+.grid{display:grid;gap:16px}
+.g6{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 5px 0 rgba(31,77,176,.12)}
+.mundo{text-align:center;padding:16px 10px}.mundo img{height:64px;object-fit:contain;margin-bottom:8px}.mundo b{font:800 1rem N;color:var(--navy);display:block}
+.mundo span{font-size:.88rem;color:var(--muted);font-weight:600}
+.card h3{font-size:1.3rem;color:var(--navy);margin-bottom:8px}
+.card p{color:var(--muted)}
+.steps{counter-reset:s;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.step{counter-increment:s;position:relative;padding-left:62px}
+.step:before{content:counter(s);position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:var(--sun);color:var(--navy);font:700 1.5rem/46px F;text-align:center}
+.step b{display:block;font:700 1.2rem F;color:var(--navy)}
+.plan{display:flex;flex-direction:column;gap:10px}
+.plan h3{font-size:1.25rem}
+.price{font:700 2.4rem/1 F;color:var(--blue)}.price small{font:800 .95rem N;color:var(--muted)}
+.plan ul{padding-left:20px;color:var(--ink);flex:1}.plan li{margin:5px 0}
+.plan .tag{align-self:flex-start;background:var(--soft);color:var(--navy);font:800 .8rem N;padding:4px 12px;border-radius:20px}
+.plan.pro{border-color:var(--blue)}
+.note{margin-top:14px;color:var(--muted);font-size:.95rem;text-align:center}
+details{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:0 18px;margin:10px 0}
+summary{cursor:pointer;font:800 1.05rem N;color:var(--navy);padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";font:700 1.4rem F;color:var(--blue)}details[open] summary:after{content:"–"}
+details p{padding:0 0 16px;color:var(--muted)}
+.final{background:linear-gradient(180deg,var(--sky2),var(--sky));border-radius:28px;padding:34px 22px;text-align:center;color:var(--navy)}
+.final h2{color:var(--navy)}.final .cta{justify-content:center}
+footer{padding:30px 0 40px;color:var(--muted);font-size:.92rem;text-align:center}
+@media (max-width:720px){.herogrid{grid-template-columns:1fr}.hero img.capy{max-width:230px;order:2}.sun{width:190px;height:190px}section{padding:36px 0}.btn{width:100%}.top .btn{width:auto}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="sun" aria-hidden="true"></div><div class="wrap" style="display:block"><div class="top"><b>Mundo das Descobertas</b><a href="https://app-mundo-sabido.pages.dev">Abrir o app</a></div><div class="herogrid">
+ <div>
+  <h1>Aprender <span>brincando</span>, de verdade</h1>
+  <p class="sub">Letras, números, leitura e inglês para crianças de 4 a 12 anos, com a Capi como guia.</p>
+  <div class="cta"><a class="btn" href="https://app-mundo-sabido.pages.dev">Experimentar grátis</a><a class="btn alt" href="#planos">Ver planos</a></div>
+  <small>Sem anúncios · Com áudio · Funciona no celular, sem instalar nada</small>
+ </div>
+ <img class="capy" src="capy.png" alt="Capi, a capivara mascote do Mundo das Descobertas, com chapéu de formatura e um livro">
+</div></div></div>
 
-<div id="app"></div>
-<noscript><p style="padding:24px">Ative o JavaScript para usar o aplicativo.</p></noscript>
+<main class="wrap">
+<section aria-labelledby="t-video">
+ <h2 id="t-video">Veja o app em 40 segundos</h2>
+ <p class="lead" style="margin-bottom:18px">Atividades curtas, com voz, estrelas e comemorações. A criança aprende no ritmo dela, e o adulto acompanha.</p>
+ <div class="video"><video controls preload="metadata" poster="poster.jpg" playsinline><source src="apresentacao.mp4" type="video/mp4">Seu navegador não conseguiu abrir o vídeo.</video></div>
+</section>
 
-<script src="app.js"></script>
-<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<section aria-labelledby="t-mundos">
+ <h2 id="t-mundos">Um mundo de descobertas em cada toque</h2>
+ <p class="lead" style="margin-bottom:20px">Os 3 primeiros mundos são grátis. Os demais fazem parte da versão completa.</p>
+ <div class="grid g6">
+  <div class="card mundo"><img src="abc.png" alt=""><b>Letras</b><span>grátis</span></div>
+  <div class="card mundo"><img src="n123.png" alt=""><b>Números</b><span>grátis</span></div>
+  <div class="card mundo"><img src="book.png" alt=""><b>Leitura</b><span>grátis</span></div>
+  <div class="card mundo"><img src="puz.png" alt=""><b>Quebra-cabeças</b><span>versão completa</span></div>
+  <div class="card mundo"><img src="flag.png" alt=""><b>Inglês</b><span>versão completa</span></div>
+  <div class="card mundo"><img src="bulb.png" alt=""><b>Mente</b><span>versão completa</span></div>
+ </div>
+ <p class="note" style="text-align:left">A versão completa inclui também Relógios, Dinheiro, Cores e formas, relatório do aluno, metas e projetos.</p>
+</section>
+
+<section aria-labelledby="t-quem">
+ <h2 id="t-quem">Para quem é</h2>
+ <div class="grid g3" style="margin-top:16px">
+  <div class="card"><h3>👨‍👩‍👧 Famílias</h3><p>Atividades para treinar no dia a dia ou nas férias, com o progresso da criança e metas semanais. Planos para 1 ou 2 crianças.</p></div>
+  <div class="card"><h3>👩‍🏫 Professoras e psicopedagogas</h3><p>Avaliação guiada por faixa etária, registro do profissional e relatório para imprimir. Alunos ilimitados no plano Profissional.</p></div>
+  <div class="card"><h3>🏫 Escolas</h3><p>Relatório da turma e painel da escola, com até 20 aparelhos incluídos no plano.</p></div>
+ </div>
+</section>
+
+<section aria-labelledby="t-como">
+ <h2 id="t-como">Como funciona</h2>
+ <div class="steps" style="margin-top:16px">
+  <div class="step"><b>Abra o link</b>Sem baixar na loja de aplicativos. Dá para deixar como ícone na tela inicial.</div>
+  <div class="step"><b>Teste grátis</b>Os mundos de Letras, Leitura e Números já funcionam, para 1 aluno.</div>
+  <div class="step"><b>Libere tudo</b>Assine e digite o mesmo e-mail da compra no app. O acesso libera na hora.</div>
+ </div>
+</section>
+
+<section id="planos" aria-labelledby="t-planos">
+ <h2 id="t-planos">Escolha o plano ideal</h2>
+ <p class="lead" style="margin-bottom:20px">Assinatura mensal. Cancele quando quiser.</p>
+ <div class="grid g4">
+  <div class="card plan"><span class="tag">1 criança</span><h3>Família 1 criança</h3><div class="price">R$ 9,90<small> /mês</small></div>
+   <ul><li>Todos os mundos de atividades</li><li>1 aluno</li><li>2 aparelhos</li><li>Relatório, metas e projetos</li></ul>
+   <a class="btn wide" href="https://pay.kiwify.com.br/d0Jzc7K" target="_blank" rel="noopener">Assinar</a></div>
+  <div class="card plan"><span class="tag">2 crianças</span><h3>Família até 2 crianças</h3><div class="price">R$ 14,90<small> /mês</small></div>
+   <ul><li>Todos os mundos de atividades</li><li>2 alunos</li><li>3 aparelhos</li><li>Relatório, metas e projetos</li></ul>
+   <a class="btn wide" href="https://pay.kiwify.com.br/usJmX67" target="_blank" rel="noopener">Assinar</a></div>
+  <div class="card plan pro"><span class="tag">Profissionais</span><h3>Profissional</h3><div class="price">R$ 49,90<small> /mês</small></div>
+   <ul><li>Alunos ilimitados</li><li>2 aparelhos</li><li>Avaliação guiada por faixa etária</li><li>Registro do profissional e relatório para imprimir</li></ul>
+   <a class="btn wide" href="https://pay.kiwify.com.br/DeJeY34" target="_blank" rel="noopener">Assinar</a></div>
+  <div class="card plan pro"><span class="tag">Escolas</span><h3>Escola</h3><div class="price">R$ 149,90<small> /mês</small></div>
+   <ul><li>Alunos ilimitados</li><li>20 aparelhos</li><li>Tudo do plano Profissional</li><li>Relatório da turma e painel da escola</li></ul>
+   <a class="btn wide" href="https://pay.kiwify.com.br/uMbySQH" target="_blank" rel="noopener">Assinar</a></div>
+ </div>
+ <p class="note">Pagamento seguro pela Kiwify (cartão, boleto ou Pix). Precisa de mais aparelhos? Fale com a gente.</p>
+</section>
+
+<section aria-labelledby="t-faq">
+ <h2 id="t-faq">Perguntas frequentes</h2>
+ <div style="margin-top:14px">
+ <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O app abre no navegador do celular, tablet ou computador. Se quiser, ele oferece “Instalar” para ficar como ícone na tela inicial. No iPhone, use o Safari e escolha Compartilhar, depois “Adicionar à Tela de Início”.</p></details>
+ <details><summary>Funciona sem internet?</summary><p>Depois da primeira abertura, as atividades funcionam sem internet. A internet é usada para liberar a versão completa e conferir a assinatura de tempos em tempos.</p></details>
+ <details><summary>E os dados das crianças?</summary><p>Ficam somente no aparelho, sem conta e sem anúncios. Para liberar a versão completa, só o e-mail da compra é enviado, para conferir o pagamento. Na Área dos adultos há uma cópia de segurança.</p></details>
+ <details><summary>Como recebo o acesso depois de assinar?</summary><p>Abra o app, toque em “Versão completa” e digite o mesmo e-mail usado na compra. A liberação é automática. Você também recebe um guia em PDF na área de membros da Kiwify.</p></details>
+ <details><summary>Posso cancelar quando quiser?</summary><p>Sim. A cobrança é mensal e você cancela quando quiser. Se a assinatura for cancelada ou o pagamento atrasar, o app volta para a versão gratuita, e os dados dos alunos continuam salvos no aparelho.</p></details>
+ <details><summary>A avaliação guiada é um diagnóstico?</summary><p>Não. É uma ferramenta de apoio ao acompanhamento do aprendizado e não substitui a avaliação de um profissional.</p></details>
+ <details><summary>Qual a faixa de idade?</summary><p>De 4 a 12 anos, com atividades separadas em três faixas: 4–5, 6–8 e 9–12 anos. O uso deve ser feito com o conhecimento de um adulto responsável.</p></details>
+ <details><summary>Posso testar o plano completo antes de assinar?</summary><p>Você pode testar a versão gratuita agora. Se for professora, psicopedagoga ou escola, fale com a gente: podemos enviar um cupom de teste.</p></details>
+ </div>
+</section>
+
+<section>
+ <div class="final">
+  <h2>Pronto para começar?</h2>
+  <p class="lead" style="margin:0 auto">Abra o app e teste grátis agora. Leva menos de um minuto.</p>
+  <div class="cta"><a class="btn" href="https://app-mundo-sabido.pages.dev">Experimentar grátis</a><a class="btn alt" href="https://wa.me/5583993659725?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Mundo%20das%20Descobertas." target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+ </div>
+</section>
+</main>
+<footer class="wrap">
+ <p>Suporte: WhatsApp (83) 99365-9725 · adriano.gestao.360@gmail.com</p>
+ <p style="margin-top:6px">Conteúdo educativo de apoio. Não substitui a avaliação de um profissional.</p>
+</footer>
+</body>
+</html>
