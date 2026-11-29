@@ -26,7 +26,9 @@ const BUY_KIWIFY=[           /* links de compra na Kiwify, um por plano */
   {k:'pro',nome:'Profissional',preco:'R$ 49,90/mês',url:'https://pay.kiwify.com.br/DeJeY34'},
   {k:'escola',nome:'Escola',preco:'R$ 149,90/mês',url:'https://pay.kiwify.com.br/uMbySQH'}
 ];
-const PRIV_CONTACT='';         /* nome e e-mail do responsável pelo app (preencher antes de divulgar) */
+const SUP_WA='5583993659725';   /* WhatsApp do suporte (DDI+DDD+número) */
+const SUP_MAIL='adriano.gestao.360@gmail.com';
+const PRIV_CONTACT='WhatsApp (83) 99365-9725 ou e-mail '+SUP_MAIL;         /* nome e e-mail do responsável pelo app (preencher antes de divulgar) */
 /* Preferências ficam em cada aluno (P.prefs) e são lidas por S.rate, S.sound, S.fx... (propriedades não enumeráveis).
    Estrelas, rodadas, dia e tema também ficam no aluno. S guarda só a lista de alunos e o aluno atual. */
 const DEFAULT_PREFS={rate:0.85,sound:true,auto:'listen',upper:true,big:false,legible:false,
@@ -3300,6 +3302,7 @@ async function licCall(path,email,extra){
 }
 const maskMail=e=>{const p=String(e||'').split('@');return p.length<2?'':p[0].slice(0,2)+'***@'+p[1];};
 const buyKiwify=(only)=>BUY_KIWIFY.filter(x=>!only||only.includes(x.k)).map(x=>`<a class="btn primary" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nome)} · ${esc(x.preco)}</a>`).join('');
+const supHTML=()=>`<p><small>Precisa de ajuda? Fale com o suporte pelo <a href="https://wa.me/${SUP_WA}" target="_blank" rel="noopener">WhatsApp</a> ou escreva para ${esc(SUP_MAIL)}.</small></p>`;
 screens.premium=(m,arg)=>{
   const why=arg&&arg.why;
   if(why==='plano'){
@@ -3332,7 +3335,7 @@ screens.premium=(m,arg)=>{
   <input id="lic-email" class="inp" type="email" inputmode="email" autocomplete="email" maxlength="120" value="${esc(S.licMail||'')}">
   <div class="row"><button class="btn primary" data-act="licGo">Liberar versão completa</button></div>
   <p id="licMsg" role="status" aria-live="polite"></p>
-  <p><small>O e-mail é enviado apenas para conferir a compra. Os dados dos alunos continuam somente neste aparelho.</small></p></div>
+  <p><small>O e-mail é enviado apenas para conferir a compra. Os dados dos alunos continuam somente neste aparelho.</small></p>${supHTML()}</div>
   <div class="panel"><h3>Tenho um cupom</h3>
   <p>Se você recebeu um código de cupom, digite o código e o seu e-mail para liberar a versão completa até a data de validade do cupom.</p>
   <label class="fl" for="cup-code">Código do cupom</label>
@@ -3374,7 +3377,7 @@ actions.licOff=()=>{delete S.lic;save();render();};
 function licPanelHTML(){
   if(!licOn())return '';
   return licensed()
-   ?`<div class="panel"><h3>Versão completa</h3><p>✅ Ativa neste aparelho${S.lic&&S.lic.email?' ('+esc(maskMail(S.lic.email))+')':''}.${S.lic&&PLANO_NOME[S.lic.plano]?' Plano: '+esc(PLANO_NOME[S.lic.plano])+'.':''}${S.lic&&S.lic.exp?' Cupom válido até '+esc(new Date(S.lic.exp).toLocaleDateString('pt-BR'))+'.':''}</p><div class="row"><button class="chip" data-act="licOff">Desativar neste aparelho</button></div></div>`
+   ?`<div class="panel"><h3>Versão completa</h3><p>✅ Ativa neste aparelho${S.lic&&S.lic.email?' ('+esc(maskMail(S.lic.email))+')':''}.${S.lic&&PLANO_NOME[S.lic.plano]?' Plano: '+esc(PLANO_NOME[S.lic.plano])+'.':''}${S.lic&&S.lic.exp?' Cupom válido até '+esc(new Date(S.lic.exp).toLocaleDateString('pt-BR'))+'.':''}</p><div class="row"><button class="chip" data-act="licOff">Desativar neste aparelho</button></div>${supHTML()}</div>`
    :`<div class="panel"><h3>Versão completa</h3><p>Você está na versão gratuita (Letras, Leitura e Números, 1 aluno).</p><div class="row"><button class="btn primary" data-go="premium">Ver a versão completa</button></div></div>`;
 }
 /* confere a cada 3 dias se a assinatura continua ativa (cancelamento, atraso ou reembolso travam de novo). Sem internet, nada muda. */
