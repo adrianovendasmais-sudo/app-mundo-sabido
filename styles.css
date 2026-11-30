@@ -762,3 +762,5 @@ a.btn.primary{display:inline-block;text-decoration:none;text-align:center}
 .instbar .insta{display:flex;gap:8px;flex-wrap:wrap}
 .instbar .btn,.instbar .chip{min-height:44px}
 .hasinst body{padding-bottom:170px}
+
+.ovl.welcome .wcap{width:min(52vw,220px)}.ovl.welcome .wcap svg,.ovl.welcome .wcap img{width:100%;height:auto}.ovl.welcome h2{max-width:14ch}.ovl.welcome .btn{min-width:min(80vw,280px);font-size:22px}

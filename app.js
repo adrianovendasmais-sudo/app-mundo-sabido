@@ -775,7 +775,7 @@ screens.home=m=>{
   const done=worlds().filter(k=>d[k]).length;
   const ri=rankInfo();
   if(S.skin==='mundo')return homeMundo(m,d,done,ri);
-  m.innerHTML=`<section class="hero2"><div>${S.masc?mascot('happy'):''}</div><div class="bubble"><h1>Olá, ${esc(P?P.name.split(' ')[0]:'')}!</h1><p>O que vamos aprender hoje?</p></div></section>
+  m.innerHTML=`<section class="hero2"><div>${S.masc?mascot('happy'):''}</div><div class="bubble"><h1>${saudacao()}, ${esc(P?P.name.split(' ')[0]:'')}!</h1><p>O que vamos aprender hoje?</p></div></section>
   ${routineHTML()}${progressCompact(ri)}${recHTML()}${challengeHTML()}${avPendHTML()}${projCardHTML()}
   <div class="xp"><div class="rx"><span>Missão de hoje</span><span>${done}/${worlds().length}</span></div>
   <div class="badges">${worlds().map(k=>`<div class="badge${d[k]?' done':''}" style="--c:var(--c-${k})"><span>${d[k]?'✓':BADGE[k][0]}</span>${BADGE[k][1]}</div>`).join('')}</div>${missionBtn(d)}</div>
@@ -789,7 +789,7 @@ const MT=[['letras','Mundo das Letras','abc','linear-gradient(160deg,#6DB6FF,#3F
  ['leitura','Mundo da Leitura','book','linear-gradient(160deg,#6BE8D0,#2CC5AA)','#0B3B45'],['mente','Mundo da Mente','bulb','linear-gradient(160deg,#E7B6FB,#C98AEB)','#3A1B66']];
 function homeMundo(m,d,done,ri){
   m.innerHTML=`<section class="mhero"><div class="mcap">${S.masc?mascot('happy','big'):''}</div>
-  <div class="mside"><div class="bubble"><h1>Olá, ${esc(P?P.name.split(' ')[0]:'')}!</h1><p>O que vamos aprender hoje?</p></div>${progressCompact(ri)}</div></section>
+  <div class="mside"><div class="bubble"><h1>${saudacao()}, ${esc(P?P.name.split(' ')[0]:'')}!</h1><p>O que vamos aprender hoje?</p></div>${progressCompact(ri)}</div></section>
   ${routineHTML()}${recHTML()}${challengeHTML()}${avPendHTML()}${projCardHTML()}
   <div class="xp"><div class="rx"><span>🎯 Minha Missão de Hoje</span><span class="pillc">${done}/${worlds().length}</span></div>
   <div class="badges">${worlds().map(k=>`<div class="badge${d[k]?' done':''}" style="--c:var(--c-${k})"><span>${d[k]?'✓':BADGE[k][0]}</span>${BADGE[k][1]}</div>`).join('')}</div>${missionBtn(d)}</div>
@@ -3551,6 +3551,29 @@ const NEW_ACTS=[
  ['usos','leitura','Escreva sem confusão','Por que, porque, mas, mais, há, a…','✍️',qUsos,['b1','teen']]
 ];
 NEW_ACTS.forEach(a=>{MQ(a[0],a[1],a[5]);MODS[a[1]].acts.push({id:a[0],t:a[2],d:a[3],g:a[4],bands:a[6]});});
+/* ========== boas-vindas da Capi: bom dia / boa tarde / boa noite, uma vez por dia por aluno ========== */
+function saudacao(){const h=new Date().getHours();return h>=5&&h<12?'Bom dia':h>=12&&h<18?'Boa tarde':'Boa noite';}
+function welcomeText(){
+  const nome=P?P.name.split(' ')[0]:'',s=saudacao(),first=!P.gd,n=(typeof streakNow==='function')?streakNow():0,b=band5();
+  if(first)return {h:'Oi, '+nome+'! Eu sou a Capi',p:s+'! Vou estudar com você e aprender coisas novas. Vamos começar?',say:s+', '+nome+'! Eu sou a Capi. Vou estudar com você e aprender coisas novas. Vamos começar?'};
+  const conv=b==='teen'?'Pronto para o desafio de hoje?':b==='b1'?'Vamos fazer a missão de hoje?':'Vamos aprender alguma coisa hoje?';
+  const extra=n>=2?'Você já estudou '+n+' dias seguidos! Continue assim.':'Que bom ver você de novo!';
+  return {h:s+', '+nome+'!',p:extra+' '+conv,say:s+', '+nome+'! '+extra+' '+conv};
+}
+let WELCOME_OPEN=false;
+function welcomeShow(){
+  if(!P||WELCOME_OPEN||PAUSED||view.name!=='home'||document.querySelector('.ovl'))return;
+  const today_=today();if(P.gd===today_)return;
+  const w=welcomeText();WELCOME_OPEN=true;
+  const d=overlay('<div class="wcap" aria-hidden="true">'+mascot('happy','big')+'</div><h2>'+esc(w.h)+'</h2><p>'+esc(w.p)+'</p><button class="btn primary" id="wcGo" style="--c:var(--c-letras)">Vamos começar!</button><button class="chip" id="wcHear" type="button">🔊 Ouvir</button>','welcome');
+  P.gd=today_;save();
+  const close=()=>{stopSpeech();d.remove();WELCOME_OPEN=false;};
+  d.querySelector('#wcGo').onclick=close;
+  d.querySelector('#wcHear').onclick=()=>say([{t:w.say}]);
+  setTimeout(()=>{try{d.querySelector('#wcGo').focus();}catch(e){}},50);
+  say([{t:w.say}]);
+}
+(function(){const orig=screens.home;screens.home=m=>{orig(m);setTimeout(welcomeShow,60);};})();
 /* ========== início ========== */
 applyPrefs();
 if(S.cur&&!S.shared)setProfile(S.cur);
