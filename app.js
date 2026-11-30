@@ -33,7 +33,7 @@ const PRIV_CONTACT='WhatsApp (83) 99365-9725 ou e-mail '+SUP_MAIL;         /* no
    Estrelas, rodadas, dia e tema também ficam no aluno. S guarda só a lista de alunos e o aluno atual. */
 const DEFAULT_PREFS={rate:0.85,sound:true,auto:'listen',upper:true,big:false,legible:false,
   fx:true,conf:true,anim:true,masc:true,dots:true,vol:1,fewOpts:false,mediated:false,
-  pv:2,pausebtn:true,pauseSec:120,reinf:'stars',goalTokens:5,reward:'Hora de brincar!',interest:''};
+  pv:2,pausebtn:true,pauseSec:120,reinf:'stars',goalTokens:5,reward:'Hora de brincar!',interest:'',vPt:'',vEn:''};
 const GUEST=Object.assign({},DEFAULT_PREFS);
 let S={cur:null,profiles:[]};
 let P=null,SESS=null;
@@ -128,19 +128,42 @@ const hasTTS=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in windo
 let voices=[];
 function loadVoices(){if(!hasTTS)return;try{voices=speechSynthesis.getVoices()||[];}catch(e){voices=[];}}
 if(hasTTS){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices);}catch(e){}}
+/* nota de qualidade da voz: prefere vozes neurais/naturais e o português do Brasil; evita vozes robóticas */
+function voiceScore(v,l){
+  const n=v.name||'',lg=(v.lang||'').toLowerCase().replace('_','-');let s=0;
+  if(lg===l)s+=40;else if(lg.indexOf(l.slice(0,2))===0)s+=10;
+  if(/natural|neural|online|enhanced|premium|siri/i.test(n))s+=60;
+  if(/google/i.test(n))s+=35;
+  if(/francisca|antonio|thalita|luciana|felipe|fernanda|vit[oó]ria|camila|joana|samantha|aria|jenny|ava|allison|karen|zira|susan/i.test(n))s+=20;
+  if(!v.localService)s+=5;
+  if(/compact|espeak|novelty|bad news|whisper|bubbles|boing|zarvox|trinoids|cellos|organ/i.test(n))s-=80;
+  return s;
+}
+function vKey(lang){return lang.toLowerCase().indexOf('pt')===0?'vPt':'vEn';}
+function voiceList(lang){
+  const l=lang.toLowerCase(),norm=v=>(v.lang||'').toLowerCase().replace('_','-');
+  return voices.filter(v=>norm(v).indexOf(l.slice(0,2))===0).sort((a,b)=>voiceScore(b,l)-voiceScore(a,l));
+}
+function isNeural(v){return !!v&&/natural|neural|online|enhanced|premium|google|siri/i.test(v.name||'');}
 function voiceFor(lang){
-  const l=lang.toLowerCase();
-  const norm=v=>v.lang.toLowerCase().replace('_','-');
-  const exact=voices.filter(v=>norm(v)===l);
-  const pre=voices.filter(v=>norm(v).indexOf(l.slice(0,2))===0);
-  const pool=exact.length?exact:pre;
-  return pool.find(v=>/google|natural|enhanced|premium|luciana|joana|francisca|samantha/i.test(v.name))||pool[0]||null;
+  const l=lang.toLowerCase(),pool=voiceList(lang);
+  let want='';try{want=S[vKey(lang)]||'';}catch(e){}
+  if(want){const w=pool.find(v=>v.name===want);if(w)return w;}
+  return pool[0]||null;
+}
+/* textos longos viram frases menores: a voz fica mais natural e o Chrome não corta no meio */
+function splitText(t,max){
+  if(t.length<=max)return [t];
+  const sents=t.match(/[^.!?…]+[.!?…]*\s*/g)||[t],out=[];let cur='';
+  sents.forEach(x=>{if(cur&&(cur+x).length>max){out.push(cur.trim());cur=x;}else cur+=x;});
+  if(cur.trim())out.push(cur.trim());return out;
 }
 let token=0;
 function stopSpeech(){token++;if(hasTTS){try{speechSynthesis.cancel();}catch(e){}}}
 function say(parts,done,onpart){
   if(!hasTTS||!S.sound||PAUSED){if(done)done();return;}
   if(!Array.isArray(parts))parts=[parts];
+  parts=parts.reduce((acc,p)=>acc.concat(splitText(p.t,140).map(x=>Object.assign({},p,{t:x}))),[]);
   stopSpeech();
   const my=token;
   /* todas as partes entram na fila da voz de uma vez: a troca entre inglês e português não espera nada do aplicativo */
@@ -153,8 +176,8 @@ function say(parts,done,onpart){
     parts.forEach((p,idx)=>{
       const u=new SpeechSynthesisUtterance(p.t);
       u.lang=p.lang||'pt-BR';
-      const v=voiceFor(u.lang);if(v)u.voice=v;
-      u.rate=p.rate||S.rate;u.pitch=1.08;u.volume=S.vol;
+      const v=voiceFor(u.lang);let vok=null;if(v){try{u.voice=v;vok=v;}catch(e){}}
+      u.rate=p.rate||S.rate;u.pitch=isNeural(vok)?1:1.06;u.volume=S.vol;
       u.onstart=()=>{if(my===token&&onpart)onpart(idx);};
       if(idx===parts.length-1){u.onend=end;u.onerror=end;}
       est+=Math.max(1200,p.t.length*150/(p.rate||S.rate)+500);
@@ -1137,8 +1160,8 @@ function actsFor(k){
     if(a.only&&a.only!==b)return false;
     if(a.bands&&a.bands.indexOf(band5())<0)return false;
     const custom=!!(P&&Array.isArray(P.worlds)&&P.worlds.length);
-    if(b==='pre'&&!a.only&&!custom){const ok=PRE_OK[k];return ok===null||(ok&&ok.indexOf(a.id)>=0);}
-    if(b==='big'&&!a.only&&!custom){return (BIG_NO[k]||[]).indexOf(a.id)<0;}
+    if(b==='pre'&&!a.only&&!a.bands&&!custom){const ok=PRE_OK[k];return ok===null||(ok&&ok.indexOf(a.id)>=0);}
+    if(b==='big'&&!a.only&&!a.bands&&!custom){return (BIG_NO[k]||[]).indexOf(a.id)<0;}
     return true;
   });
 }
@@ -2689,6 +2712,10 @@ function applyPrefs(){
 }
 const PT=(k,label)=>`<button data-act="pref" data-k="${k}" aria-pressed="${!!S[k]}">${label}</button>`;
 const PO=(k,v,label)=>`<button data-act="setpref" data-k="${k}" data-v='${JSON.stringify(v)}' aria-pressed="${JSON.stringify(S[k])===JSON.stringify(v)}">${label}</button>`;
+function voiceOpts(lang,k){
+  const cur=S[k]||'',lst=voiceList(lang);
+  return '<option value="">Automática (a melhor voz do aparelho)</option>'+lst.map(v=>`<option value="${esc(v.name)}"${v.name===cur?' selected':''}>${esc(v.name)} (${esc(v.lang)})${isNeural(v)?' ★':''}</option>`).join('');
+}
 screens.parents=m=>{
   if(!P)return go('who');
   const pt=voices.filter(v=>/^pt/i.test(v.lang)).length,en=voices.filter(v=>/^en/i.test(v.lang)).length;
@@ -2722,6 +2749,8 @@ screens.parents=m=>{
   <div class="seg">${PT('fx','Sons de efeito')}${PT('conf','Confete')}${PT('anim','Animações')}${PT('masc','Mascote')}${PT('dots','Fundo com bolinhas')}</div>
   <label class="fl" for="vol">Volume dos sons e da voz</label><input type="range" id="vol" min="0" max="1" step="0.1" value="${S.vol}" aria-label="Volume">
   <label class="fl" for="rate">Velocidade da voz</label><input type="range" id="rate" min="0.6" max="1.1" step="0.05" value="${S.rate}" aria-label="Velocidade da voz"><p id="rateV">Velocidade: ${Number(S.rate).toFixed(2)}x. Mais devagar costuma ajudar a acompanhar.</p>
+  <label class="fl" for="vpt">Voz em português</label><select id="vpt" class="inp" aria-label="Voz em português">${voiceOpts('pt-BR','vPt')}</select>
+  <label class="fl" for="ven">Voz em inglês</label><select id="ven" class="inp" aria-label="Voz em inglês">${voiceOpts('en-US','vEn')}</select>
   <div class="row" style="margin-top:0"><button class="btn" data-act="testpt">${ICON.speaker}<span>Testar em português</span></button><button class="btn" data-act="testen">${ICON.speaker}<span>Testar em inglês</span></button></div>
   <p>${hasTTS?`Vozes encontradas neste aparelho: ${pt} em português, ${en} em inglês.${pt===0?' Nenhuma voz em português do Brasil foi encontrada. Instale uma nas configurações de voz do aparelho.':''}`:'Este navegador não tem voz de leitura. Use o Chrome, Edge ou Safari atualizados.'}</p>
   <h3>Leitura e letras</h3><div class="seg">${PO('auto','listen','Voz só nas atividades de ouvir')}${PO('auto','all','Voz em todas as atividades')}</div>
@@ -2768,6 +2797,8 @@ screens.parents=m=>{
   if(!(PINMODE==='code'&&RECOV))PINMODE='idle';
   renderPinBox();
   $('#rate',m).oninput=e=>{S.rate=+e.target.value;save();$('#rateV',m).textContent='Velocidade: '+S.rate.toFixed(2)+'x. Mais devagar costuma ajudar a acompanhar.';};
+  if($('#vpt',m))$('#vpt',m).onchange=e=>{S.vPt=e.target.value;save();say([{t:'Oi! Eu sou a Capi. Vamos estudar juntos?'}]);};
+  if($('#ven',m))$('#ven',m).onchange=e=>{S.vEn=e.target.value;save();say([{t:'Hello! Let us learn together.',lang:'en-US'}]);};
   $('#vol',m).oninput=e=>{S.vol=+e.target.value;save();};
   $('#rw-text',m).oninput=e=>{S.reward=e.target.value;save();};
 };
@@ -3536,6 +3567,61 @@ const USOS=[['Não fui à festa ___ estava doente.','porque',['por que','porquê
 function qUsos(){
   return pick(USOS,6).map(it=>({dom:'ling',lab:'Complete: '+it[0],ans:it[1],stem:`<span class="stemtext">${esc(it[0])}</span>`,prompt:'Escolha a palavra certa.',say:[{t:it[0].replace('___','pausa')}],noauto:true,opts:txtOpts(it[1],it[2]),cols:2}));
 }
+/* ---- 4–5 anos ---- */
+const EMO_Q=['🍎','⭐','🐶','🎈','🚗','🌸','🐟','🍌'];
+function qMaisMenos(){
+  return uniq(()=>{
+    const e=pick(EMO_Q,1)[0],a=rand(7)+1;let b=rand(7)+1;if(b===a)b=a%7+1;
+    const more=rand(2)===0,ans=more?(a>b?'A':'B'):(a<b?'A':'B');
+    const box=(n)=>`<span class="dots2">${Array.from({length:n},()=>`<span class="emo sm">${e}</span>`).join('')}</span>`;
+    return {dom:'calc',lab:(more?'Onde tem mais: ':'Onde tem menos: ')+a+' ou '+b,ans:ans,stem:`<span class="stemtext">${more?'Onde tem <b>mais</b>?':'Onde tem <b>menos</b>?'}</span>`,
+      prompt:more?'Toque no grupo que tem mais.':'Toque no grupo que tem menos.',say:[{t:more?'Onde tem mais?':'Onde tem menos?'}],
+      opts:[{h:box(a),ok:ans==='A'},{h:box(b),ok:ans==='B'}],cols:2};
+  },6);
+}
+function qIgualPre(){
+  return pick(EMO_Q.concat(['🐱','🌞','🍓','🚌']),6).map(e=>{
+    const o=shuffle([e].concat(pick(EMO_Q.concat(['🐱','🌞','🍓','🚌']).filter(x=>x!==e),2)));
+    return {dom:'aten',lab:'Achar a figura igual '+e,ans:e,stem:`<span class="emo xl">${e}</span>`,prompt:'Qual figura é igual a esta?',say:[{t:'Qual figura é igual a esta?'}],
+      opts:o.map(x=>({h:`<span class="emo">${x}</span>`,ok:x===e})),cols:3};
+  });
+}
+const SOM=[['🐱','gato','miau'],['🐶','cachorro','au au'],['🐮','vaca','muu'],['🐷','porco','oinc'],['🐔','galinha','có có có'],['🐸','sapo','croac'],['🐑','ovelha','mé'],['🦆','pato','quá quá'],['🐴','cavalo','relincho'],['🦁','leão','roar']];
+function qSomAnimal(){
+  return pick(SOM,6).map(it=>{
+    const o=shuffle([it].concat(pick(SOM.filter(x=>x[1]!==it[1]),2)));
+    return {dom:'ling',lab:'Quem faz “'+it[2]+'”? '+it[1],ans:it[1],stem:`<span class="bigspk">${ICON.speaker}</span>`,prompt:'Ouça e toque no animal que faz esse som.',say:[{t:'Qual animal faz '+it[2]+'?'}],
+      opts:o.map(x=>({lab:x[1],h:`<span class="emo">${x[0]}</span>`,ok:x===it})),cols:3,after:[{t:it[1]}]};
+  });
+}
+/* ---- 6–7 anos ---- */
+const RIMAS_X=[['gato','pato',['mesa','bola']],['pão','mão',['dedo','sapo']],['bola','cola',['casa','faca']],['chão','feijão',['chuva','chave']],['rato','prato',['gelo','vaso']],['faca','vaca',['fogo','fita']],['luva','uva',['lua','lápis']],['dado','prado',['dente','duas']],['sapato','retrato',['sapo','sala']],['balão','botão',['barco','bolo']],['casa','asa',['cama','copo']],['mala','sala',['mapa','mola?']]];
+function qRimas(){
+  return pick(RIMAS_X.filter(x=>x[2].every(y=>y.indexOf('?')<0)),6).map(it=>({dom:'ling',lab:'Rima com '+it[0],ans:it[1],stem:`<span class="stemtext">Qual palavra rima com <b>${esc(it[0])}</b>?</span>`,prompt:'Toque na palavra que termina com o mesmo som.',say:[{t:'Qual palavra rima com '+it[0]+'?'}],noauto:true,
+    opts:txtOpts(it[1],it[2]),cols:1}));
+}
+function qNumSilabas(){
+  const pool=SYL_X.concat(typeof SYL!=='undefined'?SYL:[]);
+  return pick(pool,6).map(w=>{
+    const n=w.s.length,pal=w.s.join('').toLowerCase();
+    return {dom:'silc',lab:'Quantas sílabas tem '+pal,ans:n,stem:`<span class="emo xl">${w.e}</span><span class="bigword w">${esc(w.s.join('-'))}</span>`,prompt:'Quantas sílabas (pedacinhos) tem a palavra?',say:[{t:pal}],noauto:true,
+      opts:[1,2,3,4].map(x=>({lab:String(x),h:`<span class="num">${x}</span>`,ok:x===n})),cols:4,after:[{t:pal}]};
+  });
+}
+function qAntesDepois(){
+  return uniq(()=>{
+    const n=rand(88)+5,t=rand(3),txt=t===0?'Qual número vem logo depois do '+n+'?':t===1?'Qual número vem logo antes do '+n+'?':'Qual número vem entre '+(n-1)+' e '+(n+1)+'?';
+    const ans=t===0?n+1:t===1?n-1:n;
+    return numQ('calc','Antes e depois: '+txt,txt,ans,txt);
+  },6);
+}
+function qParImpar(){
+  return uniq(()=>{
+    const n=rand(40)+2,par=n%2===0;
+    return {dom:'rac',lab:'O número '+n+' é par ou ímpar?',ans:par?'par':'ímpar',stem:`<span class="eq">${n}</span>`,prompt:'Esse número é par ou ímpar?',say:[{t:'O número '+n+' é par ou ímpar?'}],noauto:true,
+      opts:[{h:'<span class="otext">Par</span>',ok:par},{h:'<span class="otext">Ímpar</span>',ok:!par}],cols:2};
+  },6);
+}
 /* ---- registro ---- */
 const NEW_ACTS=[
  ['problemas','contas','Problemas do dia a dia','Compras, repartir e comparar',"🧾",qProblemas,['m2']],
@@ -3548,6 +3634,13 @@ const NEW_ACTS=[
  ['equacao','contas','Equações simples','Descubra o valor de x','x=',qEquacao,['teen']],
  ['potencias','contas','Potências e raízes','Quadrado, cubo e raiz quadrada','x²',qPotencias,['teen']],
  ['figuras','leitura','Figuras de linguagem','Metáfora, comparação e exagero','🎭',qFiguras,['teen']],
+ ['maismenos','contas','Onde tem mais?','Compare grupos de figuras','⚖️',qMaisMenos,['pre']],
+ ['igual','mente','Qual é igual?','Ache a figura igualzinha','👀',qIgualPre,['pre']],
+ ['somanimal','mente','Quem faz esse som?','Ouça e ache o animal','🔊',qSomAnimal,['pre']],
+ ['rimas','leitura','Palavras que rimam','Qual palavra rima?','🎵',qRimas,['m1']],
+ ['numsil','letras','Quantas sílabas?','Conte os pedacinhos da palavra','👏',qNumSilabas,['m1']],
+ ['antesdepois','contas','Antes e depois','Qual número vem antes ou depois?','↔️',qAntesDepois,['m1']],
+ ['parimpar','contas','Par ou ímpar?','Descubra o tipo do número','2️⃣',qParImpar,['m1']],
  ['usos','leitura','Escreva sem confusão','Por que, porque, mas, mais, há, a…','✍️',qUsos,['b1','teen']]
 ];
 NEW_ACTS.forEach(a=>{MQ(a[0],a[1],a[5]);MODS[a[1]].acts.push({id:a[0],t:a[2],d:a[3],g:a[4],bands:a[6]});});
@@ -3574,6 +3667,42 @@ function welcomeShow(){
   say([{t:w.say}]);
 }
 (function(){const orig=screens.home;screens.home=m=>{orig(m);setTimeout(welcomeShow,60);};})();
+/* ========== resumo da semana para os pais (compartilhar por WhatsApp ou copiar) ========== */
+function weekSummary(){
+  const lim=Date.now()-7*864e5,L=(P?P.log:[]).filter(e=>e.ts>=lim&&!e.sid&&e.mod!=='pausa'&&e.act!=='pausa');
+  const dias=new Set(L.map(e=>{try{return new Date(e.ts).toLocaleDateString('sv-SE');}catch(x){return '';}}));
+  const ar={};L.forEach(e=>{const k=e.mod||'';if(!WNAME[k])return;const o=ar[k]||(ar[k]={n:0,ok:0});o.n++;if(e.ok1)o.ok++;});
+  const ks=Object.keys(ar),n=L.length,ok=L.filter(e=>e.ok1).length;
+  const top=ks.sort((a,b)=>ar[b].n-ar[a].n)[0]||null;
+  const fraca=ks.filter(k=>ar[k].n>=5).sort((a,b)=>ar[a].ok/ar[a].n-ar[b].ok/ar[b].n)[0]||null;
+  return {n:n,dias:dias.size,pct:n?Math.round(100*ok/n):0,top:top,fraca:fraca&&ar[fraca].ok/ar[fraca].n<0.8?fraca:null,forte:ks.filter(k=>ar[k].n>=5).sort((a,b)=>ar[b].ok/ar[b].n-ar[a].ok/ar[a].n)[0]||null,ar:ar,streak:streakNow(),stars:S.stars};
+}
+function weekText(){
+  const w=weekSummary(),nome=P.name.split(' ')[0];
+  if(!w.n)return '📚 '+nome+' ainda não estudou nesta semana no Mundo das Descobertas. Que tal uma missãozinha hoje?';
+  let t='📚 Resumo da semana de '+nome+' no Mundo das Descobertas\n\n'
+   +'📅 Estudou em '+w.dias+(w.dias===1?' dia':' dias')+' dos últimos 7\n'
+   +'✅ '+w.n+' respostas, '+w.pct+'% certas de primeira\n';
+  if(w.streak>=2)t+='🔥 '+w.streak+' dias seguidos\n';
+  t+='⭐ '+w.stars+' estrelas no total\n';
+  if(w.top)t+='🎯 Mais praticou: '+WNAME[w.top]+'\n';
+  if(w.forte&&w.forte!==w.fraca&&w.ar[w.forte].ok/w.ar[w.forte].n>=0.8)t+='👏 Foi muito bem em: '+WNAME[w.forte]+'\n';
+  if(w.fraca)t+='🌱 Vale reforçar: '+WNAME[w.fraca]+' (com carinho e sem pressa)\n';
+  return t+'\nFeito com o Mundo das Descobertas';
+}
+function weekHTML(){
+  const w=weekSummary();
+  return `<div class="panel"><h3>Resumo da semana</h3>
+  <p>${w.n?`Últimos 7 dias: <b>${w.dias}</b> ${w.dias===1?'dia':'dias'} de estudo, <b>${w.n}</b> respostas, <b>${w.pct}%</b> certas de primeira.${w.top?' Mais praticou: '+esc(WNAME[w.top])+'.':''}${w.fraca?' Vale reforçar: '+esc(WNAME[w.fraca])+'.':''}`:'Ainda não há respostas nos últimos 7 dias.'}</p>
+  <div class="row" style="--c:var(--c-letras)"><button class="btn primary" data-act="weekWa">Enviar pelo WhatsApp</button><button class="btn" data-act="weekCopy">Copiar resumo</button></div>
+  <textarea id="weekBox" class="inp" hidden rows="7" aria-label="Resumo para copiar"></textarea></div>`;
+}
+actions.weekWa=()=>{const u='https://wa.me/?text='+encodeURIComponent(weekText());try{window.open(u,'_blank','noopener');}catch(e){location.href=u;}};
+actions.weekCopy=()=>{
+  const t=weekText(),box=$('#weekBox'),fb=()=>{if(box){box.hidden=false;box.value=t;box.focus();box.select();}};
+  try{navigator.clipboard.writeText(t).then(()=>{const b=$('[data-act="weekCopy"]');if(b)b.textContent='Copiado!';},fb);}catch(e){fb();}
+};
+(function(){const orig=screens.parents;screens.parents=m=>{orig(m);const p=m.querySelector('.panel');if(p&&P)p.insertAdjacentHTML('beforebegin',weekHTML());};})();
 /* ========== início ========== */
 applyPrefs();
 if(S.cur&&!S.shared)setProfile(S.cur);
