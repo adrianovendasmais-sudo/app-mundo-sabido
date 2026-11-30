@@ -1135,6 +1135,7 @@ function actsFor(k){
   return M.acts.filter(a=>{
     if(a.noPre&&b==='pre')return false;
     if(a.only&&a.only!==b)return false;
+    if(a.bands&&a.bands.indexOf(band5())<0)return false;
     const custom=!!(P&&Array.isArray(P.worlds)&&P.worlds.length);
     if(b==='pre'&&!a.only&&!custom){const ok=PRE_OK[k];return ok===null||(ok&&ok.indexOf(a.id)>=0);}
     if(b==='big'&&!a.only&&!custom){return (BIG_NO[k]||[]).indexOf(a.id)<0;}
@@ -1153,7 +1154,7 @@ REC.ort={t:'Ortografia',m:'leitura',id:'ortografia',ico:'✅'};REC.rac={t:'Desaf
 /* ========== mundos por idade: relógios, dinheiro, cores e formas ========== */
 const ALLW=['letras','leitura','contas','relogio','dinheiro','formas','mente','puzzle','ingles'];
 const WNAME={letras:'Letras',leitura:'Leitura',contas:'Números',relogio:'Relógios',dinheiro:'Dinheiro',formas:'Cores e formas',mente:'Mente',puzzle:'Quebra-cabeças',ingles:'Inglês'};
-function worldsFor(b){return b==='pre'?['letras','contas','formas','mente','puzzle','ingles']:b==='big'?['leitura','contas','dinheiro','relogio','mente','puzzle','ingles']:['letras','leitura','contas','relogio','dinheiro','mente','puzzle','ingles'];}
+function worldsFor(b){b=engOf(b);return b==='pre'?['letras','contas','formas','mente','puzzle','ingles']:b==='big'?['leitura','contas','dinheiro','relogio','mente','puzzle','ingles']:['letras','leitura','contas','relogio','dinheiro','mente','puzzle','ingles'];}
 function worlds(){
   const d=worldsFor(ageBand());
   if(P&&Array.isArray(P.worlds)&&P.worlds.length)return ALLW.filter(k=>P.worlds.indexOf(k)>=0);
@@ -1341,7 +1342,7 @@ MODS.dinheiro={title:'Dinheiro',sub:'Moedas, notas, troco e escolhas de compra.'
   {id:'valores',t:'Contar dinheiro',d:'Quanto dinheiro tem aqui?',g:'💵'},{id:'troco',t:'Qual é o troco?',d:'Pague e receba o troco',g:'🪙'},
   {id:'barato',t:'Mais barato, mais caro',d:'Compare preços',g:'🏷️',only:'mid'},{id:'compras',t:'Quanto eu gasto?',d:'Some a compra',g:'🛒'},{id:'poupar',t:'Poupar e descontos',d:'Metas de poupança e porcentagem',g:'🐷',only:'big'}]};
 MODS.formas={title:'Cores e formas',sub:'Descubra cores, tamanhos e formas.',glyph:'🎨',acts:[{id:'cores',t:'Cores e tamanhos',d:'Ouça e toque na cor ou no tamanho',g:'🎨'},{id:'formas',t:'Formas',d:'Círculo, quadrado, triângulo...',g:'🔺'}]};
-const lvOf=()=>ageBand()==='big'?1:0;
+const lvOf=()=>{const b=band5();return b==='b1'||b==='teen'?1:0;};
 MQ('horas','relogio',()=>qHoras(lvOf()));MQ('digital','relogio',()=>qHoraDigital(lvOf()));MQ('calendario','relogio',()=>qCalendario(lvOf()));MQ('duracao','relogio',qDuracao);
 MQ('valores','dinheiro',()=>qValores(lvOf()));MQ('troco','dinheiro',()=>qTroco(lvOf()));MQ('barato','dinheiro',qBarato);MQ('compras','dinheiro',()=>qCompras(lvOf()));MQ('poupar','dinheiro',qPouparBig);
 MQ('cores','formas',qFormas);MQ('formas','formas',qShapes);
@@ -1679,18 +1680,18 @@ screens.projs=(m,arg)=>{
 
 CHAL_PRE.push(qShapes);
 function collectWorlds(band,birth){
-  const b=band==='auto'?bandFromBirth(birth):band,def=worldsFor(b);
+  const b=band==='auto'?bandFromBirth(birth):normBand(band,birth),def=worldsFor(b);
   const arr=ALLW.filter(k=>{const c=document.getElementById('wd-'+k);return c&&c.checked;});
   if(!arr.length||(arr.length===def.length&&arr.every(k=>def.indexOf(k)>=0)))return null;
   return arr;
 }
 function worldsPanelHTML(d){
-  const b=d.band&&d.band!=='auto'?d.band:bandFromBirth(d.birth),sel=Array.isArray(d.worlds)&&d.worlds.length?d.worlds:worldsFor(b);
+  const b=d.band&&d.band!=='auto'?normBand(d.band,d.birth):bandFromBirth(d.birth),sel=Array.isArray(d.worlds)&&d.worlds.length?d.worlds:worldsFor(b);
   return '<details class="panel"><summary><h3>Mundos liberados</h3></summary><p class="hint">O app escolhe os mundos pela idade. Você pode ligar ou desligar qualquer um. Se mudar a idade ou a faixa, a lista volta para o padrão da idade.</p>'
     +ALLW.map(k=>'<label class="chk"><input type="checkbox" id="wd-'+k+'"'+(sel.indexOf(k)>=0?' checked':'')+'><span>'+esc(TILE[k]||('Mundo '+WNAME[k]))+'</span></label>').join('')+'</details>';
 }
 function bindPform(){
-  const pb=()=>{const v=$('#pf-band').value;return v==='auto'?bandFromBirth($('#pf-birth').value):v;};
+  const pb=()=>{const v=$('#pf-band').value;return v==='auto'?bandFromBirth($('#pf-birth').value):normBand(v,$('#pf-birth').value);};
   const upd=reset=>{
     const b=pb(),y=ageYears($('#pf-birth').value),info=$('#pf-bandinfo');
     if(info)info.textContent='Faixa em uso: '+BAND_NAME[b]+(y!=null?' (idade: '+y+' anos)':'')+'. Mundos: '+worldsFor(b).map(k=>WNAME[k]).join(', ')+'.';
@@ -2065,8 +2066,8 @@ screens.pform=(m,arg)=>{
     <input id="pf-klass" class="inp" maxlength="30" list="pf-klist" value="${esc(d.klass||'')}" autocomplete="off" placeholder="Ex.: 3º A manhã">
     <datalist id="pf-klist">${turmas().map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
     <label class="fl" for="pf-band">Faixa do conteúdo</label>
-    <select id="pf-band" class="inp"><option value="auto"${d.band==='auto'?' selected':''}>Automática pela idade</option><option value="pre"${d.band==='pre'?' selected':''}>4 a 5 anos (mais simples e visual)</option><option value="mid"${d.band==='mid'?' selected':''}>6 a 8 anos</option><option value="big"${d.band==='big'?' selected':''}>9 a 12 anos</option></select>
-    <p class="hint">Sem data de nascimento, o app usa 6 a 8 anos. Escolha aqui para mudar as atividades, o desafio do dia e a avaliação guiada.</p>
+    <select id="pf-band" class="inp"><option value="auto"${d.band==='auto'?' selected':''}>Automática pela idade</option><option value="pre"${d.band==='pre'?' selected':''}>4 a 5 anos (mais simples e visual)</option><option value="m1"${d.band==='m1'||d.band==='mid'?' selected':''}>6 a 7 anos</option><option value="m2"${d.band==='m2'?' selected':''}>8 a 9 anos</option><option value="b1"${d.band==='b1'||d.band==='big'?' selected':''}>10 a 11 anos</option><option value="teen"${d.band==='teen'?' selected':''}>12 a 15 anos</option></select>
+    <p class="hint">Sem data de nascimento, o app usa 6 a 7 anos. Escolha aqui para mudar as atividades, o desafio do dia e a avaliação guiada.</p>
     <p class="hint" id="pf-bandinfo" role="status"></p>
     <label class="fl" for="pf-notes">Anotações (opcional)</label>
     <textarea id="pf-notes" class="inp" rows="3" maxlength="400">${esc(d.notes)}</textarea>
@@ -2120,20 +2121,26 @@ actions.confirmYes=()=>{
   CONFIRM=null;
 };
 
-/* ========== faixas etárias: 4–5 (pré), 6–8 (padrão), 9–12 (maiores) ========== */
+/* ========== faixas etárias: 4–5, 6–7, 8–9, 10–11, 12–15 ========== */
 function ageYears(b){
   if(!b)return null;const d=new Date(b+'T00:00:00');if(isNaN(d))return null;
   const n=new Date();let y=n.getFullYear()-d.getFullYear();
   if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))y--;
   return y;
 }
-function bandFromBirth(b){const y=ageYears(b);return y==null?'mid':y<=5?'pre':y>=9?'big':'mid';}
-function ageBand(){
-  if(!P)return 'mid';
-  if(P.band==='pre'||P.band==='mid'||P.band==='big')return P.band;
-  return bandFromBirth(P.birth);
+const BANDS=['pre','m1','m2','b1','teen'];
+function bandFromBirth(b){const y=ageYears(b);return y==null?'m1':y<=5?'pre':y<=7?'m1':y<=9?'m2':y<=11?'b1':'teen';}
+function normBand(v,birth){
+  if(BANDS.indexOf(v)>=0)return v;
+  const a=bandFromBirth(birth);
+  if(v==='mid')return (a==='m1'||a==='m2')?a:'m1';
+  if(v==='big')return (a==='b1'||a==='teen')?a:'b1';
+  return a;
 }
-const BAND_NAME={pre:'4 a 5 anos',mid:'6 a 8 anos',big:'9 a 12 anos'};
+function band5(){return P?normBand(P.band,P.birth):'m1';}
+function engOf(b){return b==='pre'?'pre':(b==='b1'||b==='teen'||b==='big')?'big':'mid';}
+function ageBand(){return engOf(band5());}
+const BAND_NAME={pre:'4 a 5 anos',m1:'6 a 7 anos',m2:'8 a 9 anos',b1:'10 a 11 anos',teen:'12 a 15 anos',mid:'6 a 7 anos',big:'10 a 11 anos'};
 /* ---- geradores: 4–5 anos ---- */
 const EASY_L=['A','E','I','O','U','B','M','P','S','T','L','V'];
 function qLetraPre(){
@@ -2286,7 +2293,22 @@ const BLOCKS_BIG=[
  {k:'log',n:6,min:3,mod:'mente',t:'Padrões e raciocínio lógico',intro:'Vamos descobrir o que vem depois!',mk:()=>qPadroes()},
  {k:'viso',n:1,min:4,mod:'puzzle',t:'Quebra-cabeça de 9 peças',intro:'Vamos montar um quebra-cabeça!',puzzle:3}
 ];
-function blocksFor(b){return b==='pre'?BLOCKS_PRE:b==='big'?BLOCKS_BIG:BLOCKS;}
+let BLOCKS_M2=null,BLOCKS_TEEN=null;
+function buildBlocks(){
+BLOCKS_M2=BLOCKS.map(x=>x).filter(x=>x.k!=='silc'&&x.k!=='letra'&&x.k!=='fon').map(x=>x.k==='viso'?Object.assign({},x,{t:'Quebra-cabeça de 9 peças',puzzle:3}):x);
+BLOCKS_M2.splice(0,0,
+ {k:'ort',n:6,min:2,mod:'leitura',t:'Ortografia (palavras do dia a dia)',intro:'Vamos ver como se escreve!',mk:()=>qOrtografia()},
+ {k:'ling',n:5,min:2,mod:'leitura',t:'Vocabulário (sinônimos)',intro:'Vamos pensar nas palavras!',mk:()=>qSinonimos().slice(0,5)});
+BLOCKS_M2.forEach((x,i)=>{if(x.k==='comp'){BLOCKS_M2[i]=Object.assign({},x,{t:'Interpretação de textos curtos',n:4,min:3,mk:()=>qTextoBig().slice(0,4)});}
+  if(x.k==='calc'){BLOCKS_M2[i]=Object.assign({},x,{t:'Cálculo (até 20, dezenas e tabuada)',mk:()=>mathQs(2).slice(0,3).concat(qCalcBig(0).slice(0,3),qCalcBig(1).slice(0,2))});}});
+BLOCKS_M2.push({k:'hora',n:4,min:2,mod:'relogio',t:'Hora e tempo',intro:'Vamos falar de horas!',mk:()=>qHoras(0).slice(0,4)});
+BLOCKS_TEEN=BLOCKS_BIG.map(x=>{
+  if(x.k==='calc')return Object.assign({},x,{t:'Cálculo (multiplicação, divisão e números maiores)',mk:()=>qCalcBig(1).slice(0,3).concat(qCalcBig(2).slice(0,5))});
+  if(x.k==='viso')return Object.assign({},x,{t:'Quebra-cabeça de 9 peças'});
+  return x;
+});
+}
+function blocksFor(b){if(!BLOCKS_M2)buildBlocks();const k=BANDS.indexOf(b)>=0?b:(b==='big'?'b1':b==='pre'?'pre':'m1');return k==='pre'?BLOCKS_PRE:k==='m2'?BLOCKS_M2:k==='b1'?BLOCKS_BIG:k==='teen'?BLOCKS_TEEN:BLOCKS;}
 
 /* ========== avaliação guiada ========== */
 const BLOCKS=[
@@ -2301,8 +2323,8 @@ const BLOCKS=[
  {k:'log',n:6,min:3,mod:'mente',t:'Padrões e raciocínio lógico',intro:'Vamos descobrir o que vem depois!',mk:()=>qPadroes()},
  {k:'viso',n:1,min:3,mod:'puzzle',t:'Quebra-cabeça de 4 peças',intro:'Vamos montar um quebra-cabeça!',puzzle:true}
 ];
-const AV={form:'A',band:'mid'};
-function seedFor(k){const bd=SESS&&SESS.band||'mid';return (SESS&&SESS.form==='B'?7000:3000)+(bd==='pre'?20000:bd==='big'?40000:0)+blocksFor(bd).findIndex(b=>b.k===k)*97;}
+const AV={form:'A',band:'m1'};
+function seedFor(k){const bd=SESS&&SESS.band||'m1';return (SESS&&SESS.form==='B'?7000:3000)+({pre:20000,m2:10000,big:40000,b1:40000,teen:50000}[bd]||0)+blocksFor(bd).findIndex(b=>b.k===k)*97;}
 
 /* v39: avaliação interrompida pela metade */
 function sessTs(s){let t=s.ts;P.log.forEach(e=>{if(e.sid===s.id&&e.ts>t)t=e.ts;});return t;}
@@ -2316,18 +2338,18 @@ function pendingSess(){
 }
 function sessNext(s){
   if(typeof s.at==='number')return Math.min(s.at,s.blocks.length);
-  const BL=blocksFor(s.band||'mid');let i=0;
+  const BL=blocksFor(s.band||'m1');let i=0;
   for(;i<s.blocks.length;i++){const B=BL.find(b=>b.k===s.blocks[i]);const n=P.log.filter(e=>e.sid===s.id&&e.act==='aval:'+s.blocks[i]).length;if(!B||n<B.n)break;}
   return i;
 }
 const avPendHTML=()=>{const s=pendingSess();return s?`<div class="chalrow one"><button class="chal rec avpend" data-go="avresume"><span class="ci" aria-hidden="true">📋</span><span class="ct"><b>Avaliação em andamento</b><small>Para o adulto: continuar ou começar outra</small></span><span class="cb">Abrir</span></button></div>`:'';};
 screens.avresume=m=>{
   const s=pendingSess();if(!s)return go('aval',{fresh:true},{replace:true});
-  const BL=blocksFor(s.band||'mid'),i=sessNext(s),B=BL.find(b=>b.k===s.blocks[i]);
+  const BL=blocksFor(s.band||'m1'),i=sessNext(s),B=BL.find(b=>b.k===s.blocks[i]);
   const partial=B&&P.log.some(e=>e.sid===s.id&&e.act==='aval:'+B.k);
   m.innerHTML=`${backBtn('parents')}<h2 class="mtitle" style="--c:var(--c-letras)">Avaliação em andamento</h2>
   <div class="panel" role="group" aria-label="Avaliação interrompida"><p>Há uma avaliação guiada de <b>${esc(P.name)}</b> que ficou pela metade.</p>
-  <p><b>${fmtDate(s.ts)}</b> · Forma ${esc(s.form)} · ${esc(BAND_NAME[s.band||'mid'])}<br>${i} de ${s.blocks.length} ${s.blocks.length===1?'parte feita':'partes feitas'}${B?'. Próxima: '+esc(B.t)+'.':'.'}</p>
+  <p><b>${fmtDate(s.ts)}</b> · Forma ${esc(s.form)} · ${esc(BAND_NAME[s.band||'m1'])}<br>${i} de ${s.blocks.length} ${s.blocks.length===1?'parte feita':'partes feitas'}${B?'. Próxima: '+esc(B.t)+'.':'.'}</p>
   ${partial?'<p class="hint">A parte interrompida será refeita desde o início, para os itens contarem por inteiro.</p>':''}
   <div class="row" style="--c:var(--c-letras)"><button class="btn primary" data-act="avresume">Continuar de onde parou</button><button class="btn" data-act="avnew">Começar uma nova</button></div>
   <p class="hint">Ao começar uma nova, o que já foi feito continua no relatório como avaliação parcial.</p></div>`;
@@ -2343,7 +2365,7 @@ screens.aval=(m,arg)=>{
   if(!P)return go('who');
   if(!(arg&&(arg.fresh||arg.keep))&&pendingSess())return go('avresume',undefined,{replace:true});
   const done=P.sessions.filter(s=>s.done),last=done[done.length-1];
-  if(!(arg&&arg.keep)){AV.form=last&&last.form==='A'?'B':'A';AV.band=ageBand();}
+  if(!(arg&&arg.keep)){AV.form=last&&last.form==='A'?'B':'A';AV.band=band5();}
   const BL=blocksFor(AV.band);
   const tot=BL.reduce((a,b)=>a+b.n,0),mins=BL.reduce((a,b)=>a+b.min,0);
   m.innerHTML=`${backBtn('parents')}<h2 class="mtitle" style="--c:var(--c-letras)">Avaliação guiada</h2>
@@ -2355,8 +2377,8 @@ screens.aval=(m,arg)=>{
     <li>A criança pode usar o botão Ouvir. O aplicativo registra quantas vezes ela usou.</li>
     <li>Dá para parar quando a criança cansar. O relatório mostra só as partes feitas.</li>
   </ul></div>
-  <div class="panel"><h3>Faixa etária da prova</h3><div class="seg">${['pre','mid','big'].map(b=>`<button data-act="avband" data-v="${b}" aria-pressed="${AV.band===b}">${BAND_NAME[b]}</button>`).join('')}</div>
-  <p>${ageText(P.birth)?'Idade cadastrada: '+ageText(P.birth)+'. ':''}Cada faixa tem itens próprios (4 a 5: mais visual e com 3 opções; 6 a 8: versão original; 9 a 12: ortografia, textos, contas maiores e raciocínio). Só compare aplicações da mesma faixa.</p></div>
+  <div class="panel"><h3>Faixa etária da prova</h3><div class="seg">${BANDS.map(b=>`<button data-act="avband" data-v="${b}" aria-pressed="${AV.band===b}">${BAND_NAME[b]}</button>`).join('')}</div>
+  <p>${ageText(P.birth)?'Idade cadastrada: '+ageText(P.birth)+'. ':''}Cada faixa tem itens próprios (4 a 5: mais visual e com 3 opções; 6 a 7: leitura inicial e contas até 20; 8 a 9: ortografia, textos curtos e dezenas; 10 a 11: textos, tabuada, hora e dinheiro; 12 a 15: contas maiores e raciocínio mais exigente). Só compare aplicações da mesma faixa.</p></div>
   <div class="panel"><h3>Forma da prova</h3><div class="seg">
     <button data-act="avform" data-v="A" aria-pressed="${AV.form==='A'}">Forma A</button>
     <button data-act="avform" data-v="B" aria-pressed="${AV.form==='B'}">Forma B</button></div>
@@ -2390,7 +2412,7 @@ screens.avalrun=(m,arg)=>{
     say({t:'Terminamos! Muito obrigado!'});
     return;
   }
-  const B=blocksFor(SESS.band||'mid').find(b=>b.k===keys[i]);
+  const B=blocksFor(SESS.band||'m1').find(b=>b.k===keys[i]);
   m.innerHTML=`<section class="result" style="--c:var(--c-${B.mod})"><p class="score">Parte ${i+1} de ${keys.length}</p><h2>${esc(B.intro)}</h2>
   <p class="msub" style="text-align:center">${esc(B.t)}</p>
   <div class="row"><button class="btn primary" id="go1">Começar</button><button class="btn" id="stop1">Parar por hoje</button></div></section>`;
@@ -2503,13 +2525,13 @@ function buildReport(sel){
     from:ts.length?Math.min.apply(null,ts):null,to:ts.length?Math.max.apply(null,ts):null,total:E.filter(isItem).length};
 }
 function modeText(R){
-  if(R.sess)return 'Avaliação guiada, Forma '+R.sess.form+' (faixa '+BAND_NAME[R.sess.band||'mid']+'), de '+fmtDate(R.sess.ts)+'. Uma tentativa por item e sem informar acerto ou erro à criança.'+(R.sess.done?'':' Aplicação parcial.');
+  if(R.sess)return 'Avaliação guiada, Forma '+R.sess.form+' (faixa '+BAND_NAME[R.sess.band||'m1']+'), de '+fmtDate(R.sess.ts)+'. Uma tentativa por item e sem informar acerto ou erro à criança.'+(R.sess.done?'':' Aplicação parcial.');
   if(R.sel==='free')return 'Prática livre. A criança pode tentar de novo até acertar; o relatório considera só a 1ª tentativa.';
   return 'Todos os registros (avaliações guiadas e prática livre). A prática livre permite novas tentativas; o relatório considera só a 1ª tentativa.';
 }
 function sessionRows(){
   return P.sessions.filter(s=>P.log.some(e=>e.sid===s.id)).map(s=>({
-    date:fmtDate(s.ts),form:s.form,band:BAND_NAME[s.band||'mid'],note:s.note||'',parts:s.blocks.map(k=>(blocksFor(s.band||'mid').find(b=>b.k===k)||{t:k}).t).join(', '),
+    date:fmtDate(s.ts),form:s.form,band:BAND_NAME[s.band||'m1'],note:s.note||'',parts:s.blocks.map(k=>(blocksFor(s.band||'m1').find(b=>b.k===k)||{t:k}).t).join(', '),
     n:P.log.filter(e=>e.sid===s.id&&isItem(e)).length,done:s.done}));
 }
 const AN_F=[['queixa','Motivo da avaliação / queixa'],['escola','Escola e situação escolar'],['saude','Saúde, audição, visão e desenvolvimento'],['hist','Histórico familiar e de aprendizagem'],['apoio','Acompanhamentos e apoios (terapias, laudos)'],['obj','Objetivos e expectativas']];
@@ -3302,6 +3324,15 @@ async function licCall(path,email,extra){
 }
 const maskMail=e=>{const p=String(e||'').split('@');return p.length<2?'':p[0].slice(0,2)+'***@'+p[1];};
 const buyKiwify=(only)=>BUY_KIWIFY.filter(x=>!only||only.includes(x.k)).map(x=>`<a class="btn primary" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nome)} · ${esc(x.preco)}</a>`).join('');
+/* acesso completo que terminou (cupom vencido, assinatura cancelada, atrasada ou reembolsada) */
+const licFim=()=>{if(!licOn()||licensed())return null;if(S.licFim)return S.licFim;if(S.lic&&S.lic.exp&&S.lic.exp<=Date.now())return{tipo:'cupom',em:S.lic.exp};return null;};
+function fimHTML(){
+  const f=licFim();if(!f)return '';
+  const d=f.em?new Date(f.em).toLocaleDateString('pt-BR'):'';
+  return `<div class="panel"><h3>Seu acesso completo terminou</h3>
+  <p>${f.tipo==='cupom'?'O seu cupom venceu'+(d?' em '+esc(d):'')+'.':'A sua assinatura não está ativa (pode ter sido cancelada, estar com pagamento em atraso ou ter sido reembolsada).'}</p>
+  <p>Os dados dos alunos continuam salvos neste aparelho. Para voltar a usar tudo, ${f.tipo==='cupom'?'escolha um plano abaixo ou peça um cupom novo':'regularize o pagamento ou escolha um plano abaixo'}.</p></div>`;
+}
 const supHTML=()=>`<p><small>Precisa de ajuda? Fale com o suporte pelo <a href="https://wa.me/${SUP_WA}" target="_blank" rel="noopener">WhatsApp</a> ou escreva para ${esc(SUP_MAIL)}.</small></p>`;
 screens.premium=(m,arg)=>{
   const why=arg&&arg.why;
@@ -3324,7 +3355,7 @@ screens.premium=(m,arg)=>{
   }
   const buy=(BUY_HOTMART?`<a class="btn primary" href="${esc(BUY_HOTMART)}" target="_blank" rel="noopener">Comprar pelo Hotmart</a>`:'')+buyKiwify();
   m.innerHTML=`${backBtn('home')}<h2 class="mtitle" style="--c:var(--c-letras)">Versão completa</h2>
-  <div class="panel"><h3>Para continuar, peça a um adulto</h3>
+  ${fimHTML()}<div class="panel"><h3>Para continuar, peça a um adulto</h3>
   <p>A versão gratuita tem os mundos das Letras, da Leitura e dos Números. A versão completa libera:</p>
   <p>• <b>todos os mundos</b> (Relógios, Dinheiro, Cores e formas, Mente, Quebra-cabeças e Inglês com histórias)<br>• relatório do aluno, metas e projetos<br>• nos planos <b>Profissional</b> e <b>Escola</b>: avaliação guiada, relatório da turma e painel da escola</p>
   <p><b>Assinatura mensal</b>, cancele quando quiser. Há planos para 1 criança (2 aparelhos), até 2 crianças (3 aparelhos), Profissional (alunos ilimitados, 2 aparelhos) e Escola (alunos ilimitados, 20 aparelhos).</p>
@@ -3355,7 +3386,7 @@ actions.licGo=async b=>{
   if(b)b.disabled=false;
   if(!j){if(msg)msg.textContent='Não consegui conferir agora. Veja se há internet e tente de novo.';return;}
   if(!j.ok){if(msg)msg.textContent=j.msg||'Não encontramos uma compra aprovada com esse e-mail.';return;}
-  S.lic={ok:1,email:email,at:Date.now(),chk:Date.now(),plano:j.plano||'',perfis:+j.perfis||0,exp:+j.exp||0};S.licMail=email;save();
+  S.lic={ok:1,email:email,at:Date.now(),chk:Date.now(),plano:j.plano||'',perfis:+j.perfis||0,exp:+j.exp||0};S.licMail=email;delete S.licFim;save();
   const from=S.licBack;S.licBack=null;
   go(from&&from.name!=='premium'?from.name:'home',from&&from.name!=='premium'?from.arg:undefined,{replace:true});
 };
@@ -3369,7 +3400,7 @@ actions.licCupom=async b=>{
   if(b)b.disabled=false;
   if(!j){if(msg)msg.textContent='Não consegui conferir agora. Veja se há internet e tente de novo.';return;}
   if(!j.ok){if(msg)msg.textContent=j.msg||'Cupom inválido.';return;}
-  S.lic={ok:1,email:email,at:Date.now(),chk:Date.now(),plano:j.plano||'',perfis:+j.perfis||0,exp:+j.exp||0};S.licMail=email;save();
+  S.lic={ok:1,email:email,at:Date.now(),chk:Date.now(),plano:j.plano||'',perfis:+j.perfis||0,exp:+j.exp||0};S.licMail=email;delete S.licFim;save();
   const from=S.licBack;S.licBack=null;
   go(from&&from.name!=='premium'?from.name:'home',from&&from.name!=='premium'?from.arg:undefined,{replace:true});
 };
@@ -3377,18 +3408,18 @@ actions.licOff=()=>{delete S.lic;save();render();};
 function licPanelHTML(){
   if(!licOn())return '';
   return licensed()
-   ?`<div class="panel"><h3>Versão completa</h3><p>✅ Ativa neste aparelho${S.lic&&S.lic.email?' ('+esc(maskMail(S.lic.email))+')':''}.${S.lic&&PLANO_NOME[S.lic.plano]?' Plano: '+esc(PLANO_NOME[S.lic.plano])+'.':''}${S.lic&&S.lic.exp?' Cupom válido até '+esc(new Date(S.lic.exp).toLocaleDateString('pt-BR'))+'.':''}</p><div class="row"><button class="chip" data-act="licOff">Desativar neste aparelho</button></div>${supHTML()}</div>`
-   :`<div class="panel"><h3>Versão completa</h3><p>Você está na versão gratuita (Letras, Leitura e Números, 1 aluno).</p><div class="row"><button class="btn primary" data-go="premium">Ver a versão completa</button></div></div>`;
+   ?`<div class="panel"><h3>Versão completa</h3><p>✅ Ativa neste aparelho${S.lic&&S.lic.email?' ('+esc(maskMail(S.lic.email))+')':''}.${S.lic&&PLANO_NOME[S.lic.plano]?' Plano: '+esc(PLANO_NOME[S.lic.plano])+'.':''}${S.lic&&S.lic.exp?' Cupom válido até '+esc(new Date(S.lic.exp).toLocaleDateString('pt-BR'))+'.'+(S.lic.exp-Date.now()<3*864e5?' ⚠️ Está perto de vencer.':''):''}</p><div class="row"><button class="chip" data-act="licOff">Desativar neste aparelho</button></div>${supHTML()}</div>`
+   :`${fimHTML()}<div class="panel"><h3>Versão completa</h3><p>Você está na versão gratuita (Letras, Leitura e Números, 1 aluno).</p><div class="row"><button class="btn primary" data-go="premium">Ver a versão completa</button></div></div>`;
 }
 /* confere a cada 3 dias se a assinatura continua ativa (cancelamento, atraso ou reembolso travam de novo). Sem internet, nada muda. */
 async function licBoot(){
   if(!licOn()||!S.lic||!S.lic.ok||!S.lic.email)return;
-  if(S.lic.exp&&S.lic.exp<=Date.now()){delete S.lic;save();render();return;}
+  if(S.lic.exp&&S.lic.exp<=Date.now()){S.licFim={tipo:'cupom',em:S.lic.exp};delete S.lic;save();render();return;}
   if(Date.now()-(S.lic.chk||0)<3*864e5)return;
   try{
     const j=await licCall('/checar',S.lic.email);
     if(j&&j.ok){S.lic.chk=Date.now();if(j.plano){S.lic.plano=j.plano;S.lic.perfis=+j.perfis||0;}S.lic.exp=+j.exp||0;save();}
-    else if(j&&j.revoked){delete S.lic;save();render();}
+    else if(j&&j.revoked){S.licFim={tipo:S.lic.exp?'cupom':'assinatura',em:S.lic.exp||0};delete S.lic;save();render();}
   }catch(e){}
 }
 /* ========== convite para instalar o app (tela inicial do celular) ==========
@@ -3425,6 +3456,101 @@ async function licBoot(){
   window.addEventListener('appinstalled',()=>{evt=null;close();});
   if(ios&&!standalone())setTimeout(()=>show('ios'),2500);
 })();
+/* ========== atividades novas por faixa: 8–9, 10–11 e 12–15 anos ========== */
+function txtOpts(ans,arr){return shuffle(Array.from(new Set([ans].concat(arr)))).map(o=>({h:`<span class="otext">${esc(o)}</span>`,ok:o===ans}));}
+function numQ(dom,lab,text,ans,say){return {dom:dom,lab:lab,ans:ans,stem:`<span class="stemtext">${esc(text)}</span>`,prompt:'Qual é a resposta?',say:[{t:say||text}],noauto:true,opts:bigOpts(ans),cols:2};}
+function uniq(gen,n){const out=[],seen=new Set();let g=0;while(out.length<n&&g++<200){const q=gen();if(seen.has(q.lab))continue;seen.add(q.lab);out.push(q);}return out;}
+const NOMES=['Ana','Pedro','Lia','Davi','Bia','Caio','Rita','Theo'];
+/* ---- 8–9 anos ---- */
+function qProblemas(){
+  return uniq(()=>{
+    const t=rand(5),n=pick(NOMES,1)[0];let a,b,x,txt;
+    if(t===0){a=rand(60)+20;b=rand(30)+10;x=a+b;txt=n+' tinha '+a+' figurinhas e ganhou mais '+b+'. Com quantas ficou?';}
+    else if(t===1){a=rand(6)+4;b=rand(7)+3;x=a*b;txt='Cada pacote tem '+a+' biscoitos. Quantos biscoitos há em '+b+' pacotes?';}
+    else if(t===2){a=rand(50)+40;b=rand(30)+10;x=a-b;txt=n+' tinha '+a+' reais e gastou '+b+'. Quanto sobrou?';}
+    else if(t===3){b=rand(5)+3;x=rand(7)+3;a=b*x;txt='Foram repartidas '+a+' balas igualmente entre '+b+' crianças. Quantas balas cada uma recebeu?';}
+    else{a=rand(120)+100;b=rand(60)+30;x=a-b;txt='Um livro tem '+a+' páginas e '+n+' já leu '+b+'. Quantas páginas faltam?';}
+    return numQ('rac','Problema: '+txt,txt,x);
+  },6);
+}
+function qFracoes(){
+  return uniq(()=>{
+    const t=rand(4);let n,x,txt;
+    if(t===0){x=rand(9)+3;n=x*2;txt='Quanto é a metade de '+n+'?';}
+    else if(t===1){x=rand(8)+2;n=x*4;txt='Quanto é um quarto de '+n+'?';}
+    else if(t===2){x=rand(8)+2;n=x*3;txt='Quanto é um terço de '+n+'?';}
+    else{n=rand(12)+4;x=n*3;txt='Quanto é o triplo de '+n+'?';}
+    return numQ('calc','Fração: '+txt,txt,x);
+  },6);
+}
+const PLU=[['pão','pães',['pãos','pões']],['papel','papéis',['papeis','papels']],['animal','animais',['animales','animals']],['lápis','lápis',['lápises','lápi']],['mão','mãos',['mães','mões']],['cidadão','cidadãos',['cidadães','cidadões']],['jovem','jovens',['jovems','jóvens']],['avião','aviões',['aviães','aviãos']],['nariz','narizes',['narizs','narises']],['luz','luzes',['luzs','lúzes']],['canal','canais',['canales','canals']],['limão','limões',['limãos','limães']]];
+function qPlural(){
+  return pick(PLU,6).map(it=>({dom:'ling',lab:'Plural de '+it[0],ans:it[1],stem:`<span class="stemtext">Qual é o plural de <b>${esc(it[0])}</b>?</span>`,prompt:'Toque no plural certo.',say:[{t:'Qual é o plural de '+it[0]+'?'}],noauto:true,opts:txtOpts(it[1],it[2]),cols:1}));
+}
+const ANT=[['alto','baixo',['largo','forte']],['quente','frio',['morno','seco']],['cheio','vazio',['pesado','cansado']],['rápido','lento',['veloz','curto']],['claro','escuro',['limpo','leve']],['começo','fim',['meio','início']],['sempre','nunca',['muito','quase']],['gostar','detestar',['amar','querer']],['subir','descer',['pular','correr']],['perto','longe',['junto','ao lado']],['abrir','fechar',['mexer','soltar']],['dia','noite',['tarde','manhã']]];
+function qAntonimos(){
+  return pick(ANT,6).map(it=>({dom:'ling',lab:'Contrário de '+it[0],ans:it[1],stem:`<span class="stemtext">Qual palavra tem o sentido <b>contrário</b> de <b>${esc(it[0])}</b>?</span>`,prompt:'Toque no contrário.',say:[{t:'Qual palavra tem o sentido contrário de '+it[0]+'?'}],noauto:true,opts:txtOpts(it[1],it[2]),cols:2}));
+}
+/* ---- 10–11 anos ---- */
+const FD=[['1/2','0,5',['0,2','1,2']],['1/4','0,25',['0,4','0,14']],['3/4','0,75',['0,34','0,7']],['1/10','0,1',['0,01','1,10']],['1/5','0,2',['0,5','0,15']],['3/10','0,3',['0,03','3,10']],['2/5','0,4',['0,25','0,2']],['1/100','0,01',['0,1','1,00']]];
+function qFracDec(){
+  return pick(FD,6).map(it=>({dom:'calc',lab:'Fração '+it[0]+' em decimal',ans:it[1],stem:`<span class="eq">${it[0]} = ?</span>`,prompt:'Qual número decimal é igual à fração?',say:[{t:'Qual número decimal é igual a '+it[0].replace('/',' sobre ')+'?'}],noauto:true,opts:txtOpts(it[1],it[2]),cols:2}));
+}
+function qPerimArea(){
+  return uniq(()=>{
+    const a=rand(9)+3,b=rand(8)+2,per=rand(2)===0;
+    const txt='Um retângulo tem '+a+' cm de comprimento e '+b+' cm de largura. '+(per?'Qual é o perímetro (soma de todos os lados), em cm?':'Qual é a área, em cm²?');
+    return numQ('rac',(per?'Perímetro ':'Área ')+a+'×'+b,txt,per?2*(a+b):a*b);
+  },6);
+}
+/* ---- 12–15 anos ---- */
+function qPorcent(){
+  return uniq(()=>{
+    const t=rand(3);let txt,x;
+    if(t===0){const p=pick([10,20,25,50],1)[0],n=(100/p)*(rand(8)+2);x=n*p/100;txt='Quanto é '+p+'% de '+n+'?';}
+    else if(t===1){const p=pick([10,20,25,50],1)[0],pr=(100/p)*(rand(6)+2)*2;x=pr-pr*p/100;txt='Uma camiseta custa R$ '+pr+' e está com '+p+'% de desconto. Quanto ela custa agora, em reais?';}
+    else{const n=pick([20,25,50,100],1)[0],k=rand(Math.floor(n/4))+1;x=k*100/n;txt=k+' de '+n+' alunos faltaram. Isso é quantos por cento?';}
+    return numQ('calc','Porcentagem: '+txt,txt,x);
+  },6);
+}
+function qEquacao(){
+  return uniq(()=>{
+    const t=rand(4),x=rand(11)+2;let txt;
+    if(t===0){const a=rand(15)+3;txt='x + '+a+' = '+(x+a);}
+    else if(t===1){const a=rand(7)+2;txt=a+'x = '+(a*x);}
+    else if(t===2){const a=rand(12)+2;txt='x − '+a+' = '+x;return numQ('rac','Equação '+txt,'Descubra o valor de x:  '+txt,x+a,'Descubra o valor de x.');}
+    else{const a=rand(7)+2,b=rand(10)+1;txt='2x + '+b+' = '+(2*x+b);}
+    return numQ('rac','Equação '+txt,'Descubra o valor de x:  '+txt,x,'Descubra o valor de x.');
+  },6);
+}
+const POTR=[['3²',9],['2⁵',32],['10³',1000],['√49',7],['√144',12],['5²',25],['4³',64],['√81',9],['2⁶',64],['√100',10],['6²',36],['√225',15]];
+function qPotencias(){
+  return pick(POTR,6).map(it=>({dom:'calc',lab:'Calcular '+it[0],ans:it[1],stem:`<span class="eq">${it[0]} = ?</span>`,prompt:'Quanto é?',say:[{t:it[0].replace('√','raiz quadrada de ').replace('²',' ao quadrado').replace('³',' ao cubo').replace('⁵',' elevado a cinco').replace('⁶',' elevado a seis')}],noauto:true,opts:bigOpts(it[1]),cols:2}));
+}
+const FIG=[['Ele é rápido como um raio.','Comparação'],['O tempo é um rio que não para.','Metáfora'],['Já pedi mil vezes para você chegar cedo!','Exagero (hipérbole)'],['O vento sussurrava segredos pela janela.','Personificação'],['Seus olhos são duas estrelas.','Metáfora'],['Estou morrendo de fome.','Exagero (hipérbole)'],['A cidade dorme tranquila.','Personificação'],['Forte como um touro.','Comparação']];
+function qFiguras(){
+  const O=['Comparação','Metáfora','Exagero (hipérbole)','Personificação'];
+  return pick(FIG,6).map(it=>({dom:'ling',lab:'Figura de linguagem: '+it[0],ans:it[1],stem:`<span class="stemtext">“${esc(it[0])}”</span>`,prompt:'Que recurso a frase usa?',say:[{t:it[0]}],noauto:true,opts:txtOpts(it[1],O),cols:1}));
+}
+const USOS=[['Não fui à festa ___ estava doente.','porque',['por que','porquê']],['___ você não veio ontem?','Por que',['Porque','Porquê']],['Eu quero ir, ___ não posso.','mas',['mais','más']],['Preciso de ___ tempo para estudar.','mais',['mas','más']],['Moro neste bairro ___ dois anos.','há',['a','à']],['Daqui ___ pouco eu chego.','a',['há','à']],['Ontem fui ___ escola de ônibus.','à',['a','há']],['Ele não disse o ___ não foi.','porquê',['por que','porque']],['Vou ___ a mala antes de viajar.','fazer',['fazê','fasser']],['Eles ___ uma casa nova.','têm',['tem','teem']]];
+function qUsos(){
+  return pick(USOS,6).map(it=>({dom:'ling',lab:'Complete: '+it[0],ans:it[1],stem:`<span class="stemtext">${esc(it[0])}</span>`,prompt:'Escolha a palavra certa.',say:[{t:it[0].replace('___','pausa')}],noauto:true,opts:txtOpts(it[1],it[2]),cols:2}));
+}
+/* ---- registro ---- */
+const NEW_ACTS=[
+ ['problemas','contas','Problemas do dia a dia','Compras, repartir e comparar',"🧾",qProblemas,['m2']],
+ ['fracoes','contas','Metade, quarto e terça parte','Frações no dia a dia','½',qFracoes,['m2']],
+ ['plural','leitura','Singular e plural','Qual é o plural certo?','📚',qPlural,['m2']],
+ ['antonimos','leitura','Palavras contrárias','Antônimos','↔️',qAntonimos,['m2']],
+ ['fracdec','contas','Frações e decimais','Fração, número decimal e metade','0,5',qFracDec,['b1']],
+ ['perimarea','contas','Perímetro e área','Medir figuras e resolver problemas','📐',qPerimArea,['b1','teen']],
+ ['porcent','contas','Porcentagem','Descontos e partes de um total','%',qPorcent,['teen']],
+ ['equacao','contas','Equações simples','Descubra o valor de x','x=',qEquacao,['teen']],
+ ['potencias','contas','Potências e raízes','Quadrado, cubo e raiz quadrada','x²',qPotencias,['teen']],
+ ['figuras','leitura','Figuras de linguagem','Metáfora, comparação e exagero','🎭',qFiguras,['teen']],
+ ['usos','leitura','Escreva sem confusão','Por que, porque, mas, mais, há, a…','✍️',qUsos,['b1','teen']]
+];
+NEW_ACTS.forEach(a=>{MQ(a[0],a[1],a[5]);MODS[a[1]].acts.push({id:a[0],t:a[2],d:a[3],g:a[4],bands:a[6]});});
 /* ========== início ========== */
 applyPrefs();
 if(S.cur&&!S.shared)setProfile(S.cur);
@@ -3432,7 +3558,7 @@ if(!P&&S.profiles.length===1&&!S.shared)setProfile(S.profiles[0].id);
 if(S.shared&&S.cur){S.cur=null;save();}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 if(!P)view={name:'who'};
-else if(S.privOk&&pendingSess())view={name:'avresume'};
+else if(S.privOk&&pendingSess()&&(!licOn()||(licensed()&&proOk())))view={name:'avresume'};
 hist=[{name:view.name,arg:view.arg}];hpos=0;
 try{history.replaceState({i:0},'');}catch(e){}
 applySkin();
