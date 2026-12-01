@@ -824,3 +824,25 @@ a.btn.primary{display:inline-block;text-decoration:none;text-align:center}
   .bnav{left:max(18px,calc((100vw - 1280px)/2 - 126px))}
   body[data-view="home"] .mtiles{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+/* ===== v59 — capivara apoiada na faixa laranja + toque moderno ===== */
+body.mundo .mhero{position:relative;z-index:4;margin-bottom:10px}
+body.mundo .mhero+*{position:relative;z-index:2}
+body.mundo .mcap{transform:translateY(clamp(16px,5vw,26px));pointer-events:none}
+body.mundo .mcap::before{bottom:-4px;height:34%}
+/* acabamento mais moderno (mesmas cores) */
+body.mundo .xp,body.mundo .mside .bubble{background:color-mix(in srgb,#fff 88%,transparent);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px -12px rgba(30,60,140,.35)}
+body.mundo .chal{box-shadow:0 10px 24px -10px rgba(255,90,60,.6),0 4px 0 rgba(120,40,20,.16);position:relative;overflow:hidden}
+body.mundo .chal::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:shine 5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+body.mundo .mtile{box-shadow:0 8px 20px -8px rgba(20,36,107,.45),0 4px 0 rgba(20,36,107,.14);transition:transform .18s var(--ease),box-shadow .18s}
+body.mundo .mtile:active{transform:translateY(2px) scale(.985)}
+body.mundo .act{box-shadow:0 10px 24px -12px rgba(30,60,140,.4);transition:transform .18s var(--ease),box-shadow .18s}
+body.mundo .act:hover{box-shadow:0 16px 30px -12px rgba(30,60,140,.45)}
+body.mundo .starpill,body.mundo .iconbtn,body.mundo .hdchip{background:color-mix(in srgb,#fff 85%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 16px -8px rgba(30,60,140,.45)}
+@media (prefers-reduced-motion:reduce){body.mundo .chal::after{animation:none}}
+@media (min-width:1024px){
+  body.mundo .mhero{grid-template-columns:minmax(0,300px) minmax(0,520px);justify-content:start;gap:6px 36px;align-items:end}
+  body.mundo .mcap .cfig{max-width:300px}
+  body.mundo .mcap::before{left:-14px;right:-14px}
+  body.mundo .mside .bubble h1{font-size:30px}
+}
