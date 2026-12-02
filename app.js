@@ -374,7 +374,8 @@ function missionBtn(d){
   const w=worlds(),left=w.filter(k=>!d[k]);
   if(!left.length)return '<p class="missiondone">Missão de hoje cumprida! Você pode jogar mais quando quiser.</p>';
   const k=left[0],cont=left.length<w.length;
-  return '<button class="btn primary mission" style="--c:var(--c-'+k+')" data-go="menu"'+dataArg(k)+' aria-label="'+(cont?'Continuar':'Começar')+' minha missão: '+esc(TILE[k]||MODS[k].title)+'">'+(cont?'Continuar minha missão':'Começar minha missão')+' <span aria-hidden="true">›</span></button><small class="missionnext">Próximo: '+esc(TILE[k]||MODS[k].title)+'</small>';
+  const bd=BADGE[k]||['★',''];
+  return '<button class="btn primary mission" style="--c:var(--c-'+k+')" data-go="menu"'+dataArg(k)+' aria-label="'+(cont?'Continuar':'Começar')+' minha missão: '+esc(TILE[k]||MODS[k].title)+'"><span class="mico" aria-hidden="true">'+bd[0]+'</span><span class="mtx"><b>'+(cont?'Continuar minha missão':'Começar minha missão')+'</b><small>Próximo: '+esc(TILE[k]||MODS[k].title)+'</small></span><span aria-hidden="true" class="mgo">›</span></button>';
 }
 function routineHTML(){
   const R=P.routine||[];
@@ -828,6 +829,7 @@ function render(){
   gateAdult();
   gateLic();
   document.body.dataset.view=view.name;
+  {const a=view.arg,w=typeof a==='string'?a:(a&&a.m)||'';if((view.name==='menu'||view.name==='act')&&w)document.body.dataset.world=w;else delete document.body.dataset.world;}
   if(bare)document.body.classList.remove('hasnav');
   app.innerHTML=bare?'<main id="main"></main>':'<button class="skip" data-act="skipmain">Ir para o conteúdo</button>'+(S.skin==='mundo'?'<div class="grass" aria-hidden="true"></div>':'')+headerHTML()+'<main id="main"></main>'+navHTML();
   const f=screens[view.name]||screens.home;
@@ -871,11 +873,11 @@ const MT=[['letras','Mundo das Letras','abc','linear-gradient(160deg,#6DB6FF,#3F
 function homeMundo(m,d,done,ri){
   m.innerHTML=`<section class="mhero"><div class="mcap">${S.masc?mascot('happy','big'):''}</div>
   <div class="mside"><div class="bubble"><h1>${saudacao()}, ${esc(P?P.name.split(' ')[0]:'')}!</h1><p>O que vamos aprender hoje?</p></div>${progressCompact(ri)}</div></section>
-  ${routineHTML()}${recHTML()}${challengeHTML()}${avPendHTML()}${projCardHTML()}
+  ${routineHTML()}${recHTML()}${challengeHTML()}${avPendHTML()}
   <div class="xp"><div class="rx"><span>🎯 Minha Missão de Hoje</span><span class="pillc">${done}/${worlds().length}</span></div>
   <div class="badges">${worlds().map(k=>`<div class="badge${d[k]?' done':''}" style="--c:var(--c-${k})"><span>${d[k]?'✓':BADGE[k][0]}</span>${BADGE[k][1]}</div>`).join('')}</div>${missionBtn(d)}</div>
   <div class="mtiles">${worlds().map(k=>MT.find(t=>t[0]===k)).filter(Boolean).map(t=>`<button class="mtile" style="--bg-t:${t[3]};--tc:${t[4]}" data-go="menu"${dataArg(t[0])}><img src="${MIMG[t[2]]}" alt="" aria-hidden="true"><span class="mt">${t[1]}${lockBadge(t[0])}</span><i class="chev" aria-hidden="true">›</i></button>`).join('')}</div>
-  <div class="row"><button class="chip" data-act="skinpick">Trocar tema</button><button class="chip" data-go="armario">👕 Armário da Capi</button></div>`;
+  ${projCardHTML()}<div class="row"><button class="chip" data-act="skinpick">Trocar tema</button><button class="chip" data-go="armario">👕 Armário da Capi</button></div>`;
 }
 screens.progress=m=>{
   const ri=rankInfo(),d=S.day.d===today()?S.day.m:{},done=worlds().filter(k=>d[k]).length;
@@ -943,16 +945,18 @@ function result(m,o){
   S.rounds[o.key]=(S.rounds[o.key]||0)+1;markToday(o.module);save();
   sfx.win();if(S.reinf==='stars')confetti();
   const r=o.earned/o.total;
+  const dayT=dayAdd(o.earned,o.total);
   const stk=giveSticker();
   const nacc=ACC.find(a=>a.need===roundsAll());
   const msg=r===1?'Perfeito! Tudo certo de primeira!':r>=0.6?'Muito bem! Continue assim!':'Boa tentativa! Vamos jogar de novo?';
   m.innerHTML=`<section class="result" style="--c:var(--c-${o.module})"><div class="medal">${mascot('cheer')}</div><h2>${msg}</h2>
-  <p class="score"><b>${o.earned}</b> de ${o.total} de primeira</p>${o.extra?`<p class="score"><b>${esc(o.extra)}</b></p>`:''}${stk?`<p class="stkline">Nova figurinha: <span>${stk}</span></p>`:''}${nacc?`<p class="stkline">A Capi ganhou: <span>${nacc.ico}</span> ${nacc.n}! <button class="chip" data-go="armario">Ver no armário</button></p>`:''}
+  <p class="score"><b>${o.earned}</b> de ${o.total} de primeira</p>${o.extra?`<p class="score"><b>${esc(o.extra)}</b></p>`:''}<p class="daysum">Hoje: <b>${dayT.ok}</b> de ${dayT.tot} de primeira</p>${stk?`<p class="stkline">Nova figurinha: <span>${stk}</span></p>`:''}${nacc?`<p class="stkline">A Capi ganhou: <span>${nacc.ico}</span> ${nacc.n}! <button class="chip" data-go="armario">Ver no armário</button></p>`:''}
   <div class="row"><button class="btn primary" id="again">Jogar de novo</button><button class="btn" id="menuBtn">Voltar ao menu</button></div></section>`;
   $('#again',m).onclick=()=>{sfx.tap();o.again();};
   $('#menuBtn',m).onclick=()=>{sfx.tap();backTo.apply(null,o.back);};
   say({t:msg});
   const A=achievementsFor(o,r,stk,nacc);
+  const md=missionDoneNow(dayT);if(md)A.unshift(md);
   if(A.length)setTimeout(()=>{if(m.querySelector('.result'))celebrate(A);},900);
 }
 function playbar(i,n){
@@ -3919,6 +3923,61 @@ screens.painel=m=>{
 actions.pFiltro=b=>{PST=b.dataset.v;render();};
 actions.pRep=b=>{setProfile(b.dataset.id);go('report');};
 actions.pAv=b=>{setProfile(b.dataset.id);go('aval');};
+/* ===== v61: Capi reage no jogo, resumo do dia e celebração da missão ===== */
+function dayAdd(ok,tot){
+  if(!P)return {ok:ok,tot:tot};
+  if(!P.dsum||P.dsum.d!==today())P.dsum={d:today(),ok:0,tot:0};
+  P.dsum.ok+=ok;P.dsum.tot+=tot;save();
+  return P.dsum;
+}
+function missionDoneNow(t){
+  if(!P)return null;
+  const d=S.day.d===today()?S.day.m:{};
+  if(!worlds().every(k=>d[k]))return null;
+  if(P.mdone===today())return null;
+  P.mdone=today();save();
+  const pct=t.tot?Math.round(100*t.ok/t.tot):0;
+  return {ico:'🏅',title:'Missão de hoje cumprida!',sub:'Hoje você acertou '+t.ok+' de '+t.tot+' de primeira ('+pct+'%). Volte amanhã para mais!'};
+}
+/* Capi: sequência de acertos + estrelinha voando */
+const _capiSet0=capiSet;
+capiSet=function(m,st,txt){
+  const c=$('#capi',m);
+  if(c){
+    if(st==='happy'){c.dataset.sk=(+c.dataset.sk||0)+1;}
+    else if(st==='try'){c.dataset.sk=0;}
+    const n=+c.dataset.sk||0;
+    if(st==='happy'&&n>=3&&!txt)txt='Sequência de '+n+' acertos! 🔥';
+  }
+  _capiSet0(m,st,txt);
+  if(c&&st==='happy'&&S.anim!==false){
+    const f=document.createElement('span');f.className='plus1';f.textContent='+1 ⭐';f.setAttribute('aria-hidden','true');
+    c.appendChild(f);setTimeout(()=>f.remove(),1100);
+  }
+};
+/* ===== v63: anéis no Meu Progresso, tela vazia com Capi, área dos adultos sóbria ===== */
+function ringSVG(pct,color,big,small){
+  const R=38,C=2*Math.PI*R,p=Math.max(0,Math.min(100,pct));
+  return '<svg viewBox="0 0 100 100" class="ring" role="img" aria-label="'+esc(big)+' '+esc(small)+'"><circle cx="50" cy="50" r="'+R+'" fill="none" stroke="rgba(120,140,200,.22)" stroke-width="11"/><circle cx="50" cy="50" r="'+R+'" fill="none" stroke="'+color+'" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+(C*p/100).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 50 50)"/><text x="50" y="54" text-anchor="middle" class="rbig">'+esc(big)+'</text></svg>';
+}
+(function(){
+  const orig=screens.progress;
+  screens.progress=m=>{
+    orig(m);
+    const ri=rankInfo(),d=S.day.d===today()?S.day.m:{},W=worlds(),done=W.filter(k=>d[k]).length;
+    const tot=W.reduce((a,k)=>a+roundsOf(k),0);
+    const rings='<div class="rings">'
+      +'<div class="rg">'+ringSVG(100*done/W.length,'#19A974',done+'/'+W.length,'missões hoje')+'<small>Missões de hoje</small></div>'
+      +'<div class="rg">'+ringSVG(ri.pct,'#2F78E6',ri.pct+'%','nível')+'<small>Rumo a '+esc(ri.next?ri.next[1]:ri.name)+'</small></div>'
+      +'<div class="rg">'+ringSVG(Math.min(100,100*streakNow()/7),'#FF7A3D','🔥'+streakNow(),'dias seguidos')+'<small>Dias seguidos</small></div></div>';
+    const h=m.querySelector('.mtitle');
+    if(h)h.insertAdjacentHTML('afterend',rings);
+    if(!tot){
+      const last=m.querySelector('.xp:last-of-type');
+      if(last)last.insertAdjacentHTML('beforebegin','<div class="empty"><div class="capi" data-st="idle">'+mascot('happy','sm')+'</div><p><b>Vamos começar?</b><br>Faça a primeira rodada e o seu progresso aparece aqui.</p><button class="btn primary" data-go="home">Ir para a missão</button></div>');
+    }
+  };
+})();
 /* ========== início ========== */
 applyPrefs();
 recInit();
