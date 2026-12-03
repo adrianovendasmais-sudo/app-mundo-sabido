@@ -33,7 +33,7 @@ const PRIV_CONTACT='WhatsApp (83) 99365-9725 ou e-mail '+SUP_MAIL;         /* no
    Estrelas, rodadas, dia e tema também ficam no aluno. S guarda só a lista de alunos e o aluno atual. */
 const DEFAULT_PREFS={rate:0.85,sound:true,auto:'listen',upper:true,big:false,legible:false,
   fx:true,conf:true,anim:true,masc:true,dots:true,vol:1,fewOpts:false,mediated:false,
-  pv:2,pausebtn:true,pauseSec:120,reinf:'stars',goalTokens:5,reward:'Hora de brincar!',interest:'',vPt:'',vEn:'',vrec:true};
+  pv:2,pausebtn:true,pauseSec:120,reinf:'stars',goalTokens:5,reward:'Hora de brincar!',interest:'',vPt:'',vEn:'',vrec:true,noite:'off'};
 const GUEST=Object.assign({},DEFAULT_PREFS);
 let S={cur:null,profiles:[]};
 let P=null,SESS=null;
@@ -2849,6 +2849,8 @@ screens.parents=m=>{
   <p>“Menos opções” vale só para a prática livre. Na avaliação guiada as perguntas não mudam.</p>
   </details>
 
+  <details class="panel"><summary><h3>Modo noite</h3></summary><p>Fundo azul-escuro, mais confortável para estudar à noite.</p><div class="seg">${PO('noite','off','Desligado')}${PO('noite','auto','Automático (depois das 19h)')}${PO('noite','on','Sempre ligado')}</div></details>
+
   <details class="panel"><summary><h3>Tema deste aluno</h3></summary><div class="seg">
   <button data-act="skin" data-v="mundo" aria-pressed="${P.skin==='mundo'}">Mundo das Descobertas</button>
   <button data-act="skin" data-v="algodao" aria-pressed="${P.skin==='algodao'}">Algodão-doce</button>
@@ -3955,6 +3957,72 @@ capiSet=function(m,st,txt){
     c.appendChild(f);setTimeout(()=>f.remove(),1100);
   }
 };
+/* ===== v63: anéis no Meu Progresso, tela vazia com Capi, área dos adultos sóbria ===== */
+function ringSVG(pct,color,big,small){
+  const R=38,C=2*Math.PI*R,p=Math.max(0,Math.min(100,pct));
+  return '<svg viewBox="0 0 100 100" class="ring" role="img" aria-label="'+esc(big)+' '+esc(small)+'"><circle cx="50" cy="50" r="'+R+'" fill="none" stroke="rgba(120,140,200,.22)" stroke-width="11"/><circle cx="50" cy="50" r="'+R+'" fill="none" stroke="'+color+'" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+(C*p/100).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 50 50)"/><text x="50" y="54" text-anchor="middle" class="rbig">'+esc(big)+'</text></svg>';
+}
+(function(){
+  const orig=screens.progress;
+  screens.progress=m=>{
+    orig(m);
+    const ri=rankInfo(),d=S.day.d===today()?S.day.m:{},W=worlds(),done=W.filter(k=>d[k]).length;
+    const tot=W.reduce((a,k)=>a+roundsOf(k),0);
+    const rings='<div class="rings">'
+      +'<div class="rg">'+ringSVG(100*done/W.length,'#19A974',done+'/'+W.length,'missões hoje')+'<small>Missões de hoje</small></div>'
+      +'<div class="rg">'+ringSVG(ri.pct,'#2F78E6',ri.pct+'%','nível')+'<small>Rumo a '+esc(ri.next?ri.next[1]:ri.name)+'</small></div>'
+      +'<div class="rg">'+ringSVG(Math.min(100,100*streakNow()/7),'#FF7A3D','🔥'+streakNow(),'dias seguidos')+'<small>Dias seguidos</small></div></div>';
+    const h=m.querySelector('.mtitle');
+    if(h)h.insertAdjacentHTML('afterend',rings);
+    if(!tot){
+      const last=m.querySelector('.xp:last-of-type');
+      if(last)last.insertAdjacentHTML('beforebegin','<div class="empty"><div class="capi" data-st="idle">'+mascot('happy','sm')+'</div><p><b>Vamos começar?</b><br>Faça a primeira rodada e o seu progresso aparece aqui.</p><button class="btn primary" data-go="home">Ir para a missão</button></div>');
+    }
+  };
+})();
+/* ===== v64: modo noite, apresentação inicial e abertura ===== */
+function noiteOn(){const m=S.noite||'off',h=new Date().getHours();return m==='on'||(m==='auto'&&(h>=19||h<5));}
+const _applyPrefs0=applyPrefs;
+applyPrefs=function(){
+  _applyPrefs0();
+  const r=document.documentElement;
+  if(noiteOn())r.setAttribute('data-theme','dark');else r.removeAttribute('data-theme');
+  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',noiteOn()?'#11173A':'#3B5BDB');
+};
+/* apresentação: 3 telas curtas, só na primeira vez de cada aluno */
+const ONB=[
+  {i:'🎒',h:'Sua missão do dia',p:'Todo dia tem uma missão com várias áreas: letras, números, leitura e mais. É só tocar no botão grande.',say:'Todo dia tem uma missão com várias áreas. É só tocar no botão grande.'},
+  {i:'⭐',h:'Ganhe estrelas',p:'Cada resposta certa vale estrela. Com estrelas você sobe de nível e ganha figurinhas e roupas para a Capi.',say:'Cada resposta certa vale estrela. Com estrelas você sobe de nível e ganha figurinhas.'},
+  {i:'🔊',h:'Eu leio para você',p:'Toque nos botões de som quando quiser ouvir de novo. Pode errar à vontade: eu ajudo você a tentar outra vez!',say:'Toque nos botões de som quando quiser ouvir de novo. Pode errar à vontade, eu ajudo você.'}
+];
+let ONB_OPEN=false;
+const _welcomeShow0=welcomeShow;
+welcomeShow=function(){
+  if(P&&!P.onb&&!ONB_OPEN&&!PAUSED&&view.name==='home'&&!document.querySelector('.ovl'))return onbShow(0);
+  _welcomeShow0();
+};
+function onbShow(i){
+  ONB_OPEN=true;
+  const o=ONB[i],last=i===ONB.length-1;
+  document.querySelectorAll('.ovl.onb').forEach(x=>x.remove());
+  const d=overlay('<div class="onbi" aria-hidden="true">'+o.i+'</div><h2>'+esc(o.h)+'</h2><p>'+esc(o.p)+'</p><div class="onbd" aria-hidden="true">'+ONB.map((_,j)=>'<i'+(j===i?' class="on"':'')+'></i>').join('')+'</div><button class="btn primary" id="onbGo" style="--c:var(--c-letras)">'+(last?'Entendi!':'Próximo')+'</button><button class="chip" id="onbHear" type="button">🔊 Ouvir</button>'+(last?'':'<button class="chip" id="onbSkip" type="button">Pular</button>'),'onb');
+  const fin=()=>{stopSpeech();d.remove();ONB_OPEN=false;P.onb=1;save();setTimeout(_welcomeShow0,60);};
+  d.querySelector('#onbGo').onclick=()=>{stopSpeech();if(last)fin();else onbShow(i+1);};
+  d.querySelector('#onbHear').onclick=()=>say([{t:o.say}]);
+  const sk=d.querySelector('#onbSkip');if(sk)sk.onclick=fin;
+  setTimeout(()=>{try{d.querySelector('#onbGo').focus();}catch(e){}},50);
+  if(i===0)say([{t:o.say}]);
+}
+/* abertura com a Capi (some quando o app carrega) */
+(function(){
+  try{
+    const a=document.getElementById('app');if(!a||document.getElementById('splash'))return;
+    const s=document.createElement('div');s.id='splash';s.setAttribute('aria-hidden','true');
+    s.innerHTML='<div class="spc">'+mascot('happy','big')+'</div><div class="spt">Mundo das <b>Descobertas</b></div>';
+    document.body.appendChild(s);
+    setTimeout(()=>{s.classList.add('out');setTimeout(()=>s.remove(),500);},900);
+  }catch(e){}
+})();
 /* ========== início ========== */
 applyPrefs();
 recInit();
