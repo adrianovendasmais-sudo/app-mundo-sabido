@@ -375,7 +375,7 @@ function missionBtn(d){
   if(!left.length)return '<p class="missiondone">Missão de hoje cumprida! Você pode jogar mais quando quiser.</p>';
   const k=left[0],cont=left.length<w.length;
   const bd=BADGE[k]||['★',''];
-  return '<button class="btn primary mission" style="--c:var(--c-'+k+')" data-go="menu"'+dataArg(k)+' aria-label="'+(cont?'Continuar':'Começar')+' minha missão: '+esc(TILE[k]||MODS[k].title)+'"><span class="mico" aria-hidden="true">'+bd[0]+'</span><span class="mtx"><b>'+(cont?'Continuar minha missão':'Começar minha missão')+'</b><small>Próximo: '+esc(TILE[k]||MODS[k].title)+'</small></span><span aria-hidden="true" class="mgo">›</span></button>';
+  return '<button class="btn primary mission" style="--c:var(--c-'+k+');--p:'+Math.round(100*(w.length-left.length)/w.length)+'%" data-go="menu"'+dataArg(k)+' aria-label="'+(cont?'Continuar':'Começar')+' minha missão: '+esc(TILE[k]||MODS[k].title)+'"><span class="mico" aria-hidden="true">'+bd[0]+'</span><span class="mtx"><b>'+(cont?'Continuar minha missão':'Começar minha missão')+'</b><small>Próximo: '+esc(TILE[k]||MODS[k].title)+'</small></span><span aria-hidden="true" class="mgo">›</span></button>';
 }
 function routineHTML(){
   const R=P.routine||[];
@@ -3973,13 +3973,23 @@ function ringSVG(pct,color,big,small){
       +'<div class="rg">'+ringSVG(ri.pct,'#2F78E6',ri.pct+'%','nível')+'<small>Rumo a '+esc(ri.next?ri.next[1]:ri.name)+'</small></div>'
       +'<div class="rg">'+ringSVG(Math.min(100,100*streakNow()/7),'#FF7A3D','🔥'+streakNow(),'dias seguidos')+'<small>Dias seguidos</small></div></div>';
     const h=m.querySelector('.mtitle');
-    if(h)h.insertAdjacentHTML('afterend',rings);
+    if(h)h.insertAdjacentHTML('afterend',rings+worldBars());
     if(!tot){
       const last=m.querySelector('.xp:last-of-type');
       if(last)last.insertAdjacentHTML('beforebegin','<div class="empty"><div class="capi" data-st="idle">'+mascot('happy','sm')+'</div><p><b>Vamos começar?</b><br>Faça a primeira rodada e o seu progresso aparece aqui.</p><button class="btn primary" data-go="home">Ir para a missão</button></div>');
     }
   };
 })();
+
+/* Desempenho por mundo (todas as respostas já registradas) */
+function worldBars(){
+  const ar={};(P&&P.log?P.log:[]).filter(e=>!e.sid&&WNAME[e.mod||'']).forEach(e=>{const o=ar[e.mod]||(ar[e.mod]={n:0,ok:0});o.n++;if(e.ok1)o.ok++;});
+  const ks=worlds().filter(k=>WNAME[k]);
+  if(!ks.length)return '';
+  const rows=ks.map(k=>{const o=ar[k],pc=o&&o.n?Math.round(100*o.ok/o.n):null;
+    return '<div class="wb" style="--c:var(--c-'+k+')"><span class="wbn">'+esc(WNAME[k])+'</span><span class="wbt" role="img" aria-label="'+(pc===null?'ainda sem respostas':pc+'% de acerto')+'"><i style="width:'+(pc===null?0:pc)+'%"></i></span><b>'+(pc===null?'—':pc+'%')+'</b></div>';}).join('');
+  return '<div class="panel wbox"><h3>Desempenho por mundo</h3><p class="wbs">Respostas certas de primeira.</p>'+rows+'</div>';
+}
 /* ===== v64: modo noite, apresentação inicial e abertura ===== */
 function noiteOn(){const m=S.noite||'off',h=new Date().getHours();return m==='on'||(m==='auto'&&(h>=19||h<5));}
 const _applyPrefs0=applyPrefs;
@@ -4022,6 +4032,132 @@ function onbShow(i){
     document.body.appendChild(s);
     setTimeout(()=>{s.classList.add('out');setTimeout(()=>s.remove(),500);},900);
   }catch(e){}
+})();
+/* ===== v66: céu pela hora, Capi viva, cartão de resumo para compartilhar ===== */
+function todSet(){
+  const h=new Date().getHours(),t=h>=5&&h<12?'manha':h>=12&&h<17?'tarde':h>=17&&h<19?'entardecer':'noite';
+  if(document.documentElement.dataset.tod!==t)document.documentElement.dataset.tod=t;
+}
+todSet();setInterval(todSet,60000);
+/* cartão de resumo semanal como imagem */
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function weekCard(){
+  return new Promise(res=>{
+    const w=weekSummary(),nome=P.name.split(' ')[0],W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+    const c=cv.getContext('2d'),F='Fredoka,"Trebuchet MS",system-ui,sans-serif';
+    const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#6DB8FF');g.addColorStop(.55,'#CFE8FF');g.addColorStop(1,'#B7E48B');c.fillStyle=g;c.fillRect(0,0,W,H);
+    c.fillStyle='rgba(255,255,255,.35)';[[160,180,90],[900,140,60],[820,300,110]].forEach(a=>{c.beginPath();c.arc(a[0],a[1],a[2],0,7);c.fill();});
+    c.fillStyle='#14246B';c.textAlign='center';c.font='700 46px '+F;c.fillText('Resumo da semana',W/2,120);
+    c.font='800 96px '+F;c.fillText(nome,W/2,230);
+    const card=(x,y,ww,hh,big,small,col)=>{c.save();c.shadowColor='rgba(30,60,140,.3)';c.shadowBlur=30;c.shadowOffsetY=12;c.fillStyle='#fff';rrect(c,x,y,ww,hh,44);c.fill();c.restore();c.fillStyle=col;c.font='800 100px '+F;c.fillText(big,x+ww/2,y+hh/2+14);c.fillStyle='#4A5B94';c.font='700 34px '+F;c.fillText(small,x+ww/2,y+hh-34);};
+    card(70,290,300,250,w.dias+'/7','dias estudados','#2160CC');
+    card(390,290,300,250,w.pct+'%','de acerto','#3E9A22');
+    card(710,290,300,250,String(w.n),'respostas','#E06F0B');
+    c.fillStyle='#14246B';c.font='700 42px '+F;
+    const L=[];if(w.streak>=2)L.push('🔥 '+w.streak+' dias seguidos');L.push('⭐ '+w.stars+' estrelas');if(w.top)L.push('🎯 Mais praticou: '+WNAME[w.top]);
+    if(w.forte&&w.ar[w.forte].ok/w.ar[w.forte].n>=.8)L.push('👏 Foi muito bem em '+WNAME[w.forte]);
+    L.slice(0,4).forEach((t,i)=>{c.save();c.fillStyle='rgba(255,255,255,.9)';rrect(c,90,590+i*100,900,80,40);c.fill();c.restore();c.fillStyle='#14246B';c.textAlign='left';c.fillText(t,130,646+i*100);});
+    c.textAlign='center';
+    const fim=()=>{
+      const b=(S.brand&&S.brand.nome)||'Mundo das Descobertas';
+      c.fillStyle='#14246B';c.font='800 44px '+F;c.fillText(b,W/2,H-70);
+      cv.toBlob(res,'image/png');
+    };
+    const im=new Image();im.onload=()=>{const s=360;const hh=s*im.height/im.width;c.drawImage(im,W-s-40,H-hh-150,s,hh);fim();};im.onerror=fim;im.src=MIMG.capy;
+  });
+}
+actions.weekImg=async()=>{
+  const btn=$('[data-act="weekImg"]');if(btn)btn.textContent='Criando…';
+  try{
+    const blob=await weekCard(),file=new File([blob],'resumo-semana.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:'Resumo da semana no Mundo das Descobertas'});}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='resumo-semana.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);}
+  }catch(e){}
+  if(btn)btn.textContent='Compartilhar cartão (imagem)';
+};
+(function(){const o=weekHTML;weekHTML=function(){return o().replace('<button class="btn" data-act="weekCopy">','<button class="btn" data-act="weekImg">Compartilhar cartão (imagem)</button><button class="btn" data-act="weekCopy">');};})();
+/* ===== v67: toque (ripple), vibração, estrelas que pulam, cabeçalho em vidro ===== */
+(function(){
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ripple */
+  if(!reduce)document.addEventListener('pointerdown',e=>{
+    const b=e.target.closest&&e.target.closest('.btn,.opt,.mtile,.act,.chip,.chal');
+    if(!b||b.disabled)return;
+    const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*1.4,s=document.createElement('span');
+    s.className='rpl';s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';
+    if(getComputedStyle(b).position==='static')b.style.position='relative';
+    b.style.overflow=b.style.overflow||'hidden';
+    b.appendChild(s);setTimeout(()=>s.remove(),620);
+  },{passive:true});
+  /* estrelas pulam quando aumentam */
+  let last=null;
+  new MutationObserver(()=>{
+    const n=document.getElementById('starN');if(!n)return;
+    const v=+n.textContent;
+    if(last!==null&&v>last){const sp=n.closest('.starpill');if(sp&&!reduce){sp.classList.remove('bump');void sp.offsetWidth;sp.classList.add('bump');}}
+    last=v;
+  }).observe(document.body,{subtree:true,childList:true,characterData:true});
+  /* cabeçalho ganha vidro ao rolar */
+  const onScroll=()=>document.body.classList.toggle('scrolled',(window.scrollY||0)>8);
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+/* vibração leve ao acertar/errar (celulares que suportam) */
+(function(){
+  const o=capiSet;
+  capiSet=function(m,st,txt){
+    try{if(navigator.vibrate&&S.sound!==false){if(st==='happy')navigator.vibrate(18);else if(st==='try')navigator.vibrate([12,40,12]);}}catch(e){}
+    return o(m,st,txt);
+  };
+})();
+/* ===== v68: cenário ilustrado atrás do app ===== */
+(function(){
+  if(document.getElementById('scene'))return;
+  const d=document.createElement('div');d.id='scene';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">'
+  +'<g class="cl c1"><ellipse cx="70" cy="150" rx="46" ry="16"/><ellipse cx="102" cy="140" rx="34" ry="18"/><ellipse cx="46" cy="144" rx="28" ry="13"/></g>'
+  +'<g class="cl c2"><ellipse cx="310" cy="230" rx="52" ry="17"/><ellipse cx="338" cy="218" rx="34" ry="18"/><ellipse cx="282" cy="224" rx="30" ry="13"/></g>'
+  +'<g class="cl c3"><ellipse cx="190" cy="80" rx="40" ry="13"/><ellipse cx="214" cy="72" rx="28" ry="14"/></g>'
+  +'<path class="h0" d="M0 610 Q90 560 190 600 T400 585 V800 H0Z"/>'
+  +'<g class="castle"><rect x="300" y="520" width="14" height="46"/><rect x="322" y="505" width="16" height="62"/><rect x="346" y="528" width="14" height="38"/><path class="rf" d="M297 520 l10-18 l10 18Z M319 505 l11-22 l11 22Z M343 528 l10-16 l10 16Z"/></g>'
+  +'<path class="h1" d="M0 650 Q110 596 220 640 T400 626 V800 H0Z"/>'
+  +'<path class="h2" d="M0 700 Q120 660 240 696 T400 680 V800 H0Z"/>'
+  +'<g class="tr"><rect x="28" y="640" width="8" height="40"/><circle cx="32" cy="628" r="26"/><circle cx="52" cy="644" r="18"/><rect x="356" y="650" width="8" height="40"/><circle cx="360" cy="636" r="28"/><circle cx="338" cy="654" r="17"/></g>'
+  +'<path class="h3" d="M0 740 Q130 710 260 738 T400 726 V800 H0Z"/></svg>';
+  document.body.insertBefore(d,document.body.firstChild);
+})();
+/* ===== v69: artes opcionais (logo, cenários, poses da Capi) — se o arquivo existir, o app usa; senão mantém o visual atual ===== */
+const ARTE={};
+(function(){
+  const L={logo:'a-logo.png',cenDia:'a-cenario-dia.jpg',cenNoite:'a-cenario-noite.jpg',capi:'a-capi-oi.png',festa:'a-capi-festa.png',pensando:'a-capi-pensando.png',leitura:'a-capi-leitura.png',medalha:'a-medalha.png'};
+  const root=document.documentElement;
+  Object.keys(L).forEach(k=>{
+    const im=new Image();
+    im.onload=()=>{ARTE[k]=L[k];root.classList.add('art-'+k);root.style.setProperty('--art-'+k,'url('+L[k]+')');if(k==='capi'){try{MIMG.capy=L[k];document.querySelectorAll('img.mascot').forEach(x=>{if(x.getAttribute('src')!==L[k])x.setAttribute('src',L[k]);});}catch(e){}}};
+    im.src=L[k];
+  });
+})();
+function arteSwap(root,key){
+  if(!ARTE[key])return;
+  const im=root&&root.querySelector&&root.querySelector('img.mascot');
+  if(!im)return;
+  if(!im.dataset.orig)im.dataset.orig=im.getAttribute('src');
+  if(im.getAttribute('src')!==ARTE[key])im.setAttribute('src',ARTE[key]);
+}
+(function(){
+  const o=capiSet;
+  capiSet=function(m,st,txt){
+    o(m,st,txt);
+    const c=$('#capi',m);if(!c)return;
+    if(st==='happy'&&ARTE.festa)arteSwap(c,'festa');
+    else if(st==='try'&&ARTE.pensando)arteSwap(c,'pensando');
+    else{const im=c.querySelector('img.mascot');if(im&&im.dataset.orig&&im.getAttribute('src')!==im.dataset.orig)im.setAttribute('src',im.dataset.orig);}
+  };
+  const h=screens.home;
+  screens.home=function(m){
+    h.apply(this,arguments);
+    const noite=document.documentElement.dataset.tod==='noite'||document.documentElement.getAttribute('data-theme')==='dark';
+    if(noite&&ARTE.leitura)arteSwap(m.querySelector('.mcap'),'leitura');
+  };
 })();
 /* ========== início ========== */
 applyPrefs();
