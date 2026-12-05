@@ -1079,3 +1079,9 @@ html.art-cenNoite[data-tod="noite"] body.mundo #scene,html.art-cenNoite[data-the
 html.art-cenNoite[data-tod="noite"] body.mundo #scene svg,html.art-cenNoite[data-theme="dark"] body.mundo #scene svg{display:none}
 html.art-cenDia body.mundo .top::after{display:none}
 html.art-medalha .party .pico{width:150px;height:150px;font-size:0;background:var(--art-medalha) center/contain no-repeat}
+/* ===== v70 — baú diário ===== */
+.iconbtn.chest{background:linear-gradient(180deg,#FFD65A,#F2A100)!important;border-color:#FFF0B3!important;box-shadow:0 4px 0 #A86400,0 10px 14px -6px rgba(168,100,0,.6),inset 0 2px 0 rgba(255,255,255,.55)!important;font-size:22px;animation:chestwob 2.4s ease-in-out infinite}
+@keyframes chestwob{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-12deg)}82%{transform:rotate(10deg)}88%{transform:rotate(-6deg)}94%{transform:rotate(3deg)}}
+.ovl.bau .bauico{font-size:110px;line-height:1;animation:pop .6s cubic-bezier(.3,1.6,.5,1),chestwob 2s .6s ease-in-out infinite;filter:drop-shadow(0 12px 16px rgba(0,0,0,.3))}
+body:not([data-view="home"]):not([data-view="progress"]) .iconbtn.chest{display:none}
+@media (prefers-reduced-motion:reduce){.iconbtn.chest,.ovl.bau .bauico{animation:none}}
