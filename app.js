@@ -4179,6 +4179,46 @@ actions.bau=()=>{
   setTimeout(()=>{try{d.querySelector('#bauOk').focus();}catch(e){}},50);
   say([{t:'Baú aberto! Você ganhou três estrelas de presente.'}]);
 };
+/* ========== v71: faíscas de estrela quando acerta ========== */
+(function(){
+  if(typeof MutationObserver==='undefined')return;
+  const root=document.getElementById('app');if(!root)return;
+  const mo=new MutationObserver(ms=>{
+    for(const m of ms){
+      if(m.type!=='attributes'||m.attributeName!=='class')continue;
+      const t=m.target;
+      if(!t.classList||!t.classList.contains('right')||!t.classList.contains('opt')||t.__sp)continue;
+      t.__sp=1;
+      if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)continue;
+      const r=t.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+      for(let i=0;i<9;i++){
+        const s=document.createElement('span');s.className='spark';s.textContent=i%3?'⭐':'✨';
+        const a=Math.PI*2*i/9,d=50+Math.random()*40;
+        s.style.left=cx+'px';s.style.top=cy+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');
+        document.body.appendChild(s);setTimeout(()=>s.remove(),850);
+      }
+    }
+  });
+  mo.observe(root,{attributes:true,subtree:true,attributeFilter:['class']});
+})();
+/* ========== v72: cada Mundo mostra barrinha de exploração e selo de "feito hoje" ========== */
+(function(){
+  const orig=screens.home;
+  screens.home=function(m,a){
+    orig(m,a);
+    try{
+      if(!P||S.skin!=='mundo')return;
+      const cnt={};(P.log||[]).forEach(e=>{if(!e.sid&&e.mod)cnt[e.mod]=(cnt[e.mod]||0)+1;});
+      const d=S.day&&S.day.d===today()?S.day.m||{}:{};
+      m.querySelectorAll('.mtile[data-arg]').forEach(b=>{
+        let k;try{k=JSON.parse(b.dataset.arg);}catch(x){return;}
+        if(typeof k!=='string'||b.querySelector('.mbar'))return;
+        const pc=Math.min(100,Math.round((cnt[k]||0)*2));
+        b.insertAdjacentHTML('beforeend','<span class="mbar" aria-hidden="true"><i style="width:'+pc+'%"></i></span>'+(d[k]?'<span class="mdone" title="Feito hoje" aria-label="Feito hoje">✓</span>':''));
+      });
+    }catch(e){}
+  };
+})();
 /* ========== início ========== */
 applyPrefs();
 recInit();
