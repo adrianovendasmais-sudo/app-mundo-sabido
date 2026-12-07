@@ -1,0 +1,243 @@
+/* ============================================================
+   Mundo das Descobertas — visual v71
+   Tela inicial com o desenho do exemplo, só CSS,
+   sem mexer no app.js
+   Exemplo seguido: a tela inicial redesenhada (fundo azul
+   de céu com estrelas, saudação no topo, Capi grande com
+   balão "Vamos lá!", botão laranja "Continuar jogando",
+   cartão creme "Desafio do Dia", mundos em botões
+   arredondados e barra inferior branca arredondada).
+   Como instalar:
+   1. Suba este arquivo para a raiz do repositório, junto com
+      index.html, styles.css, app.js, visual-v69.css e
+      visual-v70.css
+   2. No index.html, logo depois da linha
+      <link rel="stylesheet" href="visual-v70.css">
+      acrescente:
+      <link rel="stylesheet" href="visual-v71.css">
+   3. O Cloudflare Pages publica sozinho a partir do GitHub.
+      Se o app já estiver aberto no celular, feche e abra
+      de novo para carregar o visual novo.
+   Não precisa rodar build.js: este arquivo é só CSS.
+   ------------------------------------------------------------
+   O que este arquivo NÃO faz (precisa de app.js):
+   - Não cria avatar da criança, baú de tesouro, engrenagem
+     de ajustes nem o texto "Escolha um Mundo:" — esses
+     elementos não existem no app hoje, e CSS não cria
+     elemento, texto ou imagem nova.
+   - Não muda os textos que já existem (saudação, nomes dos
+     mundos, "Desafio do Dia", "Continuar jogando").
+   - Não garante os mundos em 2 colunas: se o app monta a
+     lista em 1 coluna, só o app.js muda a grade; aqui os
+     cartões ficam no formato de pílula do exemplo, na
+     ordem que o app já usa.
+   ============================================================ */
+
+/* ---------- 1. Fundo de céu azul com estrelas, na inicial ----------
+   O gradiente azul claro e os pontinhos brancos imitam o
+   céu do exemplo. As estrelas são só CSS (radial-gradient),
+   sem imagem nova. Vale para a tela inicial e, mais suave,
+   para as outras telas do app. */
+body.mundo{
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,.95) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 12%, rgba(255,255,255,.9) 0 2px, transparent 3px),
+    radial-gradient(circle at 68% 38%, rgba(255,255,255,.8) 0 2px, transparent 3px),
+    radial-gradient(circle at 28% 62%, rgba(255,255,255,.7) 0 2px, transparent 3px),
+    radial-gradient(circle at 92% 58%, rgba(255,255,255,.85) 0 2px, transparent 3px),
+    linear-gradient(180deg, #7CC4F5 0%, #A8D8FA 34%, #CDE9FD 68%, #E8F5FE 100%);
+  background-attachment:fixed;
+}
+body.mundo[data-world="letras"]::after,
+body.mundo[data-world="leitura"]::after,
+body.mundo[data-world="contas"]::after,
+body.mundo[data-world="relogio"]::after,
+body.mundo[data-world="dinheiro"]::after,
+body.mundo[data-world="formas"]::after,
+body.mundo[data-world="mente"]::after,
+body.mundo[data-world="puzzle"]::after,
+body.mundo[data-world="ingles"]::after{
+  opacity:.55;
+}
+
+/* ---------- 2. Cartão de saudação no topo ----------
+   O cartão que já existe no topo (nome, pontos e barra)
+   vira um cartão branco-azulado, bem arredondado, como
+   no exemplo. O texto continua sendo o do app. */
+body.mundo .prow{
+  background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(219,239,255,.96));
+  border:2px solid #fff;
+  border-radius:28px;
+  box-shadow:0 10px 24px -12px rgba(20,36,107,.45), inset 0 2px 0 #fff;
+  padding:14px 16px;
+}
+body.mundo .mtitle{
+  color:#123A7A;
+  font-size:clamp(30px,7vw,38px);
+  letter-spacing:-.02em;
+}
+body.mundo .starpill{
+  background:linear-gradient(180deg, #FFF3C4, #FFE082);
+  border:2px solid #fff;
+  border-radius:999px;
+  box-shadow:0 6px 14px -6px rgba(146,64,14,.5);
+  color:#7C4A03;
+  font-size:24px;
+  padding:6px 14px;
+}
+
+/* ---------- 3. Barra de progresso dourada, como no exemplo ---------- */
+body.mundo .pbar2{
+  height:20px;
+  border-radius:999px;
+  background:linear-gradient(180deg, #DCEBFF, #BFD9F7);
+  border:2px solid #fff;
+  box-shadow:inset 0 2px 4px rgba(20,36,107,.18);
+}
+body.mundo .pbar2 i{
+  background:linear-gradient(180deg, #FFE45C, #FFB300);
+  border-radius:999px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.7);
+}
+
+/* ---------- 4. Capi grande à esquerda, com balão branco grande ----------
+   Na inicial a Capi cresce e o balão vira o balão branco
+   grande do exemplo, com o texto em laranja-marrom.
+   O texto do balão continua sendo o do app. */
+body.mundo .mcap .cfig{max-width:340px}
+body.mundo .capi .cfig{width:120px; height:120px; border-radius:50%}
+body.mundo .capi .cfig .mascot{width:118%; margin:-8% 0 0 -10%}
+body.mundo .capi{min-height:120px; gap:16px}
+body.mundo .cbub{
+  background:#fff;
+  border:3px solid #fff;
+  border-radius:28px;
+  box-shadow:0 12px 24px -12px rgba(20,36,107,.45);
+  color:#B45309;
+  font-size:26px;
+  font-weight:800;
+  line-height:1.2;
+  padding:16px 20px;
+}
+body.mundo .mside .bubble{
+  background:#fff;
+  border:3px solid #fff;
+  border-radius:28px;
+  box-shadow:0 12px 24px -12px rgba(20,36,107,.45);
+  color:#B45309;
+  font-size:26px;
+  font-weight:800;
+}
+
+/* ---------- 5. Botão "Continuar jogando": pílula laranja grande ----------
+   O botão principal da inicial vira a pílula laranja do
+   exemplo: bem alta, bordas totalmente redondas, texto
+   branco grande. Nas telas de jogo ele continua na cor
+   do mundo, como no v69. */
+body.mundo .btn.mission{
+  background:linear-gradient(180deg, #FFB03A 0%, #FF8A00 55%, #F97316 100%);
+  border:3px solid #FFD08A;
+  border-radius:999px;
+  box-shadow:0 8px 0 #D95D00, 0 16px 24px -10px rgba(217,93,0,.55),
+    inset 0 2px 0 rgba(255,255,255,.6), inset 0 -6px 12px rgba(0,0,0,.1);
+  color:#fff;
+  font-size:26px;
+  min-height:80px;
+  text-shadow:0 2px 2px rgba(0,0,0,.18);
+}
+body.mundo .btn.mission:active{
+  transform:translateY(5px);
+  box-shadow:0 3px 0 #D95D00, 0 8px 16px -8px rgba(217,93,0,.5);
+}
+
+/* ---------- 6. Cartão creme do "Desafio do Dia" ----------
+   O desafio vira o cartão creme/amarelo claro do exemplo,
+   com título marrom e cantos bem redondos. */
+body.mundo .chal{
+  background:linear-gradient(180deg, #FFF6D6, #FDEFC0);
+  border:2px solid #FFE9A8;
+  border-radius:32px;
+  box-shadow:0 10px 22px -12px rgba(146,64,14,.4), inset 0 2px 0 #fff;
+  min-height:84px;
+  padding:16px 18px;
+}
+body.mundo .chal b{color:#92400E; font-size:22px}
+body.mundo .chal small{color:#123A7A; font-size:16px}
+body.mundo .chal .ci{font-size:36px}
+
+/* ---------- 7. Mundos como pílulas coloridas, no estilo do exemplo ----------
+   Cada cartão de mundo vira uma pílula bem arredondada,
+   com gradiente da cor do mundo, texto branco e ícone
+   maior. A cor vem da variável --c do próprio cartão
+   quando o app define; o resto usa a cor do mundo pelo
+   atributo data-world do cartão. */
+body.mundo .mtile{
+  background:linear-gradient(180deg,
+    color-mix(in srgb, var(--c, var(--c-letras)) 72%, #fff) 0,
+    var(--c, var(--c-letras)) 52%,
+    color-mix(in srgb, var(--c, var(--c-letras)) 88%, #000) 100%);
+  border:2px solid rgba(255,255,255,.75);
+  border-radius:999px;
+  box-shadow:0 8px 0 color-mix(in srgb, var(--c, var(--c-letras)) 60%, #000),
+    0 14px 20px -10px rgba(20,36,107,.5),
+    inset 0 2px 0 rgba(255,255,255,.5),
+    inset 0 -6px 12px rgba(0,0,0,.12);
+  color:#fff;
+  min-height:96px;
+  padding:14px 18px;
+}
+body.mundo .mtile:active{
+  transform:translateY(5px);
+  box-shadow:0 3px 0 color-mix(in srgb, var(--c, var(--c-letras)) 60%, #000),
+    0 8px 14px -8px rgba(20,36,107,.45);
+}
+body.mundo .mtile .mt{color:#fff; font-size:22px; text-shadow:0 2px 2px rgba(0,0,0,.18)}
+body.mundo .mtile img{width:64px; height:60px}
+body.mundo .mtile[data-world="letras"]{--c:#2160CC}
+body.mundo .mtile[data-world="contas"]{--c:#3E9A22}
+body.mundo .mtile[data-world="leitura"]{--c:#12998A}
+body.mundo .mtile[data-world="mente"]{--c:#8F5BD6}
+body.mundo .mtile[data-world="dinheiro"]{--c:#059669}
+body.mundo .mtile[data-world="ingles"]{--c:#E06F0B}
+body.mundo .mtile[data-world="relogio"]{--c:#F59E0B}
+body.mundo .mtile[data-world="puzzle"]{--c:#9446C9}
+body.mundo .mtile[data-world="formas"]{--c:#EC4899}
+
+/* ---------- 8. Barra inferior branca e arredondada ----------
+   A navegação de baixo vira a barra branca arredondada
+   do exemplo, flutuando sobre o fundo azul. */
+body.mundo .bnav{
+  background:#fff;
+  border:2px solid #EAF2FF;
+  border-radius:32px;
+  box-shadow:0 -8px 24px -8px rgba(20,36,107,.35), 0 12px 24px -12px rgba(20,36,107,.3);
+  margin:8px 12px 12px;
+  padding:8px 6px;
+}
+body.mundo .bnav button{
+  border-radius:22px;
+  color:#6B7A90;
+  font-size:14px;
+  min-height:64px;
+}
+body.mundo .bnav button.on,
+body.mundo .bnav button.active{
+  background:#EAF2FF;
+  color:#2160CC;
+}
+
+/* ---------- 9. Telas pequenas: tudo continua grande e legível ---------- */
+@media (max-width:640px){
+  body.mundo .capi .cfig{width:104px; height:104px}
+  body.mundo .cbub{font-size:24px; padding:14px 18px}
+  body.mundo .btn.mission{min-height:76px; font-size:24px}
+  body.mundo .mtile{min-height:92px}
+  body.mundo .mtile .mt{font-size:20px}
+}
+
+/* ---------- 10. Respeito ao movimento reduzido ---------- */
+@media (prefers-reduced-motion:reduce){
+  body.mundo .mtile,
+  body.mundo .btn.mission,
+  body.mundo .capi .cfig{animation:none; transition:none}
+}
