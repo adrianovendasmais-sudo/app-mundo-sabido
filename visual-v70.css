@@ -1,0 +1,113 @@
+/* ============================================================
+   Mundo das Descobertas — visual v70
+   Demais melhorias visuais, só CSS, sem mexer no app.js
+   Como instalar:
+   1. Suba este arquivo para a raiz do repositório, junto com
+      index.html, styles.css, app.js e visual-v69.css
+   2. No index.html, logo depois da linha
+      <link rel="stylesheet" href="visual-v69.css">
+      acrescente:
+      <link rel="stylesheet" href="visual-v70.css">
+   3. Publique no Cloudflare Pages como já faz.
+      Se o app já estiver aberto no celular, feche e abra
+      de novo para carregar o visual novo.
+   Não precisa rodar build.js: este arquivo é só CSS.
+   ============================================================ */
+
+/* ---------- 1. Capi guiando em toda tela de jogo ----------
+   A Capi fica maior, com o balão de fala mais legível,
+   para a criança sempre saber o que fazer. */
+body.mundo .capi{min-height:84px; gap:12px; margin-top:12px}
+body.mundo .capi .cfig{width:84px; height:84px; border-radius:50%}
+body.mundo .capi .cfig .mascot{width:112%; margin:-6% 0 0 -8%}
+body.mundo .cbub{font-size:17px; line-height:1.25; padding:10px 14px; border-radius:20px}
+body.mundo .cemo{font-size:30px}
+body.mundo .mside .bubble{border:3px solid #fff}
+
+/* ---------- 2. Um botão principal por tela ----------
+   O botão principal fica bem maior e colorido.
+   Os outros botões ficam mais suaves, para não competir. */
+body.mundo .btn.primary,
+body.mundo .btn.mission{min-height:72px; font-size:24px; border-radius:24px}
+body.mundo .btn:not(.primary):not(.mission){
+  background:linear-gradient(180deg,#fff,#EAF2FF);
+  border:2px solid #D2E2F8;
+  box-shadow:0 4px 0 #B9CCEE;
+  color:var(--muted);
+}
+body.mundo .btn:not(.primary):not(.mission):active{
+  transform:translateY(3px);
+  box-shadow:0 1px 0 #B9CCEE;
+}
+
+/* ---------- 3. Celebração maior, erro mais gentil ----------
+   Acerto: estrela maior, brilho maior, salto maior.
+   Erro: sem vermelho forte, sem susto. O selo do erro
+   vira âmbar, e a mensagem de tentativa fica âmbar. */
+body.mundo .party .pico{font-size:140px}
+body.mundo .party h2{font-size:32px}
+body.mundo .party .pcap{width:150px}
+body.mundo .party .glow{width:400px; height:400px; margin-left:-200px}
+body.mundo .opt.right{
+  box-shadow:0 0 0 8px color-mix(in srgb, var(--good) 30%, transparent),
+    0 0 36px color-mix(in srgb, var(--good) 45%, transparent);
+  animation:pop .5s cubic-bezier(.3,1.6,.5,1);
+}
+body.mundo .opt.right::after{
+  width:34px; height:34px; font-size:20px; line-height:34px;
+}
+body.mundo .opt.wrong{
+  background:linear-gradient(180deg,#FFE4EC,#FFC9D9);
+  border-color:#F4A7C3;
+  box-shadow:0 6px 0 #E58AA9;
+  color:#7A2E4D;
+}
+body.mundo .opt.wrong::after{
+  background:#E8A33D; content:"!";
+}
+body.mundo .fb.try{color:#8A5A00; font-size:20px}
+body.mundo .fb.good{font-size:22px}
+
+/* ---------- 4. Progresso mostrando o próximo passo ----------
+   Barra mais alta, com brilho, troféu conquistado em
+   destaque e o próximo troféu mais visível. */
+body.mundo .pbar2{height:18px}
+body.mundo .pbar2 i{
+  background:linear-gradient(90deg, var(--c, var(--c-letras)), #FFC21A);
+}
+body.mundo .prow{font-size:17px}
+body.mundo .trophy.on{transform:scale(1.06)}
+body.mundo .trophy.on span{font-size:42px}
+body.mundo .mchip.done{background:var(--ok-bg); color:var(--good)}
+body.mundo .starpill{font-size:22px}
+
+/* ---------- 5. Desafio do Dia e Continuar jogando em destaque ----------
+   Na inicial, o desafio fica maior e o botão da missão
+   fica com o anel de progresso mais visível. */
+body.mundo .chal{min-height:76px; border-radius:28px}
+body.mundo .chal b{font-size:19px}
+body.mundo .chal small{font-size:14px}
+body.mundo .chal .ci{font-size:32px}
+body.mundo .btn.mission .mico{transform:scale(1.08)}
+
+/* ---------- 6. Para os menores, de 4 a 6 anos: menos texto,
+   letras e botões maiores ----------
+   Em telas pequenas, as descrições longas dos cartões
+   ficam menores e a pergunta e as respostas crescem. */
+@media (max-width:640px){
+  body.mundo .stemtext{font-size:26px}
+  body.mundo .opt{min-height:112px; font-size:34px}
+  body.mundo .opt .num{font-size:52px}
+  body.mundo .opt .otext{font-size:30px}
+  body.mundo .tile .dsc{font-size:13px}
+  body.mundo .prompt{font-size:17px}
+  body.mundo .qcard{padding:18px 14px}
+  body.mundo .mtile .mt{font-size:17px}
+}
+
+/* ---------- 7. Respeito ao movimento reduzido ---------- */
+@media (prefers-reduced-motion:reduce){
+  body.mundo .opt.right,
+  body.mundo .party .pico,
+  body.mundo .capi .cfig{animation:none}
+}
