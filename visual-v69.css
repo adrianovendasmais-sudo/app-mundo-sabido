@@ -1,0 +1,153 @@
+/* ============================================================
+   Mundo das Descobertas — visual v69
+   Melhorias visuais em todos os mundos, sem mexer no app.js
+   Como instalar:
+   1. Suba este arquivo para a raiz do repositório, junto com
+      index.html, styles.css e app.js
+   2. No index.html, logo depois da linha
+      <link rel="stylesheet" href="styles.css">
+      acrescente:
+      <link rel="stylesheet" href="visual-v69.css">
+   3. Publique no Cloudflare Pages como já faz hoje.
+      Se o app já estiver aberto no celular, feche e abra
+      de novo para carregar o visual novo.
+   Não precisa rodar build.js: este arquivo é só CSS.
+   ============================================================ */
+
+/* ---------- 1. Uma cor só por mundo, em todos os 9 mundos ----------
+   Antes, Relógios copiava Leitura, Dinheiro copiava Quebra-cabeças
+   e Cores e formas copiava Inglês. Agora cada mundo tem a sua. */
+:root{
+  --c-letras:#2160CC;   /* Letras — azul */
+  --c-leitura:#12998A;  /* Leitura — verde-água */
+  --c-contas:#3E9A22;   /* Números — verde */
+  --c-relogio:#F59E0B;  /* Relógios — dourado */
+  --c-dinheiro:#059669; /* Dinheiro — verde-moeda */
+  --c-formas:#EC4899;   /* Cores e formas — rosa */
+  --c-mente:#0C8599;    /* Mente — ciano */
+  --c-puzzle:#9446C9;   /* Quebra-cabeças — violeta */
+  --c-ingles:#E06F0B;   /* Inglês — laranja */
+}
+:root[data-skin="mundo"]{
+  --c-letras:#2160CC;
+  --c-leitura:#12998A;
+  --c-contas:#3E9A22;
+  --c-relogio:#F59E0B;
+  --c-dinheiro:#059669;
+  --c-formas:#EC4899;
+  --c-mente:#0C8599;
+  --c-puzzle:#9446C9;
+  --c-ingles:#E06F0B;
+}
+
+/* Fundos suaves por mundo, na tela de cada mundo.
+   O app já marca o mundo atual no body, então o fundo
+   acompanha a cor do mundo sem mudar nenhuma tela. */
+body.mundo[data-world="letras"]::after,
+body.mundo[data-world="leitura"]::after,
+body.mundo[data-world="contas"]::after,
+body.mundo[data-world="relogio"]::after,
+body.mundo[data-world="dinheiro"]::after,
+body.mundo[data-world="formas"]::after,
+body.mundo[data-world="mente"]::after,
+body.mundo[data-world="puzzle"]::after,
+body.mundo[data-world="ingles"]::after{
+  opacity:.9;
+}
+
+/* ---------- 2. Botão principal na cor do mundo ----------
+   Antes o botão principal caía sempre para o laranja do Inglês.
+   Agora ele usa a cor do mundo atual (--c), e azul nas telas
+   sem mundo, como a inicial. */
+body.mundo .btn.primary,
+body.mundo .btn.mission{
+  background:linear-gradient(180deg,
+    color-mix(in srgb, var(--c, var(--c-letras)) 70%, #fff) 0,
+    var(--c, var(--c-letras)) 48%,
+    color-mix(in srgb, var(--c, var(--c-letras)) 86%, #000) 100%);
+  border:2px solid color-mix(in srgb, var(--c, var(--c-letras)) 55%, #fff);
+  box-shadow:0 6px 0 color-mix(in srgb, var(--c, var(--c-letras)) 62%, #000),
+    0 14px 20px -8px rgba(20,36,107,.5),
+    inset 0 2px 0 rgba(255,255,255,.55),
+    inset 0 -6px 12px rgba(0,0,0,.12);
+}
+
+/* ---------- 3. Botões e respostas maiores, para dedo de criança ----------
+   Alvo de toque maior em todas as telas de jogo. */
+body.mundo .btn{min-height:64px; font-size:22px; border-radius:22px}
+body.mundo .opt{min-height:104px; font-size:32px; border-radius:26px}
+body.mundo .opt .num{font-size:48px}
+body.mundo .opt .otext{font-size:28px}
+body.mundo .mtile{min-height:88px; border-radius:24px}
+body.mundo .mtile .mt{font-size:16px}
+body.mundo .bnav button{min-height:60px; font-size:13px}
+body.mundo .iconbtn{width:52px; height:52px}
+body.mundo .chip{min-height:52px}
+
+/* ---------- 4. Erro mais leve, acerto com mais festa ----------
+   O erro deixa de ser vermelho forte: vira rosa suave com
+   âmbar, sem susto. O acerto ganha um salto maior. */
+body.mundo .opt.wrong{
+  background:linear-gradient(180deg,#FFE4EC,#FFC9D9);
+  border-color:#F4A7C3;
+  box-shadow:0 6px 0 #E58AA9;
+  color:#7A2E4D;
+}
+body.mundo .fb.try{color:#8A5A00}
+body.mundo .opt.right{
+  animation:pop .5s cubic-bezier(.3,1.6,.5,1);
+}
+body.mundo .starpill.bump{animation:starbump .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes starbump{40%{transform:scale(1.28) rotate(-4deg)}}
+
+/* ---------- 5. Cartões dos mundos com mais relevo e movimento ----------
+   O cartão do mundo sobe um pouco ao tocar, e o ícone fica
+   maior. Vale para Letras, Números, Leitura, Mente,
+   Quebra-cabeças, Inglês, Relógios, Dinheiro e Cores e formas. */
+body.mundo .mtile{
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+body.mundo .mtile:hover{transform:translateY(-2px)}
+body.mundo .mtile img{width:56px; height:52px}
+body.mundo .tile .glyph,
+body.mundo .act .glyph{box-shadow:0 6px 14px -6px rgba(20,36,107,.45)}
+
+/* ---------- 6. Progresso mostrando o próximo passo ----------
+   Barra mais alta e com brilho, para a criança ver o avanço
+   de longe. O texto “Faltam X para a estrela” continua sendo
+   mostrado pelo app; aqui só deixamos a barra mais visível. */
+body.mundo .pbar2{height:16px; border-radius:99px}
+body.mundo .pbar2 i{
+  background:linear-gradient(90deg, var(--c, var(--c-letras)), #FFC21A);
+  border-radius:99px;
+}
+body.mundo .prow{font-size:16px; gap:10px}
+body.mundo .trophy.on{transform:scale(1.02)}
+
+/* ---------- 7. Capi sempre presente e maior na inicial ----------
+   A Capi respira e acena, sem distrair. No modo calmo ou com
+   movimento reduzido, as animações param, como já era. */
+body.mundo .mcap .cfig{max-width:280px}
+body.mundo .mside .bubble{
+  border:3px solid #fff;
+  box-shadow:0 10px 22px -12px rgba(20,36,107,.45);
+}
+
+/* ---------- 8. Desafio do Dia em destaque na inicial ---------- */
+body.mundo .chal{min-height:68px; border-radius:26px}
+body.mundo .chal b{font-size:18px}
+body.mundo .chal .cb{padding:5px 12px; font-size:15px}
+
+/* ---------- 9. Título de cada tela com a cor do mundo ---------- */
+body.mundo .mtitle{
+  font-size:clamp(28px,6vw,36px);
+  letter-spacing:-.02em;
+}
+
+/* ---------- 10. Respeito ao movimento reduzido ---------- */
+@media (prefers-reduced-motion:reduce){
+  body.mundo .mtile,
+  body.mundo .opt,
+  body.mundo .btn,
+  body.mundo .mcap .cfig{animation:none; transition:none}
+}
