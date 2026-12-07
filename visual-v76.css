@@ -1,0 +1,77 @@
+/* visual-v76.css — Mundo das Descobertas v76
+   Correção pedida pelo Adriano (07/12/2026, com prints):
+   - Não gostou das cores nem dos cartões.
+   - Na tela inicial os cartões dos mundos estavam laranja e azul alternados,
+     sem a cor de cada mundo, e o texto "Mundo do Quebra-Cabeças" cortava.
+   - Na tela da Leitura os cartões brancos com ícones verdes estavam sem graça
+     e o fundo azul/roxo brigava com o verde.
+   Solução: cartões claros e limpos, cada mundo com a sua cor só no ícone e
+   numa faixa em cima, texto escuro e legível, sem gradiente laranja/azul.
+   Só CSS, sem mexer no app.js. */
+
+/* ---------- Cartões dos mundos na tela inicial ---------- */
+.mtile, .world-card, .tile, a.mtile {
+  background: #fff !important;
+  background-image: none !important;
+  border: 2px solid #E8EEF7 !important;
+  border-top: 6px solid #2160CC !important;
+  border-radius: 20px !important;
+  box-shadow: 0 2px 10px rgba(33, 96, 204, .10) !important;
+  color: #1E293B !important;
+  padding: 12px !important;
+  min-height: 88px !important;
+}
+.mtile *, .world-card *, .tile * {
+  color: #1E293B !important;
+  text-shadow: none !important;
+}
+/* Texto do nome do mundo sem corte */
+.mtile h3, .mtile .title, .mtile span, .world-card h3 {
+  font-size: 17px !important;
+  line-height: 1.2 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  word-break: normal !important;
+}
+/* Cor de cada mundo só na faixa de cima e no ícone, pelo ícone da imagem */
+.mtile:has(img[src*="leitura"]), .mtile:has(img[src*="book"]) { border-top-color: #12998A !important; }
+.mtile:has(img[src*="numero"]), .mtile:has(img[src*="n123"]), .mtile:has(img[src*="123"]) { border-top-color: #3E9A22 !important; }
+.mtile:has(img[src*="dinheiro"]), .mtile:has(img[src*="coin"]) { border-top-color: #059669 !important; }
+.mtile:has(img[src*="relogio"]), .mtile:has(img[src*="clock"]) { border-top-color: #F59E0B !important; }
+.mtile:has(img[src*="mente"]), .mtile:has(img[src*="bulb"]) { border-top-color: #8F5BD6 !important; }
+.mtile:has(img[src*="quebra"]), .mtile:has(img[src*="puz"]) { border-top-color: #9446C9 !important; }
+.mtile:has(img[src*="ingles"]), .mtile:has(img[src*="flag"]) { border-top-color: #E06F0B !important; }
+.mtile:has(img[src*="forma"]), .mtile:has(img[src*="cores"]) { border-top-color: #EC4899 !important; }
+.mtile:has(img[src*="letra"]), .mtile:has(img[src*="abc"]) { border-top-color: #2160CC !important; }
+
+/* ---------- Cartões de atividades dentro de um mundo (ex.: Leitura) ---------- */
+.qcard, .activity-card, .list-card {
+  background: #F0FAF8 !important;
+  background-image: none !important;
+  border: 2px solid #CDEFEA !important;
+  border-radius: 20px !important;
+  box-shadow: 0 2px 8px rgba(18, 153, 138, .10) !important;
+}
+.qcard h3, .qcard .title, .activity-card h3 {
+  color: #0F2A37 !important;
+}
+.qcard p, .activity-card p {
+  color: #475569 !important;
+}
+/* Ícone da atividade: verde-água com branco, sem ficar apagado */
+.qcard .icon, .activity-card .icon {
+  background: #12998A !important;
+  color: #fff !important;
+}
+
+/* Fundo da tela da Leitura: verde-água bem clarinho, sem o roxo/azul */
+body:has(.world-leitura) #app, #app:has(.world-leitura) {
+  background: #EAF7F5 !important;
+}
+
+/* Botão "Abrir" do Ateliê de projetos: azul com branco, visível no creme */
+.chal .btn, .atelie .btn {
+  background: #2160CC !important;
+  color: #fff !important;
+}
