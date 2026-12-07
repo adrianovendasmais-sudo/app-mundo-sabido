@@ -1,0 +1,80 @@
+/* visual-v75.css — Mundo das Descobertas v75
+   Correções pedidas pelo Adriano (07/12/2026):
+   1. Topo das telas dos mundos: o azul de céu brigava com o verde do mundo Leitura.
+   2. Menu inferior (Início, Meu Progresso, Conquistas, Perfil) mais para baixo,
+      bem no rodapé, e menor, em todas as abas.
+   3. Botões do topo (pausa, som, ajustes) azuis com branco, hoje brancos
+      sobre branco e quase invisíveis.
+   4. Todos os botões do app azuis com branco, iguais ao "Enviar pelo WhatsApp",
+      incluindo "Compartilhar cartão" e "Copiar resumo" da Área dos adultos.
+   Só CSS, sem mexer no app.js. */
+
+/* ---------- 4 + 3. Todos os botões azuis sólidos com texto branco ---------- */
+.btn, .btn.primary, .btn.mission, .btn.secondary, .btn.ghost,
+button.btn, a.btn {
+  background: #2160CC !important;
+  color: #fff !important;
+  border-color: #2160CC !important;
+}
+.btn *, .btn.primary *, .btn.mission * {
+  color: #fff !important;
+}
+
+/* Botões do topo (pausa, som, ajustes): azuis com ícones brancos */
+.iconbtn, .topbtn, .btn.icon {
+  background: #2160CC !important;
+  color: #fff !important;
+  border-color: #2160CC !important;
+  box-shadow: 0 2px 8px rgba(33, 96, 204, .35) !important;
+}
+.iconbtn svg, .iconbtn img, .topbtn svg, .topbtn img {
+  filter: brightness(0) invert(1) !important;
+}
+
+/* ---------- 1. Topo dos mundos: verde da Leitura sem briga com o azul ---------- */
+/* Quando a tela é do mundo Leitura, o topo vira verde-água combinando com o mundo. */
+body:has(.world-leitura), body:has([data-world="leitura"]),
+#app:has(.world-leitura) .topbar, #app:has([data-world="leitura"]) .topbar,
+header:has(.mchip[style*="12998A"]), header:has(.mchip[style*="3E9A22"]) {
+  background: #12998A !important;
+}
+/* Pílula com o nome do mundo: fundo branco com texto verde, legível */
+.mchip {
+  background: #fff !important;
+  color: #0F766E !important;
+}
+/* Botões do topo dentro do mundo Leitura: verde escuro com branco, combinando */
+body:has(.world-leitura) .iconbtn, body:has([data-world="leitura"]) .iconbtn,
+#app:has(.world-leitura) .iconbtn, #app:has([data-world="leitura"]) .iconbtn {
+  background: #0F766E !important;
+  border-color: #0F766E !important;
+}
+
+/* ---------- 2. Menu inferior: menor e bem no rodapé, em todas as abas ---------- */
+.bnav, nav.bnav, .bottomnav, .tabbar {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  top: auto !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  padding: 4px 8px calc(4px + env(safe-area-inset-bottom)) !important;
+  min-height: 52px !important;
+  max-height: 56px !important;
+  z-index: 999 !important;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, .12) !important;
+}
+.bnav a, .bnav button, .bottomnav a, .bottomnav button, .tabbar a, .tabbar button {
+  padding: 2px 4px !important;
+  font-size: 11px !important;
+  line-height: 1.1 !important;
+}
+.bnav svg, .bnav img, .bottomnav svg, .bottomnav img {
+  width: 20px !important;
+  height: 20px !important;
+}
+/* Conteúdo não fica escondido atrás do menu menor */
+#app, main, .screen, .page {
+  padding-bottom: 64px !important;
+}
