@@ -1,0 +1,96 @@
+/* visual-v77.css — Mundo das Descobertas v77
+   Cartões mais profissionais, inspirado em Duolingo ABC, Khan Academy Kids
+   e Lingokids: cartão branco limpo, sem gradiente, ícone grande num círculo
+   de cor suave, título escuro em negrito, subtítulo cinza pequeno, barra
+   fina de progresso embaixo e sombra suave. Só CSS, sem mexer no app.js. */
+
+/* ---------- Cartões dos mundos (tela inicial) ---------- */
+.mtile, .world-card, .tile, a.mtile {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #E5EAF1 !important;
+  border-top: none !important;
+  border-radius: 24px !important;
+  box-shadow: 0 4px 16px rgba(15, 42, 55, .08) !important;
+  color: #16233A !important;
+  padding: 16px 14px 14px !important;
+  min-height: 104px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+}
+.mtile *, .world-card *, .tile * {
+  color: #16233A !important;
+  text-shadow: none !important;
+}
+/* Ícone grande num círculo de cor suave */
+.mtile img, .mtile .icon, .world-card img {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 16px !important;
+  background: #EEF4FF !important;
+  padding: 6px !important;
+  object-fit: contain !important;
+}
+/* Título: escuro, negrito, sem corte */
+.mtile h3, .mtile .title, .mtile span, .world-card h3 {
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  color: #16233A !important;
+}
+/* Barra de progresso fina embaixo do cartão */
+.mtile .pbar, .mtile .progress, .mtile .bar {
+  height: 6px !important;
+  border-radius: 999px !important;
+  background: #E8EEF7 !important;
+  overflow: hidden !important;
+}
+.mtile .pbar > *, .mtile .progress > * {
+  background: #2160CC !important;
+  border-radius: 999px !important;
+}
+
+/* ---------- Cartões de atividades dentro de um mundo ---------- */
+.qcard, .activity-card, .list-card {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #E5EAF1 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 2px 12px rgba(15, 42, 55, .07) !important;
+  padding: 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+.qcard h3, .qcard .title, .activity-card h3 {
+  color: #16233A !important;
+  font-weight: 800 !important;
+  font-size: 18px !important;
+}
+.qcard p, .activity-card p {
+  color: #64748B !important;
+  font-size: 14px !important;
+}
+/* Ícone da atividade: círculo suave com ícone colorido */
+.qcard .icon, .activity-card .icon {
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  border-radius: 50% !important;
+  background: #E6F7F4 !important;
+  color: #0F766E !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 26px !important;
+}
+
+/* Fundo das telas: cinza bem clarinho, limpo, sem roxo/azul forte */
+#app, body, main {
+  background: #F4F7FB !important;
+}
