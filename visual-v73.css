@@ -1,0 +1,319 @@
+/* ============================================================
+   Mundo das Descobertas — visual v73
+   Tela de atividade (letra B) com o desenho do exemplo,
+   só CSS, sem mexer no app.js
+   Exemplo seguido: a tela da letra B redesenhada (pergunta
+   "Qual é a letra?" em balão branco com alto-falante, letra
+   B gigante vermelha no centro, respostas A, B, C e D em
+   botões grandes em grade, a certa em verde com check, e
+   embaixo a Capi comemorando com o cartão verde
+   "Muito bem! +10").
+   Como instalar:
+   1. Suba este arquivo para a raiz do repositório, junto com
+      index.html, styles.css, app.js e visual-v69.css,
+      visual-v70.css, visual-v71.css e visual-v72.css
+   2. No index.html, logo depois da linha
+      <link rel="stylesheet" href="visual-v72.css">
+      acrescente:
+      <link rel="stylesheet" href="visual-v73.css">
+   3. O Cloudflare Pages publica sozinho a partir do GitHub.
+      Se o app já estiver aberto no celular, feche e abra
+      de novo para carregar o visual novo.
+   Não precisa rodar build.js: este arquivo é só CSS.
+   ------------------------------------------------------------
+   O que este arquivo NÃO faz (precisa de app.js):
+   - Não muda os textos (pergunta, respostas, "Muito bem!",
+     pontos) nem a ordem das respostas — CSS não cria nem
+     muda texto.
+   - Não cria a barra "3 / 10" com estrela, nem os botões
+     de início e pausa do topo, nem confete de verdade —
+     esses elementos só existem se o app já os tiver; aqui
+     só é dado destaque ao que já existe (placar de
+     estrelas, botões redondos, celebração).
+   - Não garante as respostas em grade 2x2: se o app montar
+     as opções em 1 coluna, só o app.js muda a grade; aqui
+     as respostas ficam grandes e legíveis na grade que o
+     app já usa.
+   - Não faz a Capi falar em voz — isso também é app.js.
+   ============================================================ */
+
+/* ---------- 1. Fundo de céu azul, como no exemplo ----------
+   O mesmo céu claro dos visuais anteriores, para a tela de
+   jogo não parecer outra tela. Nas telas de mundo, o fundo
+   fica mais suave para não brigar com a cor do mundo. */
+body.mundo{
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,.95) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 12%, rgba(255,255,255,.9) 0 2px, transparent 3px),
+    radial-gradient(circle at 68% 38%, rgba(255,255,255,.8) 0 2px, transparent 3px),
+    radial-gradient(circle at 28% 62%, rgba(255,255,255,.7) 0 2px, transparent 3px),
+    linear-gradient(180deg, #7CC4F5 0%, #A8D8FA 34%, #CDE9FD 68%, #E8F5FE 100%);
+  background-attachment:fixed;
+}
+
+/* ---------- 2. Placar de estrelas e botões do topo ----------
+   O placar que já existe (estrela + "3 / 10") vira a pílula
+   azul do exemplo, com estrela dourada e número branco
+   grande. Os botões redondos do topo (início e pausa)
+   ficam brancos, arredondados e bem visíveis. */
+body.mundo .starpill{
+  background:linear-gradient(180deg, #2E7DE0, #1D5FBA);
+  border:2px solid rgba(255,255,255,.75);
+  border-radius:999px;
+  box-shadow:0 6px 14px -6px rgba(20,36,107,.55), inset 0 2px 0 rgba(255,255,255,.4);
+  color:#fff;
+  font-size:26px;
+  font-weight:800;
+  padding:8px 18px;
+}
+body.mundo .iconbtn{
+  width:56px;
+  height:56px;
+  background:linear-gradient(180deg, #fff, #DCEBFF);
+  border:2px solid #fff;
+  border-radius:20px;
+  box-shadow:0 6px 14px -6px rgba(20,36,107,.45), inset 0 2px 0 #fff;
+  color:#2160CC;
+}
+
+/* ---------- 3. Pergunta em balão branco, bem grande ----------
+   A pergunta ("Qual é a letra?") vira o balão branco do
+   exemplo, com texto azul-escuro grande e centralizado.
+   O botão de som, quando existe, fica azul e redondo. */
+body.mundo .prompt{
+  background:linear-gradient(180deg, #fff, #EAF4FF);
+  border:2px solid #fff;
+  border-radius:28px;
+  box-shadow:0 10px 22px -10px rgba(20,36,107,.45), inset 0 2px 0 #fff;
+  color:#123A7A;
+  font-size:clamp(26px, 6vw, 34px);
+  font-weight:800;
+  line-height:1.2;
+  text-align:center;
+  padding:16px 20px;
+  margin:12px 0;
+}
+body.mundo .qcard{
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  padding:8px 4px;
+}
+/* A letra/pergunta em destaque no centro, como o B gigante
+   do exemplo: o texto principal da atividade cresce muito
+   e fica centralizado. */
+body.mundo .stemtext{
+  font-size:clamp(72px, 22vw, 140px);
+  font-weight:900;
+  line-height:1;
+  text-align:center;
+  color:#E83A3A;
+  text-shadow:0 4px 0 rgba(0,0,0,.12), 0 10px 24px rgba(20,36,107,.35);
+  margin:8px auto 16px;
+}
+body.mundo .stemtext .stem,
+body.mundo .stemtext b,
+body.mundo .stemtext strong{
+  color:#E83A3A;
+}
+
+/* ---------- 4. Respostas A, B, C e D grandes, em botões brancos ----------
+   Como no exemplo: botões brancos, bem arredondados, com
+   a letra grande em cinza-azulado. A grade fica com pouco
+   espaço entre os botões, para caber tudo sem rolar. */
+body.mundo .opt{
+  background:linear-gradient(180deg, #fff, #EAF2FF);
+  border:2px solid #D2E2F8;
+  border-radius:26px;
+  box-shadow:0 6px 0 #B9CCEE, 0 12px 18px -8px rgba(20,36,107,.4),
+    inset 0 2px 0 #fff;
+  color:#5B6B82;
+  font-size:36px;
+  font-weight:800;
+  min-height:112px;
+  padding:14px 18px;
+  text-align:center;
+}
+body.mundo .opt:active{
+  transform:translateY(4px);
+  box-shadow:0 2px 0 #B9CCEE, 0 6px 12px -6px rgba(20,36,107,.4);
+}
+body.mundo .opt .num{
+  font-size:56px;
+  font-weight:900;
+  color:#5B6B82;
+}
+body.mundo .opt .otext{
+  font-size:32px;
+  font-weight:800;
+  color:#123A7A;
+}
+/* Espaço entre as respostas, como na grade do exemplo. */
+body.mundo .opts,
+body.mundo .optgrid,
+body.mundo .answers{gap:14px}
+
+/* ---------- 5. Resposta certa em verde, com check grande ----------
+   Como no exemplo: o botão certo vira verde vivo, com
+   texto branco, brilho e um selo de check grande no canto.
+   O selo usa o ::after que o app já tem — aqui ele fica
+   maior e bem visível. */
+body.mundo .opt.right{
+  background:linear-gradient(180deg, #7ED957 0%, #3E9A22 55%, #2B7018 100%);
+  border-color:#fff;
+  box-shadow:0 6px 0 #2B7018, 0 0 0 6px rgba(62,154,34,.35),
+    0 0 36px rgba(62,154,34,.55),
+    inset 0 2px 0 rgba(255,255,255,.6);
+  color:#fff;
+  animation:pop .5s cubic-bezier(.3,1.6,.5,1);
+}
+body.mundo .opt.right .num,
+body.mundo .opt.right .otext{color:#fff}
+body.mundo .opt.right::after{
+  content:"✓";
+  background:#22A06B;
+  border:3px solid #fff;
+  box-shadow:0 4px 10px -2px rgba(0,0,0,.35);
+  width:44px;
+  height:44px;
+  font-size:26px;
+  line-height:40px;
+  color:#fff;
+}
+
+/* ---------- 6. Resposta errada gentil, sem vermelho forte ----------
+   Erro em rosa suave com selo âmbar "!", como nos visuais
+   anteriores — sem susto, sem vermelho forte. */
+body.mundo .opt.wrong{
+  background:linear-gradient(180deg, #FFE4EC, #FFC9D9);
+  border-color:#F4A7C3;
+  box-shadow:0 6px 0 #E58AA9;
+  color:#7A2E4D;
+}
+body.mundo .opt.wrong .num,
+body.mundo .opt.wrong .otext{color:#7A2E4D}
+body.mundo .opt.wrong::after{
+  background:#E8A33D;
+  border:3px solid #fff;
+  content:"!";
+  width:44px;
+  height:44px;
+  font-size:26px;
+  line-height:40px;
+  color:#fff;
+}
+body.mundo .fb.try{
+  color:#8A5A00;
+  font-size:22px;
+  font-weight:700;
+  text-align:center;
+}
+
+/* ---------- 7. Celebração grande: "Muito bem! +10" ----------
+   Como no exemplo: o cartão de acerto vira uma pílula
+   verde grande, com o texto branco bem grande e a estrela
+   dourada em destaque. A Capi celebrando fica maior. */
+body.mundo .fb.good{
+  background:linear-gradient(180deg, #7ED957 0%, #3E9A22 55%, #2B7018 100%);
+  border:2px solid #fff;
+  border-radius:28px;
+  box-shadow:0 8px 0 #2B7018, 0 16px 28px -10px rgba(43,112,24,.6),
+    inset 0 2px 0 rgba(255,255,255,.55);
+  color:#fff;
+  font-size:30px;
+  font-weight:900;
+  text-align:center;
+  padding:16px 20px;
+}
+body.mundo .party{
+  text-align:center;
+}
+body.mundo .party .pico{
+  font-size:160px;
+}
+body.mundo .party h2{
+  font-size:36px;
+  color:#123A7A;
+}
+body.mundo .party .pcap{
+  width:170px;
+}
+body.mundo .party .glow{
+  width:440px;
+  height:440px;
+  margin-left:-220px;
+}
+body.mundo .capi .cfig{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+}
+body.mundo .capi .cfig .mascot{
+  width:118%;
+  margin:-8% 0 0 -10%;
+}
+body.mundo .capi{min-height:120px; gap:16px}
+body.mundo .cbub{
+  background:#fff;
+  border:3px solid #fff;
+  border-radius:28px;
+  box-shadow:0 12px 24px -12px rgba(20,36,107,.45);
+  color:#B45309;
+  font-size:24px;
+  font-weight:800;
+  line-height:1.2;
+  padding:14px 18px;
+}
+body.mundo .cemo{font-size:34px}
+
+/* ---------- 8. Botão principal na cor do mundo ----------
+   O botão de continuar/avançar usa a cor do mundo atual,
+   como no v69, e azul nas telas sem mundo. */
+body.mundo .btn.primary{
+  background:linear-gradient(180deg,
+    color-mix(in srgb, var(--c, var(--c-letras)) 70%, #fff) 0,
+    var(--c, var(--c-letras)) 48%,
+    color-mix(in srgb, var(--c, var(--c-letras)) 86%, #000) 100%);
+  border:2px solid color-mix(in srgb, var(--c, var(--c-letras)) 55%, #fff);
+  box-shadow:0 6px 0 color-mix(in srgb, var(--c, var(--c-letras)) 62%, #000),
+    0 14px 20px -8px rgba(20,36,107,.5),
+    inset 0 2px 0 rgba(255,255,255,.55),
+    inset 0 -6px 12px rgba(0,0,0,.12);
+  color:#fff;
+  min-height:72px;
+  font-size:24px;
+  border-radius:24px;
+}
+body.mundo .btn.primary:active{
+  transform:translateY(4px);
+  box-shadow:0 2px 0 color-mix(in srgb, var(--c, var(--c-letras)) 62%, #000);
+}
+/* Botões que não são o principal ficam suaves, para não
+   competir com a resposta certa e com o continuar. */
+body.mundo .btn:not(.primary):not(.mission){
+  background:linear-gradient(180deg, #fff, #EAF2FF);
+  border:2px solid #D2E2F8;
+  box-shadow:0 4px 0 #B9CCEE;
+  color:var(--muted);
+}
+
+/* ---------- 9. Telas pequenas: tudo continua grande e legível ---------- */
+@media (max-width:640px){
+  body.mundo .stemtext{font-size:clamp(64px, 24vw, 120px)}
+  body.mundo .prompt{font-size:26px; padding:14px 16px}
+  body.mundo .opt{min-height:104px; font-size:34px}
+  body.mundo .opt .num{font-size:52px}
+  body.mundo .opt .otext{font-size:30px}
+  body.mundo .fb.good{font-size:28px}
+  body.mundo .party .pico{font-size:140px}
+  body.mundo .party h2{font-size:32px}
+  body.mundo .capi .cfig{width:104px; height:104px}
+  body.mundo .cbub{font-size:22px}
+}
+
+/* ---------- 10. Respeito ao movimento reduzido ---------- */
+@media (prefers-reduced-motion:reduce){
+  body.mundo .opt.right,
+  body.mundo .party .pico,
+  body.mundo .capi .cfig{animation:none; transition:none}
+}
