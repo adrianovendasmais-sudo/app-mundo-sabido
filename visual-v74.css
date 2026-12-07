@@ -1,0 +1,261 @@
+/* ============================================================
+   Mundo das Descobertas — visual v74
+   Telas Meu Progresso e Conquistas com o desenho do exemplo,
+   só CSS, sem mexer no app.js
+   Exemplos seguidos: a tela "Meu Progresso" redesenhada
+   (cartão do aluno com estrela dourada de pontos, "Desempenho
+   por Mundo" com uma barra colorida por mundo e o texto
+   "Faltam X para a estrela", "Minhas Conquistas" com medalhas
+   coloridas e botão laranja "Continuar jogando") e a tela
+   "Conquistas" redesenhada (medalha dourada grande no centro
+   com faixa, medalhas de cada mundo com 3 estrelas douradas
+   embaixo, botão azul "Compartilhar Conquista" e Capi
+   comemorando com confete).
+   Como instalar:
+   1. Suba este arquivo para a raiz do repositório, junto com
+      index.html, styles.css, app.js e visual-v69.css,
+      visual-v70.css, visual-v71.css, visual-v72.css e
+      visual-v73.css
+   2. No index.html, logo depois da linha
+      <link rel="stylesheet" href="visual-v73.css">
+      acrescente:
+      <link rel="stylesheet" href="visual-v74.css">
+   3. O Cloudflare Pages publica sozinho a partir do GitHub.
+      Se o app já estiver aberto no celular, feche e abra
+      de novo para carregar o visual novo.
+   Não precisa rodar build.js: este arquivo é só CSS.
+   ------------------------------------------------------------
+   O que este arquivo NÃO faz (precisa de app.js):
+   - Não cria medalha, faixa, troféu, avatar da Capi no
+     cartão do aluno nem texto novo ("Complete 50
+     atividades!", "Faltam X para a estrela" etc.) — esses
+     elementos e textos já precisam existir no app; aqui
+     só deixamos os que existem maiores e mais coloridos.
+   - Não muda os textos, os números nem a ordem das
+     conquistas e dos mundos.
+   - Não garante a barra de cada mundo com a cor do mundo:
+     se a linha do mundo não trouxer o ícone ou o
+     data-world do mundo, a barra cai no dourado de
+     reserva; as cores por mundo abaixo usam os mesmos
+     seletores do v72 (ícone dentro da linha e data-world
+     como reserva).
+   ============================================================ */
+
+/* ---------- 1. Títulos das telas, grandes como no exemplo ----------
+   "Meu Progresso" e "Conquistas" ficam bem grandes, em azul
+   escuro, com sombra branca leve para ler de longe. */
+body.mundo .mtitle{
+  color:#123A7A;
+  font-size:clamp(34px,8vw,44px);
+  font-weight:900;
+  letter-spacing:-.02em;
+  text-shadow:0 2px 0 rgba(255,255,255,.85);
+}
+body.mundo h1,
+body.mundo h2{
+  color:#123A7A;
+}
+
+/* ---------- 2. Cartão do aluno no topo do Progresso ----------
+   O cartão que já existe no topo (nome, nível e pontos)
+   vira o cartão branco-azulado do exemplo, bem arredondado,
+   com o nome maior e o nível logo abaixo. */
+body.mundo .prow{
+  background:linear-gradient(180deg, rgba(255,255,255,.97), rgba(219,239,255,.97));
+  border:2px solid #fff;
+  border-radius:28px;
+  box-shadow:0 10px 24px -12px rgba(20,36,107,.45), inset 0 2px 0 #fff;
+  font-size:18px;
+  gap:12px;
+  padding:16px 18px;
+}
+body.mundo .prow b,
+body.mundo .prow strong{font-size:20px; color:#123A7A}
+
+/* ---------- 3. Pílula de estrelas/pontos bem maior e dourada ----------
+   No exemplo a estrela de pontos é o destaque do cartão:
+   pílula dourada grande, com a estrela e o número bem
+   visíveis. */
+body.mundo .starpill{
+  background:linear-gradient(180deg, #FFF3C4, #FFC21A);
+  border:2px solid #fff;
+  border-radius:999px;
+  box-shadow:0 8px 16px -6px rgba(146,64,14,.55), inset 0 2px 0 rgba(255,255,255,.7);
+  color:#7C4A03;
+  font-size:26px;
+  font-weight:900;
+  padding:8px 16px;
+}
+body.mundo .starpill.bump{animation:starbump .6s cubic-bezier(.3,1.6,.5,1)}
+
+/* ---------- 4. Barra de progresso alta, brilhante e dourada ----------
+   A barra cresce e o preenchimento vira um gradiente
+   dourado-laranja bem vivo, com borda branca, como no
+   exemplo. */
+body.mundo .pbar2{
+  height:22px;
+  border-radius:999px;
+  background:linear-gradient(180deg, #DCEBFF, #BFD9F7);
+  border:2px solid #fff;
+  box-shadow:inset 0 2px 4px rgba(20,36,107,.18), 0 4px 10px -4px rgba(20,36,107,.3);
+}
+body.mundo .pbar2 i{
+  background:linear-gradient(90deg, #FFE45C, #FFB300 55%, #FF8A00);
+  border-radius:999px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.7);
+}
+
+/* ---------- 5. Uma cor por mundo nas barras de desempenho ----------
+   No exemplo cada linha de "Desempenho por Mundo" tem a
+   barra na cor do mundo (Letras azul, Números verde,
+   Leitura verde-água, Mente violeta, Dinheiro roxo,
+   Inglês laranja). A cor é aplicada direto no
+   preenchimento da barra da linha, usando o ícone da
+   linha (como no v72) e o data-world como reserva. */
+body.mundo .tile:has(img[src*="abc"]) .pbar2 i,
+body.mundo .tile[data-world="letras"] .pbar2 i,
+body.mundo [data-world="letras"] .pbar2 i{
+  background:linear-gradient(90deg, #4A86E8, #2160CC);
+}
+body.mundo .tile:has(img[src*="n123"]) .pbar2 i,
+body.mundo .tile:has(img[src*="123"]) .pbar2 i,
+body.mundo .tile[data-world="contas"] .pbar2 i,
+body.mundo [data-world="contas"] .pbar2 i{
+  background:linear-gradient(90deg, #5CBF3F, #3E9A22);
+}
+body.mundo .tile:has(img[src*="book"]) .pbar2 i,
+body.mundo .tile[data-world="leitura"] .pbar2 i,
+body.mundo [data-world="leitura"] .pbar2 i{
+  background:linear-gradient(90deg, #2FBFAF, #12998A);
+}
+body.mundo .tile:has(img[src*="bulb"]) .pbar2 i,
+body.mundo .tile[data-world="mente"] .pbar2 i,
+body.mundo [data-world="mente"] .pbar2 i{
+  background:linear-gradient(90deg, #B06FE0, #8F5BD6);
+}
+body.mundo .tile:has(img[src*="dinheiro"]) .pbar2 i,
+body.mundo .tile:has(img[src*="coin"]) .pbar2 i,
+body.mundo .tile[data-world="dinheiro"] .pbar2 i,
+body.mundo [data-world="dinheiro"] .pbar2 i{
+  background:linear-gradient(90deg, #B06FE0, #9446C9);
+}
+body.mundo .tile:has(img[src*="flag"]) .pbar2 i,
+body.mundo .tile[data-world="ingles"] .pbar2 i,
+body.mundo [data-world="ingles"] .pbar2 i{
+  background:linear-gradient(90deg, #FFB03A, #E06F0B);
+}
+
+/* ---------- 6. O próximo passo bem visível ----------
+   O texto "Faltam X para a estrela" (e outros textos
+   pequenos de progresso) fica maior, em negrito e em
+   azul escuro, e não mais cinza apagado. */
+body.mundo .prow small,
+body.mundo .tile .dsc,
+body.mundo .tile small,
+body.mundo .mchip small{
+  color:#123A7A;
+  font-size:15px;
+  font-weight:700;
+  line-height:1.3;
+}
+body.mundo .prow{font-size:18px}
+
+/* ---------- 7. Troféus conquistados grandes e brilhando ----------
+   No exemplo os troféus conquistados são grandes, dourados
+   e com brilho. O troféu ganho cresce, ganha brilho
+   dourado e sobe um pouco; o que falta ganhar fica mais
+   suave, em cinza, para a criança ver o que falta. */
+body.mundo .trophy{
+  min-width:76px;
+  min-height:76px;
+  border-radius:24px;
+}
+body.mundo .trophy span{font-size:52px; line-height:1}
+body.mundo .trophy.on{
+  transform:scale(1.12);
+  background:linear-gradient(180deg, #FFF3C4, #FFE082);
+  border:2px solid #fff;
+  border-radius:24px;
+  box-shadow:0 0 0 4px rgba(255,194,26,.45),
+    0 0 28px rgba(255,194,26,.55),
+    0 10px 20px -8px rgba(146,64,14,.5);
+}
+body.mundo .trophy.on span{font-size:56px}
+body.mundo .trophy:not(.on){
+  filter:grayscale(.7);
+  opacity:.55;
+}
+body.mundo .trophy:not(.on) span{font-size:46px}
+
+/* ---------- 8. Medalhas e estrelas maiores e mais coloridas ----------
+   As medalhas e os selos de conquista (incluindo os
+   concluídos) ficam maiores, com fundo colorido e borda
+   branca, como as medalhas do exemplo. */
+body.mundo .mchip{
+  min-height:64px;
+  border-radius:20px;
+  font-size:17px;
+  padding:10px 14px;
+}
+body.mundo .mchip.done{
+  background:linear-gradient(180deg, #FFF3C4, #FFE082);
+  border:2px solid #fff;
+  box-shadow:0 6px 14px -6px rgba(146,64,14,.5);
+  color:#7C4A03;
+  font-weight:800;
+}
+body.mundo .mchip span{font-size:34px}
+body.mundo .tile .glyph,
+body.mundo .act .glyph{
+  border-radius:20px;
+  box-shadow:0 6px 14px -6px rgba(20,36,107,.45);
+}
+body.mundo .tile .glyph img,
+body.mundo .act .glyph img{width:52px; height:52px}
+
+/* ---------- 9. Celebração maior, no estilo do exemplo ----------
+   A tela de comemoração (estrela grande, título e brilho)
+   cresce ainda mais, com pontinhos dourados ao fundo,
+   como o confete do exemplo. */
+body.mundo .party{
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,194,26,.5) 0 3px, transparent 4px),
+    radial-gradient(circle at 85% 15%, rgba(236,72,153,.4) 0 3px, transparent 4px),
+    radial-gradient(circle at 75% 70%, rgba(255,194,26,.45) 0 3px, transparent 4px),
+    radial-gradient(circle at 20% 75%, rgba(33,96,204,.35) 0 3px, transparent 4px);
+}
+body.mundo .party .pico{font-size:160px}
+body.mundo .party h2{font-size:36px; color:#123A7A}
+body.mundo .party .pcap{width:170px}
+body.mundo .party .glow{width:440px; height:440px; margin-left:-220px}
+body.mundo .fb.good{font-size:24px; font-weight:800}
+
+/* ---------- 10. Botões dessas telas: continuar e compartilhar ----------
+   O botão principal das telas de Progresso e Conquistas
+   ("Continuar jogando" laranja e "Compartilhar Conquista"
+   azul) fica grande e bem legível. */
+body.mundo .btn.primary,
+body.mundo .btn.mission{
+  min-height:72px;
+  font-size:24px;
+  border-radius:24px;
+}
+
+/* ---------- 11. Telas pequenas: tudo continua grande e legível ---------- */
+@media (max-width:640px){
+  body.mundo .mtitle{font-size:clamp(30px,8vw,38px)}
+  body.mundo .pbar2{height:22px}
+  body.mundo .starpill{font-size:24px}
+  body.mundo .trophy{min-width:68px; min-height:68px}
+  body.mundo .trophy span{font-size:48px}
+  body.mundo .trophy.on span{font-size:52px}
+  body.mundo .party .pico{font-size:140px}
+  body.mundo .party h2{font-size:32px}
+}
+
+/* ---------- 12. Respeito ao movimento reduzido ---------- */
+@media (prefers-reduced-motion:reduce){
+  body.mundo .trophy.on,
+  body.mundo .starpill.bump,
+  body.mundo .party .pico{animation:none; transition:none}
+}
