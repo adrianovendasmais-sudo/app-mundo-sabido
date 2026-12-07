@@ -1,0 +1,250 @@
+/* ============================================================
+   Mundo das Descobertas — visual v72
+   Correção dos cartões dos mundos e da barra inferior,
+   só CSS, sem mexer no app.js
+   Problema visto no celular do Adriano (print de 07/12/2026,
+   04h48): os cartões dos mundos (.mtile) estavam enormes —
+   pílulas azuis gigantes, texto quebrando em 3 linhas e
+   sendo cortado na direita ("Números", "Quebra-Cabeças") —
+   e todos os mundos estavam azuis, sem a cor de cada um.
+   O botão "Início" da barra inferior também estava ruim:
+   ícone e texto escuros sobre fundo azul, sem contraste.
+   Como instalar:
+   1. Suba este arquivo para a raiz do repositório, junto com
+      index.html, styles.css, app.js e visual-v69.css,
+      visual-v70.css e visual-v71.css
+   2. No index.html, logo depois da linha
+      <link rel="stylesheet" href="visual-v71.css">
+      acrescente:
+      <link rel="stylesheet" href="visual-v72.css">
+   3. O Cloudflare Pages publica sozinho a partir do GitHub.
+      Se o app já estiver aberto no celular, feche e abra
+      de novo para carregar o visual novo.
+   Não precisa rodar build.js: este arquivo é só CSS.
+   ------------------------------------------------------------
+   Por que as cores do v71 não pegaram: o v71 pintava os
+   cartões com var(--c) e com [data-world] no cartão, mas
+   na tela inicial de verdade o app não define --c por
+   cartão e o data-world do cartão não bateu — então todos
+   caíram no azul de reserva. Aqui a cor é aplicada direto
+   no fundo de cada cartão, com vários seletores que casam
+   com o que o app realmente usa: a imagem do ícone dentro
+   do cartão (:has(img[src*="..."])) e, como reserva, o
+   data-world do cartão. Este arquivo carrega depois do
+   v71, então estas regras vencem as do v71.
+   O que este arquivo NÃO faz (precisa de app.js):
+   - Não cria avatar, baú, engrenagem nem texto novo.
+   - Não muda os textos nem a ordem dos mundos.
+   - Se o app montar os mundos em 1 coluna, só o app.js
+     muda a grade; aqui os cartões ficam menores e com a
+     cor certa, na grade que o app já usa.
+   ============================================================ */
+
+/* ---------- 1. Cartões dos mundos bem menores ----------
+   Era: min-height 96px, padding 14px 18px, borda 999px,
+   ícone 64px, sombra de 8px — pílula gigante que estourava
+   a tela. Agora: cartão compacto, texto cabendo em 2 linhas
+   no máximo, sem corte na direita. */
+body.mundo .mtile{
+  min-height:64px;
+  padding:8px 12px;
+  border-radius:20px;
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  overflow:hidden;
+  gap:10px;
+  box-shadow:0 4px 0 rgba(20,36,107,.35),
+    0 8px 14px -8px rgba(20,36,107,.4),
+    inset 0 2px 0 rgba(255,255,255,.5),
+    inset 0 -4px 8px rgba(0,0,0,.12);
+}
+body.mundo .mtile:active{
+  transform:translateY(3px);
+  box-shadow:0 1px 0 rgba(20,36,107,.35),
+    0 4px 10px -6px rgba(20,36,107,.4);
+}
+body.mundo .mtile .mt{
+  font-size:18px;
+  line-height:1.15;
+  font-weight:800;
+  color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.18);
+  flex:1;
+  min-width:0;
+  white-space:normal;
+  overflow:visible;
+  text-overflow:clip;
+  word-break:normal;
+  hyphens:none;
+}
+body.mundo .mtile img{
+  width:40px;
+  height:40px;
+  object-fit:contain;
+  flex:0 0 auto;
+}
+/* Menos espaço entre os cartões, para caber mais mundos
+   na tela sem rolar tanto. */
+body.mundo .mtile{margin:0 0 8px}
+body.mundo .mtiles,
+body.mundo .mgrid,
+body.mundo .worlds{gap:8px}
+
+/* ---------- 2. Cada mundo com a sua cor, direto no fundo ----------
+   Gradiente da cor do mundo, sem depender de var(--c).
+   Seletor principal: a imagem do ícone dentro do cartão.
+   Seletor de reserva: data-world no cartão (e no body). */
+
+/* Letras — azul #2160CC (ícone abc.png) */
+body.mundo .mtile:has(img[src*="abc"]),
+body.mundo .mtile[data-world="letras"],
+body.mundo .mtile[data-mundo="letras"]{
+  background:linear-gradient(180deg,#4A86E8 0%,#2160CC 55%,#174A9E 100%);
+  border-color:rgba(255,255,255,.75);
+}
+/* Leitura — verde-água #12998A (ícone book.png) */
+body.mundo .mtile:has(img[src*="book"]),
+body.mundo .mtile[data-world="leitura"],
+body.mundo .mtile[data-mundo="leitura"]{
+  background:linear-gradient(180deg,#2FBFAF 0%,#12998A 55%,#0B6E63 100%);
+  border-color:rgba(255,255,255,.75);
+}
+/* Números — verde #3E9A22 (ícone n123.png) */
+body.mundo .mtile:has(img[src*="n123"]),
+body.mundo .mtile:has(img[src*="123"]),
+body.mundo .mtile[data-world="contas"],
+body.mundo .mtile[data-mundo="contas"]{
+  background:linear-gradient(180deg,#5CBF3F 0%,#3E9A22 55%,#2B7018 100%);
+  border-color:rgba(255,255,255,.75);
+}
+/* Relógios — dourado #F59E0B (relógio do app) */
+body.mundo .mtile:has(img[src*="relogio"]),
+body.mundo .mtile:has(img[src*="clock"]),
+body.mundo .mtile[data-world="relogio"],
+body.mundo .mtile[data-mundo="relogio"]{
+  background:linear-gradient(180deg,#FBBF24 0%,#F59E0B 55%,#B45309 100%);
+  border-color:rgba(255,255,255,.75);
+}
+/* Dinheiro — verde-moeda #059669 (moedas do app) */
+body.mundo .mtile:has(img[src*="dinheiro"]),
+body.mundo .mtile:has(img[src*="moeda"]),
+body.mundo .mtile:has(img[src*="coin"]),
+body.mundo .mtile[data-world="dinheiro"],
+body.mundo .mtile[data-mundo="dinheiro"]{
+  background:linear-gradient(180deg,#10B981 0%,#059669 55%,#046C4E 100%);
+  border-color:rgba(255,255,255,.75);
+}
+/* Cores e formas — rosa #EC4899 */
+body.mundo .mtile:has(img[src*="forma"]),
+body.mundo .mtile:has(img[src*="cor"]),
+body.mundo .mtile[data-world="formas"],
+body.mundo .mtile[data-mundo="formas"]{
+  background:linear-gradient(180deg,#F472B6 0%,#EC4899 55%,#BE185D 100%);
+  border-color:rgba(255,255,255,.75);
+}
+/* Mente — ciano #0C8599 (ícone bulb.png) */
+body.mundo .mtile:has(img[src*="bulb"]),
+body.mundo .mtile:has(img[src*="lamp"]),
+body.mundo .mtile[data-world="mente"],
+body.mundo .mtile[data-mundo="mente"]{
+  background:linear-gradient(180deg,#22B8CF 0%,#0C8599 55%,#095E6B 100%);
+  border-color:rgba(255,255,255,.75);
+}
+/* Quebra-cabeças — violeta #9446C9 (ícone puz.png) */
+body.mundo .mtile:has(img[src*="puz"]),
+body.mundo .mtile:has(img[src*="puzzle"]),
+body.mundo .mtile[data-world="puzzle"],
+body.mundo .mtile[data-mundo="puzzle"]{
+  background:linear-gradient(180deg,#B06FE0 0%,#9446C9 55%,#6D2EA3 100%);
+  border-color:rgba(255,255,255,.75);
+}
+/* Inglês — laranja #E06F0B (ícone flag.png) */
+body.mundo .mtile:has(img[src*="flag"]),
+body.mundo .mtile:has(img[src*="uk"]),
+body.mundo .mtile[data-world="ingles"],
+body.mundo .mtile[data-mundo="ingles"]{
+  background:linear-gradient(180deg,#F59E0B 0%,#E06F0B 55%,#9A3412 100%);
+  border-color:rgba(255,255,255,.75);
+}
+
+/* ---------- 3. Botão "Começar minha missão" um pouco menor ----------
+   Era: 80px de altura, texto 26px — ocupava quase a tela
+   toda no celular. Agora: 64px, texto 20px, ainda grande
+   e laranja, mas sem esmagar os mundos. */
+body.mundo .btn.mission{
+  min-height:64px;
+  font-size:20px;
+  padding:10px 18px;
+  border-radius:999px;
+  box-shadow:0 4px 0 #D95D00, 0 10px 18px -8px rgba(217,93,0,.55),
+    inset 0 2px 0 rgba(255,255,255,.6), inset 0 -4px 8px rgba(0,0,0,.1);
+}
+body.mundo .btn.mission:active{
+  transform:translateY(3px);
+  box-shadow:0 1px 0 #D95D00, 0 6px 12px -6px rgba(217,93,0,.5);
+}
+
+/* ---------- 4. Barra inferior: "Início" legível ----------
+   Problema no print: o botão ativo "Início" era azul com
+   ícone e texto escuros — quase sem contraste. Agora o
+   item ativo é branco sobre azul (#2160CC), incluindo o
+   ícone (svg/path), e os inativos são cinza-azulado médio
+   sobre branco, nunca preto. Cobertura para as variações
+   de classe que o app pode usar: .on, .active,
+   [aria-current] e o primeiro botão quando ativo. */
+body.mundo .bnav button.on,
+body.mundo .bnav button.active,
+body.mundo .bnav button[aria-current],
+body.mundo .bnav button[aria-current="page"],
+body.mundo .bnav .on,
+body.mundo .bnav .active{
+  background:#2160CC;
+  color:#fff;
+}
+body.mundo .bnav button.on svg,
+body.mundo .bnav button.on svg path,
+body.mundo .bnav button.on svg circle,
+body.mundo .bnav button.active svg,
+body.mundo .bnav button.active svg path,
+body.mundo .bnav button.active svg circle,
+body.mundo .bnav button[aria-current] svg,
+body.mundo .bnav button[aria-current] svg path,
+body.mundo .bnav .on svg,
+body.mundo .bnav .on svg path,
+body.mundo .bnav .active svg,
+body.mundo .bnav .active svg path{
+  fill:#fff;
+  color:#fff;
+  stroke:#fff;
+}
+body.mundo .bnav button.on *,
+body.mundo .bnav button.active *,
+body.mundo .bnav button[aria-current] *{
+  color:#fff;
+}
+/* Itens inativos: cinza-azulado médio sobre branco. */
+body.mundo .bnav button:not(.on):not(.active):not([aria-current]){
+  background:transparent;
+  color:#5B6B82;
+}
+body.mundo .bnav button:not(.on):not(.active):not([aria-current]) svg,
+body.mundo .bnav button:not(.on):not(.active):not([aria-current]) svg path,
+body.mundo .bnav button:not(.on):not(.active):not([aria-current]) *{
+  color:#5B6B82;
+  fill:#5B6B82;
+}
+
+/* ---------- 5. Telas pequenas: mantém o tamanho menor ---------- */
+@media (max-width:640px){
+  body.mundo .mtile{min-height:64px; padding:8px 12px}
+  body.mundo .mtile .mt{font-size:18px; line-height:1.15}
+  body.mundo .mtile img{width:40px; height:40px}
+  body.mundo .btn.mission{min-height:64px; font-size:20px}
+}
+
+/* ---------- 6. Respeito ao movimento reduzido ---------- */
+@media (prefers-reduced-motion:reduce){
+  body.mundo .mtile,
+  body.mundo .btn.mission{animation:none; transition:none}
+}
