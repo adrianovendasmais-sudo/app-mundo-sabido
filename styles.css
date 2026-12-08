@@ -1114,3 +1114,20 @@ body.mundo .mtile .mbar{position:absolute;left:12px;right:12px;bottom:7px;height
 body.mundo .mtile .mbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#fff,#ffe27a);box-shadow:0 0 8px rgba(255,255,255,.9);transition:width .8s ease}
 body.mundo .mtile .mdone{position:absolute;right:8px;top:6px;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#5fe06a,#1fa83a);color:#fff;font:900 14px/24px system-ui,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 2px 0 #137a28,0 4px 8px rgba(0,0,0,.25);animation:stkpop .5s cubic-bezier(.3,1.6,.5,1) both}
 body.mundo .mtile{padding-bottom:18px}
+
+/* ===== v75: celular pequeno (360px / 640px de altura) ===== */
+@media (max-width:420px){
+  .top{padding-block:6px;gap:4px 8px}
+  html.art-logo body.mundo .logo{width:min(46vw,180px);height:44px}
+  .top .tools{gap:6px}
+  .bnav{padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+  .bnav button{min-height:50px;font-size:12px;white-space:nowrap}
+  .bnav button[aria-current="page"]{transform:translateY(-4px)}
+  .mtile .mt{font-size:13px;overflow-wrap:anywhere}
+  .mtile{min-height:68px}
+  #app,main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-height:700px) and (max-width:420px){
+  .top .tools .hdchip,.top .tools button{transform:scale(.92);transform-origin:right center}
+  .opt{min-height:56px}
+}
