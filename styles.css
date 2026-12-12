@@ -1131,3 +1131,32 @@ body.mundo .mtile{padding-bottom:18px}
   .top .tools .hdchip,.top .tools button{transform:scale(.92);transform-origin:right center}
   .opt{min-height:56px}
 }
+
+/* ===== v76: fontes menores no celular ===== */
+@media (max-width:420px){
+  .mtitle{font-size:clamp(22px,6vw,28px)!important;padding:4px 16px}
+  .stemtext{font-size:clamp(19px,5.2vw,23px)}
+  .sent{font-size:clamp(17px,4.6vw,20px);padding:9px 12px}
+  .bigword{font-size:clamp(34px,10vw,44px)}
+  .eq{font-size:clamp(34px,9.5vw,44px)}
+  .bignum{font-size:46px}
+  .ldbig{font-size:clamp(60px,18vw,72px)}
+  .ldtext{font-size:23px}
+  .lbtn{height:56px;font-size:23px}
+  .opt{min-height:74px;padding:8px}
+  .opt .num{font-size:34px}
+  .opt .otext{font-size:20px}
+  .result h2{font-size:clamp(24px,6vw,30px)}
+  .bubble h1{font-size:clamp(20px,5.6vw,24px)}
+  .xp .mission{font-size:clamp(16px,4.6vw,19px)}
+  .btn.mission .mtx b{font-size:clamp(16px,4.6vw,19px)}
+  .ovl h2{font-size:clamp(26px,7vw,34px)}
+}
+
+/* ===== v77: quebra-cabeça muito difícil / super difícil ===== */
+.thumb.hid{background-image:none!important;background:repeating-linear-gradient(45deg,var(--soft),var(--soft) 8px,var(--line) 8px,var(--line) 16px);position:relative}
+.thumb.hid::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:800 40px var(--f-display);color:var(--muted)}
+.board:has(.ptile:nth-child(16)) .ptile,.board:has(.ptile:nth-child(25)) .ptile{border-radius:5px}
+.board:has(.ptile:nth-child(25)){gap:2px;padding:4px}
+.board:has(.ptile:nth-child(25)).solved{gap:0;padding:0}
+@media (max-width:420px){.thumb.hid::after{font-size:28px}}

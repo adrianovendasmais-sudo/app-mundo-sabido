@@ -662,7 +662,7 @@ contas:{title:'Números',sub:'Somar, subtrair e tabuada. A voz lê cada conta em
 mente:{title:'Mente',sub:'Jogos de atenção, memória e lógica. Observe, lembre e descubra o que vem depois.',glyph:'🧠',
   acts:[{id:'diferente',t:'Ache o diferente',d:'Atenção visual',g:'👀'},{id:'memoria',t:'Memória',d:'Olhe, guarde e lembre',g:'🤔'},{id:'padrao',t:'O que vem depois?',d:'Padrões e sequências',g:'🔁'}]},
 puzzle:{title:'Quebra-cabeça',sub:'Troque as peças de lugar até a imagem ficar completa.',glyph:ICON.piece,
-  acts:[{id:'p1',t:'Fácil',d:'4 peças',g:'4'},{id:'p2',t:'Médio',d:'6 peças',g:'6'},{id:'p3',t:'Difícil',d:'9 peças',g:'9'}]},
+  acts:[{id:'p1',t:'Fácil',d:'4 peças',g:'4'},{id:'p2',t:'Médio',d:'6 peças',g:'6'},{id:'p3',t:'Difícil',d:'9 peças',g:'9'},{id:'p4',t:'Muito difícil',d:'16 peças',g:'16',bands:['m2','b1','teen']},{id:'p5',t:'Super difícil',d:'25 peças, sem borda verde',g:'25',bands:['m2','b1','teen']}]},
 ingles:{title:'Inglês',sub:'Ouça as palavras em inglês, repita em voz alta e depois jogue.',glyph:'Hi!',
   acts:Object.keys(EN).map(k=>({id:k,t:EN[k].title,d:EN[k].d,g:EN[k].g})).concat([{id:'mix',t:'Desafio misto',d:'Perguntas de todos os temas',g:'?'}])}
 };
@@ -1121,6 +1121,14 @@ function stickersHTML(){
   const have=(P&&P.stick)||[],cnt={};have.forEach(x=>{cnt[x]=(cnt[x]||0)+1;});
   const got=Object.keys(cnt).length;
   return '<p class="msub">'+got+' de '+STICKERS.length+' figurinhas. Cada rodada completa dá uma nova!</p><div class="album">'+STICKERS.map(s=>cnt[s]?'<span class="stk on" title="'+s+'">'+s+(cnt[s]>1?'<small>×'+cnt[s]+'</small>':'')+'</span>':'<span class="stk" aria-hidden="true">?</span>').join('')+'</div>';
+}
+/* v77: figurinhas novas e raras (quebra-cabeças muito difícil e super difícil) */
+const STK_RARAS=['👑','💎','🏅','🥇','🌋','🪐','🔭','🌠'];
+STICKERS.push('🦩','🦔','🐧','🦈','🐊','🦓','🦘','🐫','🦚','🦢','🐞','🦀','🐠','🦑','🐸','🐨','🐯','🚒','🚂','🎡','🎢','🎮','🧁','🍦','🍓','🍒','🥑','🌙','🌍','🎻','🥁','🎺','🎈','🎁','🛹','🧲',...STK_RARAS);
+function giveRareSticker(){
+  if(!P||S.reinf==='none')return null;
+  const have=P.stick||(P.stick=[]),fresh=STK_RARAS.filter(x=>have.indexOf(x)<0),pool=fresh.length?fresh:STK_RARAS;
+  const s=pool[Math.floor(Math.random()*pool.length)];have.push(s);save();return s;
 }
 function bumpStreak(){
   if(!P)return;const st=P.streak||(P.streak={last:'',n:0}),t=today();
@@ -2029,14 +2037,17 @@ function puzzle(m,cols,rows,key,opt){
   const sc=opt.scene||list[sceneIdx%list.length];
   const uri='data:image/svg+xml;utf8,'+encodeURIComponent(sc.svg);
   const n=cols*rows;
+  const hard=key==='puzzle:p5',vhard=n>=16;
+  let peeks=0;
   let order;do{order=shuffle(Array.from({length:n},(_,i)=>i));}while(order.every((v,i)=>v===i));
   let sel=-1,moves=0,done=false;
   const tStart=Date.now(),p0=PAUSED_MS;
   const minSw=(()=>{const seen=new Array(n).fill(false);let cyc=0;for(let s=0;s<n;s++){if(!seen[s]){cyc++;let x=s;while(!seen[x]){seen[x]=true;x=order[x];}}}return n-cyc;})();
   m.innerHTML=`${opt.assess?backBtn('aval'):backBtn('menu','puzzle')}<h2 class="mtitle" style="--c:var(--c-puzzle)">${esc(sc.n)}</h2>
-  <p class="msub">Toque em duas peças para trocar de lugar. Peça no lugar certo ganha borda verde.</p>
-  <div class="pz"><div class="board" id="board"></div><div class="pzside"><div class="thumb" id="thumb" role="img" aria-label="Imagem de referência"></div><p class="mv" id="mv">Trocas: 0</p><p class="sr" id="pzLive" role="status" aria-live="polite"></p></div></div><div id="pzEnd"></div>`;
+  <p class="msub">${hard?'Sem borda verde: confie na imagem! O botão Espiar mostra a figura por 3 segundos.':'Toque em duas peças para trocar de lugar. Peça no lugar certo ganha borda verde.'}</p>
+  <div class="pz"><div class="board" id="board"></div><div class="pzside"><div class="thumb${hard?' hid':''}" id="thumb" role="img" aria-label="Imagem de referência"></div>${hard?'<button type="button" class="btn" id="peek">👀 Espiar</button>':''}<p class="mv" id="mv">Trocas: 0</p><p class="sr" id="pzLive" role="status" aria-live="polite"></p></div></div><div id="pzEnd"></div>`;
   $('#thumb',m).style.backgroundImage='url("'+uri+'")';
+  if(hard){const pk=$('#peek',m),th=$('#thumb',m);pk.onclick=()=>{sfx.tap();peeks++;th.classList.remove('hid');pk.disabled=true;setTimeout(()=>{th.classList.add('hid');pk.disabled=false;},3000);};}
   const board=$('#board',m);
   board.style.gridTemplateColumns='repeat('+cols+',1fr)';
   board.style.gridTemplateRows='repeat('+rows+',1fr)';
@@ -2054,9 +2065,9 @@ function puzzle(m,cols,rows,key,opt){
       const id=order[p],x=id%cols,y=Math.floor(id/cols);
       b.style.backgroundPosition=(cols>1?x/(cols-1)*100:0)+'% '+(rows>1?y/(rows-1)*100:0)+'%';
       b.classList.toggle('sel',p===sel);
-      b.classList.toggle('fit',id===p);
+      b.classList.toggle('fit',!hard&&id===p);
       b.setAttribute('aria-pressed',p===sel?'true':'false');
-      b.setAttribute('aria-label','Peça '+(id+1)+', posição '+(p+1)+(id===p?', no lugar certo':', fora do lugar')+(p===sel?', selecionada':''));
+      b.setAttribute('aria-label','Peça '+(id+1)+', posição '+(p+1)+(hard?'':id===p?', no lugar certo':', fora do lugar')+(p===sel?', selecionada':''));
     });
   }
   function tap(p){
@@ -2066,7 +2077,7 @@ function puzzle(m,cols,rows,key,opt){
     else if(sel===p){sel=-1;}
     else{const t=order[sel];order[sel]=order[p];order[p]=t;sel=-1;moves++;$('#mv',m).textContent='Trocas: '+moves;}
     paint();
-    {const L=$('#pzLive',m);if(L){const ok=order.filter((v,i)=>v===i).length;L.textContent=sel>=0?'Peça '+(order[sel]+1)+' selecionada. Escolha outra peça para trocar.':'Trocas: '+moves+'. '+ok+' de '+n+' peças no lugar.';}}
+    {const L=$('#pzLive',m);if(L){const ok=order.filter((v,i)=>v===i).length;L.textContent=sel>=0?'Peça '+(order[sel]+1)+' selecionada. Escolha outra peça para trocar.':'Trocas: '+moves+'.'+(hard?'':' '+ok+' de '+n+' peças no lugar.');}}
     if(order.every((v,i)=>v===i))win();
   }
   function win(){
@@ -2078,9 +2089,9 @@ function puzzle(m,cols,rows,key,opt){
       $('#pzCont',m).onclick=()=>{sfx.tap();opt.onDone();};
       return;
     }
-    const st=n>=9?5:n>=6?3:2;
+    const st=n>=25?(peeks>3?9:12):n>=16?8:n>=9?5:n>=6?3:2;
     addStars(st);S.rounds[key]=(S.rounds[key]||0)+1;markToday('puzzle');save();
-    const stk=giveSticker();
+    const stk=vhard&&giveRareSticker?giveRareSticker():giveSticker();
     const tkFull=tokenOn()&&(tokenAdd(),P.tokens.n>=S.goalTokens);
     say({t:'Parabéns! Você montou o quebra-cabeça!'});
     if(tkFull)setTimeout(showReward,1200);
@@ -2093,6 +2104,8 @@ function puzzle(m,cols,rows,key,opt){
 ACTS['puzzle:p1']=m=>puzzle(m,2,2,'puzzle:p1');
 ACTS['puzzle:p2']=m=>puzzle(m,2,3,'puzzle:p2');
 ACTS['puzzle:p3']=m=>puzzle(m,3,3,'puzzle:p3');
+ACTS['puzzle:p4']=m=>puzzle(m,4,4,'puzzle:p4');
+ACTS['puzzle:p5']=m=>puzzle(m,5,5,'puzzle:p5');
 
 /* --- inglês --- */
 function topicScreen(m,tk){
