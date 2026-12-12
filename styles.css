@@ -1160,3 +1160,47 @@ body.mundo .mtile{padding-bottom:18px}
 .board:has(.ptile:nth-child(25)){gap:2px;padding:4px}
 .board:has(.ptile:nth-child(25)).solved{gap:0;padding:0}
 @media (max-width:420px){.thumb.hid::after{font-size:28px}}
+
+/* ===== v78: cores mais nítidas (mais contraste e saturação, menos véu branco) ===== */
+:root{--muted:#3E4880;--line:#B4C0EC}
+:root[data-skin="aventura"]{--muted:#2F4D75;--line:#A4C2E8}
+:root[data-skin="algodao"]{--muted:#6E2F54;--line:#EBA6C8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--muted:#C4CDF2}}
+:root[data-theme="dark"]{--muted:#C4CDF2}
+/* menu inferior sólido e firme */
+.bnav{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid var(--line)!important}
+/* brilho branco dos cards bem mais leve */
+.mtile::before{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 40%)!important}
+/* saturação nos elementos coloridos */
+.mtile,.btn.primary,.btn.mission,.xp .mission,.mtitle,.starpill,.iconbtn{filter:saturate(1.22) contrast(1.05)}
+#scene svg,body.mundo #scene{filter:saturate(1.18) contrast(1.04)}
+.opt{border-color:var(--line)}
+.opt.right{box-shadow:0 0 0 3px var(--good)}
+.card,.opt,.sent,.ptile,.lbtn{box-shadow:0 2px 0 rgba(20,36,80,.16)}
+.bubble,.mcard{border:1.5px solid var(--line)}
+
+/* ===== v79: leitura fácil e movimento suave ===== */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;scroll-behavior:smooth}
+.prompt{font-size:17px;line-height:1.35;color:var(--muted)}
+.stemtext{line-height:1.3;text-wrap:balance}
+.bigword{letter-spacing:.01em;max-width:100%}
+@media (max-width:480px){
+  .bigword{font-size:clamp(30px,9vw,38px)!important}
+  .eq{font-size:clamp(32px,9vw,40px)!important}
+  .bignum{font-size:40px!important}
+  .qcard{padding:16px 14px;gap:10px;border-radius:28px}
+  .stem{min-height:72px;gap:8px}
+  .opts{gap:10px;margin-top:12px}
+  .opt .otext{font-size:19px!important;line-height:1.2}
+  .opt .num{font-size:32px!important}
+}
+@media (min-width:481px){
+  .bigword{font-size:clamp(40px,7vw,60px)!important}
+  .opt .otext{font-size:24px}
+}
+.opt,.lbtn,.mtile,.btn,.chip,.bnav button{transition:transform .16s var(--ease,ease),box-shadow .16s,filter .16s,background-color .2s}
+.opt:active,.lbtn:active{transform:translateY(3px) scale(.985)}
+.qcard{animation:rise .38s var(--ease,ease) both}
+.opts .opt{animation:rise .38s var(--ease,ease) both}
+.opts .opt:nth-child(1){animation-delay:.04s}.opts .opt:nth-child(2){animation-delay:.09s}.opts .opt:nth-child(3){animation-delay:.14s}.opts .opt:nth-child(4){animation-delay:.19s}
+@media (prefers-reduced-motion:reduce){.qcard,.opts .opt{animation:none}html{scroll-behavior:auto}}

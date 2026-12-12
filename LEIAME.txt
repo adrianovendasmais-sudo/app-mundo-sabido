@@ -262,3 +262,98 @@ v42 - AVALIACAO GUIADA SO NOS PLANOS PROFISSIONAL E ESCOLA
 
 v43 - ASSINATURA MENSAL
 - A venda passa a ser por assinatura mensal (Kiwify/Hotmart). O Worker libera na compra aprovada ou renovada e trava em cancelamento, atraso, reembolso ou chargeback. O app confere a cada 3 dias. Textos do app sem "pagamento unico". Cache v43.
+
+v44 - LICENCA LIGADA + 4 LINKS DA KIWIFY
+- LIC_URL aponta para o Worker (mundo-licenca.adriano-vendasmais.workers.dev). A partir daqui o app trava os mundos pagos e libera pelo e-mail da compra.
+- 4 botoes de compra (Familia 1 crianca 9,90 / Familia ate 2 criancas 14,90 / Profissional 49,90 / Escola 149,90, todos por mes). Na tela "Plano Profissional ou Escola" aparecem so os dois ultimos. Para mudar precos ou links: BUY_KIWIFY em src/02-estado.js, depois node build.js. Cache v44.
+
+v45 - CUPONS (acesso gratis com validade)
+- O administrador gera cupons no painel do Worker: https://mundo-licenca.adriano-vendasmais.workers.dev/painel (pede a senha do Worker). Escolhe plano, validade (padrao 15 dias), quantas pessoas podem usar e quantos codigos gerar. Da para cancelar um cupom (quem ja usou perde o acesso).
+- No app: tela "Versao completa" > "Tenho um cupom" (codigo + e-mail). O acesso vale ate a data do cupom; depois o app trava de novo. Comprar um plano depois troca o cupom pelo plano comprado. Cache v45.
+- worker/licenca.js mudou: precisa colar de novo no Cloudflare e implantar. Testes: worker/teste.mjs e worker/teste_cupom.mjs.
+
+v46 - SUPORTE
+- Contato de suporte no app (WhatsApp (83) 99365-9725 e e-mail adriano.gestao.360@gmail.com): tela "Versao completa", painel da licenca na Area dos adultos, telas de limite de plano e politica de privacidade. Para mudar: SUP_WA, SUP_MAIL e PRIV_CONTACT em src/02-estado.js, depois node build.js. Cache v46.
+
+v47 - CONVITE PARA INSTALAR O APP
+- Ao abrir o link, o app mostra uma faixa convidando a instalar na tela inicial. Android/Chrome/Edge: botao "Instalar" (aviso nativo do navegador). iPhone/iPad (Safari): passo a passo "Compartilhar > Adicionar a Tela de Inicio". Nao aparece se ja esta instalado; "Agora nao" adia por 14 dias. Novo arquivo src/25-instalar.js e estilos .instbar em styles.css. Cache v47.
+
+v48 - TELA DE RENOVACAO + PAINEL DE ASSINANTES
+- App: quando o cupom vence ou a assinatura deixa de estar ativa (cancelada, atrasada ou reembolsada), a tela "Versao completa" e o painel da Area dos adultos mostram o aviso "Seu acesso completo terminou", dizem que os dados dos alunos continuam salvos, e mostram os planos e o suporte. Cupom perto de vencer (menos de 3 dias) mostra aviso no painel.
+- Worker (worker/licenca.js): novo painel de assinantes em /painel (resumo com acessos ativos por plano, receita mensal estimada, lista com busca, acoes manuais por e-mail: liberar cortesia, bloquear, zerar aparelhos, aparelhos extras). Cada registro agora guarda metadados no KV. Cache v48.
+
+v49 - PAGINA DE VENDAS
+- Nova pasta vendas/ (index.html, video, imagens): pagina de vendas em https://app-mundo-sabido.pages.dev/vendas/ com video, mundos, 4 planos com os links da Kiwify, perguntas frequentes, WhatsApp e e-mail de suporte. Para mudar precos/links, edite vendas/index.html.
+- sw.js (cache v49): o service worker passou a mexer somente na pagina do app; paginas como /vendas/ nao sobrescrevem o cache do app.
+
+v50 - CORRECAO: ABRIR NA TELA PRINCIPAL
+- Quem tinha uma avaliacao guiada pendente (iniciada em teste) caia direto na tela "Versao completa" ao abrir o app, porque o app tentava retomar a avaliacao sem ter plano Profissional/Escola. Agora a retomada so acontece com plano que inclui a avaliacao guiada; sem isso o app abre na tela principal. Cache v50.
+
+v51 - Cinco faixas de idade: 4-5, 6-7, 8-9, 10-11 e 12-15 anos.
+ Seleção automática pela data de nascimento; perfis antigos (6-8 / 9-12) são convertidos sem perder dados.
+ Avaliação guiada com provas próprias para cada faixa (8-9 e 12-15 são novas). Conteúdo novo precisa de revisão psicopedagógica.
+ Os mundos de atividades ainda usam 3 conjuntos de conteúdo; novas atividades por faixa ficam para a próxima etapa.
+
+v52 - Atividades novas por faixa (src/26-atividades-por-faixa.js; campo bands:[...] nas atividades).
+ 8-9: Problemas do dia a dia, Metade/quarto/terça parte, Singular e plural, Palavras contrárias.
+ 10-11: Frações e decimais, Perímetro e área, Escreva sem confusão.
+ 12-15: Porcentagem, Equações simples, Potências e raízes, Figuras de linguagem, Perímetro e área, Escreva sem confusão.
+
+v53 - Boas-vindas da Capi (src/27-boas-vindas.js): tela com "Bom dia / Boa tarde / Boa noite", nome do aluno e convite para começar. Aparece 1x por dia por aluno (1ª vez: a Capi se apresenta). O título da tela inicial também usa a saudação.
+
+v54 - Voz melhorada: escolha automática da melhor voz (neurais/naturais e pt-BR primeiro, vozes robóticas por último), frases longas divididas em partes, tom natural para vozes neurais, e seletor "Voz em português / Voz em inglês" na Área dos adultos.
+
+v55 - Atividades novas 4-5 (Onde tem mais?, Qual é igual?, Quem faz esse som?) e 6-7 (Palavras que rimam, Quantas sílabas?, Antes e depois, Par ou ímpar?). Resumo da semana para os pais (Área dos adultos): compartilha por WhatsApp ou copia o texto.
+
+v56 - Voz gravada da Capi (voz neural Kokoro, pt-BR e inglês): voz.json + voz-00.mp3 ... voz-20.mp3 na raiz do site. say() usa o clipe quando a frase inteira está gravada (2.107 frases) e a voz do aparelho nas demais (nomes, contas com números grandes). Liga/desliga na Área dos adultos ("Voz gravada da Capi"). Cache próprio no sw.js (mundo-voz-v1): troque o número se regravar. Corrigida a divisão de "cenoura" (ce-nou-ra).
+
+v57 - Área profissional (src/29-area-profissional.js): "Minha marca nos relatórios" (nome, registro, contato, cidade, logo) na Área dos adultos; relatório com cabeçalho da marca, resumo (acertos, pontos fortes e de atenção), gráfico de barras por área e gráfico de evolução entre aplicações; "Painel de alunos" (busca, turma, situação, ordenação, alertas de parados, atalhos para relatório e avaliação). Plano Profissional/Escola.
+
+v58 — Layout para computador (telas >= 1024px): menu lateral à esquerda, conteúdo mais largo,
+início em grade (desafio + ateliê lado a lado, 4 mundos por linha), menus com cartões maiores,
+efeito ao passar o mouse. Celular/tablet vertical não mudam.
+
+v59 — Capivara apoiada na faixa "Desafio do dia" (início) + acabamento mais moderno
+(cartões translúcidos, sombras suaves, brilho no desafio, botões em vidro). Cores e estilo mantidos.
+
+v60 — Faixa laranja passa a ficar na frente da capivara; barra inferior flutuante em vidro; acabamentos profissionais.
+
+v61 — Capi reage no jogo (sequência de acertos, +1 estrela), início mais limpo (botão grande "Continuar minha missão", Ateliê no fim), resumo "Hoje: X de Y" e medalha ao cumprir a missão do dia.
+
+v62 — Fundo sutil por mundo (símbolos e cor), transição suave entre telas, espaçamentos dos menus padronizados.
+
+v63 — Meu Progresso com anéis (missões, nível, dias seguidos), tela vazia com a Capi, área dos adultos em tom mais sóbrio.
+
+v64 — Modo noite (Área dos adultos > Modo noite: desligado/automático/sempre), apresentação de 3 telas na 1ª vez de cada aluno, abertura com a Capi, microinterações.
+
+v65 — Visual moderno no tema Mundo: botões e alternativas planos com brilho e sombras suaves, cantos maiores, menu inferior com cápsula na aba ativa.
+
+v66 — Céu muda com a hora (manhã/tarde/entardecer/noite, sol e lua), Capi respira e acena, recompensas com mais pompa, cartão de resumo semanal em imagem, og-image.png + meta tags (index.html).
+
+v67 — Toque com ondinha (ripple), vibração leve ao acertar/errar, estrela que pula, entrada escalonada dos blocos, anel de progresso no botão da missão.
+
+v68 — Visual "Mundo 3D": cenário ilustrado (colinas, árvores, castelo, nuvens) que muda com a hora; botões, cartões e alternativas em alto-relevo; botões redondos azuis; "Desempenho por mundo" no Meu Progresso.
+
+v69 — Artes opcionais: o app usa a-logo.png, a-cenario-dia.jpg, a-cenario-noite.jpg, a-capi-festa.png, a-capi-pensando.png, a-capi-leitura.png, a-medalha.png se estiverem na raiz do repositório (senão mantém o visual atual).
+
+v69b — Artes extraídas da referência do usuário já incluídas: a-logo.png, a-capi-oi.png, a-capi-festa.png, a-capi-leitura.png, a-medalha.png (subir na raiz).
+
+v70: baú diário (+3 estrelas por dia, botão 🎁 no topo), splash com logo/Capi novos. Subir app.js, sw.js, styles.css.
+
+v71: álbum de figurinhas em cartão com brilho, letras A/B/C/D nas respostas, brilho verde + faíscas de estrela ao acertar, tremida ao errar. Subir app.js, sw.js, styles.css.
+
+v72: barrinha de exploração e selo "feito hoje" em cada Mundo da tela inicial. Subir app.js, sw.js, styles.css.
+
+v73: conteúdo próprio para 12 a 15 anos: 20 atividades novas (contas, dinheiro, leitura, mente, inglês) e atividades infantis escondidas nessa faixa. Subir app.js e sw.js.
+
+v74: removido o modo dia/noite: o app fica sempre no visual de dia (sem modo noite nos ajustes e sem céu que muda com a hora).
+
+v75 - Layout para celular pequeno: cabecalho mais compacto, menu inferior em uma linha ("Progresso"), cards de mundos e espacamento final ajustados para 360px.
+
+v76 - Fontes menores no celular (titulos, enunciados, opcoes, letras, numeros) para telas de ate 420px.
+
+v77 - Quebra-cabecas: Muito dificil (16 pecas, +8 estrelas) e Super dificil (25 pecas, sem borda verde, botao Espiar 3s, +12 estrelas; menos se espiar mais de 3 vezes). Figurinhas: +36 novas e 8 raras (so nos dois niveis novos). Album agora tem 84.
+
+v78 - Cores mais nitidas: texto secundario mais escuro, saturacao/contraste nos botoes, cards e cenario, brilho branco reduzido, menu inferior solido.
+
+v79 - CORRECAO: opcoes numericas das faixas 4-11 (ex.: tabuada) apareciam coladas ("2530,24,36") por conflito de nome numOpts criado na v73; renomeado para numOptsT. Design: letras/numeros menores nas perguntas, texto de apoio mais legivel, entrada suave dos cards e opcoes, toque com resposta visual.
