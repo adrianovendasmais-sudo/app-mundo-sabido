@@ -1292,3 +1292,5 @@ body.mundo .stem{filter:none}
 /* textos longos de leitura: letra de leitura, em negrito, com mais espaço entre linhas */
 .stemtext[style*="text-align:left"]{font-family:var(--f-body);font-weight:800;line-height:1.45}
 .prompt{font-weight:800;color:#2B356B}
+/* sem o sol (e a lua) fixo no canto do cabeçalho */
+body.mundo .top::after{display:none!important}
