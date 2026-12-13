@@ -10,7 +10,7 @@ screens.home=m=>{
   <div class="badges">${worlds().map(k=>`<div class="badge${d[k]?' done':''}" style="--c:var(--c-${k})"><span>${d[k]?'✓':BADGE[k][0]}</span>${BADGE[k][1]}</div>`).join('')}</div>${missionBtn(d)}</div>
   <div class="tiles">${worlds().map(k=>{const M=MODS[k],n=roundsOf(k);
     return `<button class="tile" style="--c:var(--c-${k})" data-go="menu"${dataArg(k)}><span class="glyph">${M.glyph}</span><span class="ttl">${TILE[k]||M.title}${lockBadge(k)}</span><span class="dsc">${esc(SHORT[k])}</span><span class="cnt">${n?n+(n===1?' rodada completa':' rodadas completas'):'Comece por aqui'}</span></button>`;}).join('')}</div>`;
-  m.insertAdjacentHTML('beforeend','<div class="row"><button class="chip" data-act="skinpick">Trocar tema</button><button class="chip" data-go="who">Trocar aluno</button><button class="chip" data-go="achv">Conquistas</button><button class="chip" data-go="armario">Armário da Capi</button></div>');
+  m.insertAdjacentHTML('beforeend','<div class="row"><button class="chip" data-act="skinpick">Trocar tema</button><button class="chip" data-go="who">Trocar aluno</button><button class="chip" data-go="achv">Conquistas</button><button class="chip" data-go="armario">Armário da Lia e do Léo</button></div>');
 };
 
 const MT=[['letras','Mundo das Letras','abc','linear-gradient(160deg,#6DB6FF,#3F86F0)','#0F1F66'],['contas','Mundo dos Números','n123','linear-gradient(160deg,#D4F27E,#8ED83F)','#14344A'],
@@ -23,7 +23,7 @@ function homeMundo(m,d,done,ri){
   <div class="xp"><div class="rx"><span>🎯 Minha Missão de Hoje</span><span class="pillc">${done}/${worlds().length}</span></div>
   <div class="badges">${worlds().map(k=>`<div class="badge${d[k]?' done':''}" style="--c:var(--c-${k})"><span>${d[k]?'✓':BADGE[k][0]}</span>${BADGE[k][1]}</div>`).join('')}</div>${missionBtn(d)}</div>
   <div class="mtiles">${worlds().map(k=>MT.find(t=>t[0]===k)).filter(Boolean).map(t=>`<button class="mtile" style="--bg-t:${t[3]};--tc:${t[4]}" data-go="menu"${dataArg(t[0])}><img src="${MIMG[t[2]]}" alt="" aria-hidden="true"><span class="mt">${t[1]}${lockBadge(t[0])}</span><i class="chev" aria-hidden="true">›</i></button>`).join('')}</div>
-  ${projCardHTML()}<div class="row"><button class="chip" data-act="skinpick">Trocar tema</button><button class="chip" data-go="armario">👕 Armário da Capi</button></div>`;
+  ${projCardHTML()}<div class="row"><button class="chip" data-act="skinpick">Trocar tema</button><button class="chip" data-go="armario">👕 Armário da Lia e do Léo</button></div>`;
 }
 screens.progress=m=>{
   const ri=rankInfo(),d=S.day.d===today()?S.day.m:{},done=worlds().filter(k=>d[k]).length;
@@ -38,7 +38,7 @@ screens.progress=m=>{
 screens.achv=m=>{
   const trophies=RANKS.map(r=>{const ok=S.stars>=r[0];return `<div class="trophy${ok?' on':''}"><span aria-hidden="true">${ok?'🏆':'🔒'}</span><b>${esc(r[1])}</b><small>${r[0]} estrelas</small></div>`;}).join('');
   const meds=worlds().map(k=>{const n=roundsOf(k),lv=n>=10?3:n>=5?2:n>=1?1:0;return `<div class="trophy${lv?' on':''}" style="--c:var(--c-${k})"><span aria-hidden="true">${['🔒','🥉','🥈','🥇'][lv]}</span><b>${esc(TILE[k])}</b><small>${lv===3?'Ouro!':lv===2?'Prata · 10 rodadas = ouro':lv===1?'Bronze · 5 rodadas = prata':'1 rodada = bronze'}</small></div>`;}).join('');
-  m.innerHTML=`${S.skin==='mundo'?'':backBtn('home')}<h2 class="mtitle" style="--c:var(--c-puzzle)">Conquistas</h2><div class="row" style="margin:6px 0"><button class="chip" data-go="armario">👕 Armário da Capi</button></div><div class="xp xpc"><div class="rx"><span>Próximo nível: ${(function(){const r=rankInfo();return r.next?esc(r.next[1]):'você já chegou ao topo!';})()}</span></div>${(function(){const r=rankInfo();return r.next?'<div class="xpbar" role="img" aria-label="Progresso para o próximo nível"><i style="width:'+r.pct+'%"></i></div><div class="rx"><small>Faltam '+(r.next[0]-S.stars)+' estrelas</small></div>':'';})()}<div class="rx"><small>${STAR_HOW}</small></div></div><h3 class="sech">Minhas figurinhas</h3>${stickersHTML()}<h3 class="sech">Níveis</h3><div class="trophies">${trophies}</div><h3 class="sech">Medalhas</h3><div class="trophies">${meds}</div>`;
+  m.innerHTML=`${S.skin==='mundo'?'':backBtn('home')}<h2 class="mtitle" style="--c:var(--c-puzzle)">Conquistas</h2><div class="row" style="margin:6px 0"><button class="chip" data-go="armario">👕 Armário da Lia e do Léo</button></div><div class="xp xpc"><div class="rx"><span>Próximo nível: ${(function(){const r=rankInfo();return r.next?esc(r.next[1]):'você já chegou ao topo!';})()}</span></div>${(function(){const r=rankInfo();return r.next?'<div class="xpbar" role="img" aria-label="Progresso para o próximo nível"><i style="width:'+r.pct+'%"></i></div><div class="rx"><small>Faltam '+(r.next[0]-S.stars)+' estrelas</small></div>':'';})()}<div class="rx"><small>${STAR_HOW}</small></div></div><h3 class="sech">Minhas figurinhas</h3>${stickersHTML()}<h3 class="sech">Níveis</h3><div class="trophies">${trophies}</div><h3 class="sech">Medalhas</h3><div class="trophies">${meds}</div>`;
 };
 screens.menu=(m,k)=>{
   const M=MODS[k];if(!M)return go('home');
@@ -84,7 +84,7 @@ function achievementsFor(o,r,stk,nacc){
   const n=streakNow(),st=P&&P.streak;
   if(st&&MILESTONES.indexOf(n)>=0&&st.mk!==today()+':'+n){st.mk=today()+':'+n;save();L.push({ico:'🔥',title:n+' dias seguidos!',sub:'Você não desiste. Que orgulho!'});}
   if(stk)L.push({ico:stk,title:'Nova figurinha!',sub:'Ela foi para o seu álbum.'});
-  if(nacc)L.push({ico:nacc.ico,title:'A Capi ganhou: '+nacc.n,sub:'Vista no Armário da Capi.'});
+  if(nacc)L.push({ico:nacc.ico,title:'A Lia e o Léo ganharam: '+nacc.n,sub:'Vista no Armário da Lia e do Léo.'});
   return L;
 }
 function result(m,o){
@@ -96,7 +96,7 @@ function result(m,o){
   const nacc=ACC.find(a=>a.need===roundsAll());
   const msg=r===1?'Perfeito! Tudo certo de primeira!':r>=0.6?'Muito bem! Continue assim!':'Boa tentativa! Vamos jogar de novo?';
   m.innerHTML=`<section class="result" style="--c:var(--c-${o.module})"><div class="medal">${mascot('cheer')}</div><h2>${msg}</h2>
-  <p class="score"><b>${o.earned}</b> de ${o.total} de primeira</p>${o.extra?`<p class="score"><b>${esc(o.extra)}</b></p>`:''}<p class="daysum">Hoje: <b>${dayT.ok}</b> de ${dayT.tot} de primeira</p>${stk?`<p class="stkline">Nova figurinha: <span>${stk}</span></p>`:''}${nacc?`<p class="stkline">A Capi ganhou: <span>${nacc.ico}</span> ${nacc.n}! <button class="chip" data-go="armario">Ver no armário</button></p>`:''}
+  <p class="score"><b>${o.earned}</b> de ${o.total} de primeira</p>${o.extra?`<p class="score"><b>${esc(o.extra)}</b></p>`:''}<p class="daysum">Hoje: <b>${dayT.ok}</b> de ${dayT.tot} de primeira</p>${stk?`<p class="stkline">Nova figurinha: <span>${stk}</span></p>`:''}${nacc?`<p class="stkline">A Lia e o Léo ganharam: <span>${nacc.ico}</span> ${nacc.n}! <button class="chip" data-go="armario">Ver no armário</button></p>`:''}
   <div class="row"><button class="btn primary" id="again">Jogar de novo</button><button class="btn" id="menuBtn">Voltar ao menu</button></div></section>`;
   $('#again',m).onclick=()=>{sfx.tap();o.again();};
   $('#menuBtn',m).onclick=()=>{sfx.tap();backTo.apply(null,o.back);};

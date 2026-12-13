@@ -6,7 +6,7 @@ screens.who=m=>{
   const list=WHOK?S.profiles.filter(p=>p.klass===WHOK):S.profiles;
   m.innerHTML=`${updBarHTML()}<section class="hero2"><div>${mascot('cheer')}</div><div class="bubble"><h1>Quem vai estudar?</h1><p>${list.length?'Toque no seu nome.':'Cadastre o primeiro aluno para começar.'}</p></div></section>
   ${ts.length>1?`<div class="row" role="group" aria-label="Filtrar por turma"><button class="chip" data-act="whok" data-v="" aria-pressed="${WHOK===''}">Todas as turmas</button>${ts.map(t=>`<button class="chip" data-act="whok" data-v="${esc(t)}" aria-pressed="${WHOK===t}">${esc(t)}</button>`).join('')}</div>`:''}
-  <div class="skins">${list.map(p=>`<button class="pcard" data-act="pick" data-id="${esc(p.id)}" style="--pc:${p.skin==='algodao'?'#F06595':p.skin==='mundo'?'#2F9BF0':'#3E7BD6'}"><span class="pav" aria-hidden="true">${p.skin==='algodao'?'🎀':p.skin==='mundo'?'🦫':'🦖'}</span><b>${esc(p.name)}</b><small>${p.klass?esc(p.klass)+' · ':''}${p.stars} ${p.stars===1?'estrela':'estrelas'}</small></button>`).join('')}
+  <div class="skins">${list.map(p=>`<button class="pcard" data-act="pick" data-id="${esc(p.id)}" style="--pc:${p.skin==='algodao'?'#F06595':p.skin==='mundo'?'#2F9BF0':'#3E7BD6'}"><span class="pav" aria-hidden="true">${p.skin==='algodao'?'🎀':p.skin==='mundo'?'🧒':'🦖'}</span><b>${esc(p.name)}</b><small>${p.klass?esc(p.klass)+' · ':''}${p.stars} ${p.stars===1?'estrela':'estrelas'}</small></button>`).join('')}
   <button class="pcard add" data-go="pform"><span class="pav" aria-hidden="true">+</span><b>Novo aluno</b><small>Cadastrar</small></button></div>
   <div class="row">${S.pin?'':'<label class="chip" for="bkFile" style="cursor:pointer">Restaurar cópia de segurança</label><input type="file" id="bkFile" accept=".json,application/json" hidden>'}<button class="chip" data-go="privacy" data-arg='{"from":"who"}'>Privacidade e termos de uso</button></div><p id="bkMsg" role="status" aria-live="polite"></p><div id="bkPlan"></div>`;
 };
@@ -46,7 +46,7 @@ screens.pform=(m,arg)=>{
     ${AN_F.map(x=>`<label class="fl" for="an-${x[0]}">${x[1]}</label><textarea id="an-${x[0]}" class="inp" rows="2" maxlength="500">${esc(an[x[0]]||'')}</textarea>`).join('')}
   </details>
   <div class="panel"><h3>Tema</h3><div class="skins">
-<button class="skincard" data-act="pskin" data-v="mundo" aria-pressed="${d.skin==='mundo'}" style="background:linear-gradient(160deg,#8EC9FF,#3F86F0);color:#0F1F66"><span class="sk-emo" aria-hidden="true">🦫🌎⭐</span><b>Mundo das Descobertas</b><small>Céu azul e a capivara Capi</small></button>
+<button class="skincard" data-act="pskin" data-v="mundo" aria-pressed="${d.skin==='mundo'}" style="background:linear-gradient(160deg,#8EC9FF,#3F86F0);color:#0F1F66"><span class="sk-emo" aria-hidden="true">👧👦🌎</span><b>Mundo das Descobertas</b><small>Céu azul com a Lia e o Léo</small></button>
     <button class="skincard" data-act="pskin" data-v="algodao" aria-pressed="${d.skin==='algodao'}" style="background:linear-gradient(135deg,#FFD3E8,#FF9CC9);color:#5A1F42"><span class="sk-emo" aria-hidden="true">🎀🍭🦄</span><b>Algodão-doce</b><small>Tudo em tons de rosa</small></button>
     <button class="skincard" data-act="pskin" data-v="aventura" aria-pressed="${d.skin==='aventura'}" style="background:linear-gradient(135deg,#1B3A6B,#0B7285);color:#FFFFFF"><span class="sk-emo" aria-hidden="true">🦖🚀⚽</span><b>Aventura</b><small>Azul, verde e laranja</small></button>
   </div></div>

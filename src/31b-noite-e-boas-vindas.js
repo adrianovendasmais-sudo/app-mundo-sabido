@@ -10,7 +10,7 @@ applyPrefs=function(){
 /* apresentação: 3 telas curtas, só na primeira vez de cada aluno */
 const ONB=[
   {i:'🎒',h:'Sua missão do dia',p:'Todo dia tem uma missão com várias áreas: letras, números, leitura e mais. É só tocar no botão grande.',say:'Todo dia tem uma missão com várias áreas. É só tocar no botão grande.'},
-  {i:'⭐',h:'Ganhe estrelas',p:'Cada resposta certa vale estrela. Com estrelas você sobe de nível e ganha figurinhas e roupas para a Capi.',say:'Cada resposta certa vale estrela. Com estrelas você sobe de nível e ganha figurinhas.'},
+  {i:'⭐',h:'Ganhe estrelas',p:'Cada resposta certa vale estrela. Com estrelas você sobe de nível e ganha figurinhas e roupas para a Lia e o Léo.',say:'Cada resposta certa vale estrela. Com estrelas você sobe de nível e ganha figurinhas.'},
   {i:'🔊',h:'Eu leio para você',p:'Toque nos botões de som quando quiser ouvir de novo. Pode errar à vontade: eu ajudo você a tentar outra vez!',say:'Toque nos botões de som quando quiser ouvir de novo. Pode errar à vontade, eu ajudo você.'}
 ];
 let ONB_OPEN=false;

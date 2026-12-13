@@ -32,8 +32,8 @@ ACTS['contas:n9']=m=>quiz(m,{key:'contas:n9',module:'contas',make:qContar,back:[
 ACTS['mente:intruso']=m=>quiz(m,{key:'mente:intruso',module:'mente',make:qIntruso,back:['menu','mente']});
 
 /* ---- Capi interativa: reações, toque, armário e traçado de letras ---- */
-const CAP_PH={happy:['Isso!','Muito bem!','Você é demais!','Mandou bem!','Uhul!','Que esperto!'],try:['Quase! Tente de novo.','Calma, você consegue!','Respire e tente outra vez.'],idle:['Estou aqui com você!','Pense com calma.','Vamos lá!'],
-  memo:['Guarde na memória!'],tap:['Oi! Eu sou a Capi!','Vamos aprender juntos?','Você é muito esperto!','Quer um desafio?','Adoro estudar com você!','Capivaras adoram aprender!']};
+const CAP_PH={happy:['Isso!','Muito bem!','Você é demais!','Mandou bem!','Uhul!','Que esperto!'],try:['Quase! Tente de novo.','Calma, você consegue!','Respire e tente outra vez.'],idle:['Estamos aqui com você!','Pense com calma.','Vamos lá!'],
+  memo:['Guarde na memória!'],tap:['Oi! Nós somos a Lia e o Léo!','Vamos aprender juntos?','Você é muito esperto!','Quer um desafio?','Adoramos estudar com você!','A gente adora aprender!']};
 const CAP_EMO={happy:['🎉','⭐','👏'],try:['💪'],idle:['💬'],memo:['🤔']};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function capiHTML(){return '<div class="capi" id="capi" data-st="idle">'+mascot('happy','sm')+'<span class="cbub" id="cbub" role="status">'+rnd(CAP_PH.idle)+'</span><span class="cemo" id="cemo" aria-hidden="true">'+rnd(CAP_EMO.idle)+'</span></div>';}
@@ -53,12 +53,15 @@ actions.capi=cf=>{
 /* acessórios (desbloqueiam com rodadas completas) */
 function roundsAll(){return Object.keys(S.rounds).reduce((a,k)=>a+(S.rounds[k]||0),0);}
 function petals(){return [0,72,144,216,288].map(a=>'<circle cx="0" cy="-13" r="9" fill="#ff8fb8" transform="rotate('+a+')"/>').join('');}
+/* acessórios desenhados sobre a Lia (x=116) e o Léo (x=296), na mesma escala da imagem (411x460) */
+const KIDS=[{x:116,t:212,e:146},{x:296,t:208,e:142}];
+const two=f=>KIDS.map(f).join('');
 const ACC=[
- {id:'oculos',slot:'eyes',n:'Óculos escuros',ico:'😎',need:2,svg:'<ellipse cx="152" cy="148" rx="36" ry="40" fill="#1b1b2f"/><ellipse cx="276" cy="96" rx="28" ry="26" fill="#1b1b2f"/><path d="M194 128Q224 100 242 104" stroke="#1b1b2f" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M104 120Q60 110 40 118" stroke="#1b1b2f" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="135" cy="130" rx="14" ry="9" fill="#fff" opacity=".35" transform="rotate(-25 135 130)"/><ellipse cx="266" cy="84" rx="10" ry="6" fill="#fff" opacity=".35"/>'},
- {id:'gravata',slot:'neck',n:'Gravata-borboleta',ico:'🎀',need:5,svg:'<path d="M214 266L214 304L250 285Z" fill="#E03131"/><path d="M290 266L290 304L254 285Z" fill="#E03131"/><rect x="244" y="272" width="16" height="26" rx="6" fill="#B02525"/><circle cx="228" cy="285" r="3" fill="#fff"/><circle cx="276" cy="285" r="3" fill="#fff"/>'},
- {id:'flor',slot:'ear',n:'Flor na orelha',ico:'🌸',need:9,svg:'<g transform="translate(92 92)">'+petals()+'<circle r="7" fill="#FFD43B"/></g>'},
- {id:'cachecol',slot:'neck',n:'Cachecol',ico:'🧣',need:14,svg:'<path d="M170 258Q250 305 340 258L346 282Q250 335 176 284Z" fill="#E64980"/><path d="M200 272l8-10M240 292l8-10M280 288l8-10M318 270l8-10" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M322 278L346 282L360 350L330 352Z" fill="#D6336C"/><path d="M336 300l14-4M338 322l16-4" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'},
- {id:'capa',slot:'back',n:'Capa de herói',ico:'🦸',need:20,svg:'<path d="M120 252L398 262Q420 350 410 452L8 452Q-4 360 40 300Z" fill="#E03131"/><path d="M398 262Q420 350 410 452" stroke="#B02525" stroke-width="6" fill="none"/>'}];
+ {id:'oculos',slot:'eyes',n:'Óculos escuros',ico:'😎',need:2,svg:two(k=>'<g fill="#1b1b2f"><circle cx="'+(k.x-23)+'" cy="'+k.e+'" r="17"/><circle cx="'+(k.x+23)+'" cy="'+k.e+'" r="17"/></g><path d="M'+(k.x-8)+' '+(k.e-4)+'Q'+k.x+' '+(k.e-10)+' '+(k.x+8)+' '+(k.e-4)+'" stroke="#1b1b2f" stroke-width="5" fill="none"/><path d="M'+(k.x-40)+' '+(k.e-4)+'L'+(k.x-58)+' '+(k.e-8)+'M'+(k.x+40)+' '+(k.e-4)+'L'+(k.x+58)+' '+(k.e-8)+'" stroke="#1b1b2f" stroke-width="5" stroke-linecap="round"/><ellipse cx="'+(k.x-28)+'" cy="'+(k.e-6)+'" rx="6" ry="4" fill="#fff" opacity=".45"/><ellipse cx="'+(k.x+18)+'" cy="'+(k.e-6)+'" rx="6" ry="4" fill="#fff" opacity=".45"/>')},
+ {id:'gravata',slot:'neck',n:'Gravata-borboleta',ico:'🎀',need:5,svg:two(k=>'<path d="M'+k.x+' '+(k.t+12)+'L'+(k.x-24)+' '+k.t+'L'+(k.x-24)+' '+(k.t+26)+'Z" fill="#E03131"/><path d="M'+k.x+' '+(k.t+12)+'L'+(k.x+24)+' '+k.t+'L'+(k.x+24)+' '+(k.t+26)+'Z" fill="#E03131"/><rect x="'+(k.x-6)+'" y="'+(k.t+4)+'" width="12" height="16" rx="5" fill="#B02525"/><circle cx="'+(k.x-14)+'" cy="'+(k.t+13)+'" r="2.5" fill="#fff"/><circle cx="'+(k.x+14)+'" cy="'+(k.t+13)+'" r="2.5" fill="#fff"/>')},
+ {id:'flor',slot:'ear',n:'Flor no cabelo',ico:'🌸',need:9,svg:'<g transform="translate(66 92)">'+petals()+'<circle r="7" fill="#FFD43B"/></g><g transform="translate(352 104) scale(.8)">'+petals()+'<circle r="7" fill="#FFD43B"/></g>'},
+ {id:'cachecol',slot:'neck',n:'Cachecol',ico:'🧣',need:14,svg:two(k=>'<path d="M'+(k.x-38)+' '+(k.t-2)+'Q'+k.x+' '+(k.t+24)+' '+(k.x+38)+' '+(k.t-2)+'L'+(k.x+40)+' '+(k.t+14)+'Q'+k.x+' '+(k.t+42)+' '+(k.x-40)+' '+(k.t+14)+'Z" fill="#E64980"/><path d="M'+(k.x+14)+' '+(k.t+20)+'L'+(k.x+34)+' '+(k.t+14)+'L'+(k.x+40)+' '+(k.t+70)+'L'+(k.x+20)+' '+(k.t+72)+'Z" fill="#D6336C"/><path d="M'+(k.x-24)+' '+(k.t+12)+'l6-8M'+(k.x-4)+' '+(k.t+18)+'l6-8M'+(k.x+22)+' '+(k.t+34)+'l14-3M'+(k.x+24)+' '+(k.t+52)+'l14-3" stroke="#fff" stroke-width="5" stroke-linecap="round"/>')},
+ {id:'capa',slot:'back',n:'Capa de herói',ico:'🦸',need:20,svg:two(k=>'<path d="M'+(k.x-40)+' '+(k.t+4)+'L'+(k.x+40)+' '+(k.t+4)+'Q'+(k.x+78)+' '+(k.t+110)+' '+(k.x+72)+' '+(k.t+176)+'L'+(k.x-72)+' '+(k.t+176)+'Q'+(k.x-78)+' '+(k.t+110)+' '+(k.x-40)+' '+(k.t+4)+'Z" fill="#E03131"/><path d="M'+(k.x+40)+' '+(k.t+4)+'Q'+(k.x+78)+' '+(k.t+110)+' '+(k.x+72)+' '+(k.t+176)+'" stroke="#B02525" stroke-width="5" fill="none"/>')}];
 const accOn=a=>roundsAll()>=a.need;
 function accSvg(back){
   const c=(P&&P.cap)||{};
@@ -138,7 +141,7 @@ ACTS['contas:tracar']=m=>traceGame(m,'contas');
 /* armário da Capi */
 screens.armario=m=>{
   const c=P.cap||(P.cap={eyes:'',neck:'',ear:'',back:''}),tot=roundsAll();
-  m.innerHTML=backBtn('home')+'<h2 class="mtitle" style="--c:var(--c-puzzle)">Armário da Capi</h2><p class="msub">Complete rodadas para ganhar acessórios. Toque para a Capi vestir ou tirar.</p>'
+  m.innerHTML=backBtn('home')+'<h2 class="mtitle" style="--c:var(--c-puzzle)">Armário da Lia e do Léo</h2><p class="msub">Complete rodadas para ganhar acessórios. Toque para a Lia e o Léo vestirem ou tirarem.</p>'
    +'<div class="armprev" id="armprev">'+mascot('happy','big')+'</div><p class="msub" style="text-align:center">'+tot+' '+(tot===1?'rodada completa':'rodadas completas')+'</p>'
    +'<div class="armlist">'+ACC.map(a=>{const on=accOn(a),worn=c[a.slot]===a.id;
      return '<button class="armitem'+(worn?' worn':'')+(on?'':' lock')+'" data-act="arm" data-id="'+a.id+'"'+(on?'':' disabled')+' aria-pressed="'+worn+'"><span class="ai" aria-hidden="true">'+(on?a.ico:'🔒')+'</span><b>'+a.n+'</b><small>'+(on?(worn?'Vestido':'Vestir'):'Faltam '+(a.need-tot)+' rodadas')+'</small></button>';}).join('')+'</div>';

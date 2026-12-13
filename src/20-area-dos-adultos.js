@@ -43,7 +43,7 @@ screens.parents=m=>{
   <div class="seg">${PT('fx','Sons de efeito')}${PT('conf','Confete')}${PT('anim','Animações')}${PT('masc','Mascote')}${PT('dots','Fundo com bolinhas')}</div>
   <label class="fl" for="vol">Volume dos sons e da voz</label><input type="range" id="vol" min="0" max="1" step="0.1" value="${S.vol}" aria-label="Volume">
   <label class="fl" for="rate">Velocidade da voz</label><input type="range" id="rate" min="0.6" max="1.1" step="0.05" value="${S.rate}" aria-label="Velocidade da voz"><p id="rateV">Velocidade: ${Number(S.rate).toFixed(2)}x. Mais devagar costuma ajudar a acompanhar.</p>
-  <div class="seg">${PT('vrec','Voz gravada da Capi')}</div><p class="hint">Ligada: a Capi usa uma voz gravada (igual em todos os aparelhos) e, quando a frase não está gravada, a voz do aparelho. Desligada: só a voz do aparelho. Escolher uma voz abaixo também usa a voz do aparelho.</p>
+  <div class="seg">${PT('vrec','Voz gravada')}</div><p class="hint">Ligada: o app usa uma voz gravada (igual em todos os aparelhos) e, quando a frase não está gravada, a voz do aparelho. Desligada: só a voz do aparelho. Escolher uma voz abaixo também usa a voz do aparelho.</p>
   <label class="fl" for="vpt">Voz em português</label><select id="vpt" class="inp" aria-label="Voz em português">${voiceOpts('pt-BR','vPt')}</select>
   <label class="fl" for="ven">Voz em inglês</label><select id="ven" class="inp" aria-label="Voz em inglês">${voiceOpts('en-US','vEn')}</select>
   <div class="row" style="margin-top:0"><button class="btn" data-act="testpt">${ICON.speaker}<span>Testar em português</span></button><button class="btn" data-act="testen">${ICON.speaker}<span>Testar em inglês</span></button></div>
@@ -93,7 +93,7 @@ screens.parents=m=>{
   if(!(PINMODE==='code'&&RECOV))PINMODE='idle';
   renderPinBox();
   $('#rate',m).oninput=e=>{S.rate=+e.target.value;save();$('#rateV',m).textContent='Velocidade: '+S.rate.toFixed(2)+'x. Mais devagar costuma ajudar a acompanhar.';};
-  if($('#vpt',m))$('#vpt',m).onchange=e=>{S.vPt=e.target.value;save();say([{t:'Oi! Eu sou a Capi. Vamos estudar juntos?'}]);};
+  if($('#vpt',m))$('#vpt',m).onchange=e=>{S.vPt=e.target.value;save();say([{t:'Oi! Nós somos a Lia e o Léo. Vamos estudar juntos?'}]);};
   if($('#ven',m))$('#ven',m).onchange=e=>{S.vEn=e.target.value;save();say([{t:'Hello! Let us learn together.',lang:'en-US'}]);};
   $('#vol',m).oninput=e=>{S.vol=+e.target.value;save();};
   $('#rw-text',m).oninput=e=>{S.reward=e.target.value;save();};

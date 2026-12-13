@@ -2,7 +2,7 @@
 function saudacao(){const h=new Date().getHours();return h>=5&&h<12?'Bom dia':h>=12&&h<18?'Boa tarde':'Boa noite';}
 function welcomeText(){
   const nome=P?P.name.split(' ')[0]:'',s=saudacao(),first=!P.gd,n=(typeof streakNow==='function')?streakNow():0,b=band5();
-  if(first)return {h:'Oi, '+nome+'! Eu sou a Capi',p:s+'! Vou estudar com você e aprender coisas novas. Vamos começar?',say:s+'! Eu sou a Capi. Vou estudar com você e aprender coisas novas. Vamos começar?'};
+  if(first)return {h:'Oi, '+nome+'! Nós somos a Lia e o Léo',p:s+'! Vamos estudar com você e aprender coisas novas. Vamos começar?',say:s+'! Nós somos a Lia e o Léo. Vamos estudar com você e aprender coisas novas. Vamos começar?'};
   const conv=b==='teen'?'Pronto para o desafio de hoje?':b==='b1'?'Vamos fazer a missão de hoje?':'Vamos aprender alguma coisa hoje?';
   const extra=n>=2?'Você está estudando todos os dias! Continue assim.':'Que bom ver você de novo!';
   return {h:s+', '+nome+'!',p:(n>=2?'Você já estudou '+n+' dias seguidos! Continue assim.':extra)+' '+conv,say:s+'! '+extra+' '+conv};
