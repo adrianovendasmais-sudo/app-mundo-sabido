@@ -1294,3 +1294,6 @@ body.mundo .stem{filter:none}
 .prompt{font-weight:800;color:#2B356B}
 /* sem o sol (e a lua) fixo no canto do cabeçalho */
 body.mundo .top::after{display:none!important}
+/* v84: linha de diagnóstico na Área dos adultos */
+.diaginfo{margin:18px auto 8px;font-size:13px;color:var(--muted);text-align:center}
+body.mundo #main>p.diaginfo{background:transparent;box-shadow:none;color:#56608E}
