@@ -1268,3 +1268,5 @@ body.mundo #main>.msub:not(:empty),body.mundo #main>p:not(:empty),body.mundo #ma
 body.mundo #main>h3{color:#1B2447}
 /* emoji (que o celular desenha escuro) em círculo colorido: fundo branco com aro na cor do mundo */
 .glyph.emo{background:#fff!important;color:var(--c)!important;box-shadow:inset 0 0 0 5px var(--c)}
+/* v81: a Capi agora tem patas; um pouco mais de espaço para elas não ficarem atrás do Desafio do dia */
+body.mundo[data-view="home"] .mhero{margin-bottom:24px}
