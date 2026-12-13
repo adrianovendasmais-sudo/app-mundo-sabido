@@ -4008,7 +4008,7 @@ const _applyPrefs0=applyPrefs;
 applyPrefs=function(){
   _applyPrefs0();
   const r=document.documentElement;
-  if(noiteOn())r.setAttribute('data-theme','dark');else r.removeAttribute('data-theme');
+  r.setAttribute('data-theme',noiteOn()?'dark':'light'); /* v81: com o celular em modo escuro, as cores do modo escuro deixavam letras claras sobre fundo claro */
   const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',noiteOn()?'#11173A':'#3B5BDB');
 };
 /* apresentação: 3 telas curtas, só na primeira vez de cada aluno */
@@ -4141,7 +4141,8 @@ actions.weekImg=async()=>{
 /* ===== v69: artes opcionais (logo, cenários, poses da Capi) — se o arquivo existir, o app usa; senão mantém o visual atual ===== */
 const ARTE={};
 (function(){
-  const L={logo:'a-logo.png',cenDia:'a-cenario-dia.jpg',cenNoite:'a-cenario-noite.jpg',capi:'a-capi-oi.png',festa:'a-capi-festa.png',pensando:'a-capi-pensando.png',leitura:'a-capi-leitura.png',medalha:'a-medalha.png'};
+  /* v81: só artes que existem e mostram a Capi inteira. A pose de festa (a-capi-festa.png) é cortada no braço e na barriga e deixava a Capi pela metade nos jogos; cenários e a pose pensando não existem. */
+  const L={logo:'a-logo.png',capi:'a-capi-oi.png'};
   const root=document.documentElement;
   Object.keys(L).forEach(k=>{
     const im=new Image();
@@ -4588,6 +4589,13 @@ let NAV_HOP=false,SWIPE_DIR=0;
   }
   document.addEventListener('touchend',end,{passive:true});
   document.addEventListener('touchcancel',()=>{if(st)reset();},{passive:true});
+})();
+/* ===== v81: revisão geral — emoji escuro em círculo colorido ganha fundo claro ===== */
+(function(){
+  const EMO=/\p{Extended_Pictographic}/u;
+  const mark=()=>{document.querySelectorAll('#main .glyph:not(.emo-ok)').forEach(g=>{g.classList.add('emo-ok');if(!g.querySelector('svg,img')&&EMO.test(g.textContent))g.classList.add('emo');});};
+  const r0=render;
+  render=function(){r0.apply(this,arguments);mark();};
 })();
 /* ========== início ========== */
 applyPrefs();

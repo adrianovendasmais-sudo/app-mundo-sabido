@@ -1,7 +1,8 @@
 /* ===== v69: artes opcionais (logo, cenários, poses da Capi) — se o arquivo existir, o app usa; senão mantém o visual atual ===== */
 const ARTE={};
 (function(){
-  const L={logo:'a-logo.png',cenDia:'a-cenario-dia.jpg',cenNoite:'a-cenario-noite.jpg',capi:'a-capi-oi.png',festa:'a-capi-festa.png',pensando:'a-capi-pensando.png',leitura:'a-capi-leitura.png',medalha:'a-medalha.png'};
+  /* v81: só artes que existem e mostram a Capi inteira. A pose de festa (a-capi-festa.png) é cortada no braço e na barriga e deixava a Capi pela metade nos jogos; cenários e a pose pensando não existem. */
+  const L={logo:'a-logo.png',capi:'a-capi-oi.png'};
   const root=document.documentElement;
   Object.keys(L).forEach(k=>{
     const im=new Image();

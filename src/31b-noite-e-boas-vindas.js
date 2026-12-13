@@ -4,7 +4,7 @@ const _applyPrefs0=applyPrefs;
 applyPrefs=function(){
   _applyPrefs0();
   const r=document.documentElement;
-  if(noiteOn())r.setAttribute('data-theme','dark');else r.removeAttribute('data-theme');
+  r.setAttribute('data-theme',noiteOn()?'dark':'light'); /* v81: com o celular em modo escuro, as cores do modo escuro deixavam letras claras sobre fundo claro */
   const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',noiteOn()?'#11173A':'#3B5BDB');
 };
 /* apresentação: 3 telas curtas, só na primeira vez de cada aluno */
