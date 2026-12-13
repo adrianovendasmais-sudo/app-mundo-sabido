@@ -36,7 +36,7 @@ try{garantirFontes();}catch(e){}
         if(m&&!m.querySelector('.diaginfo')){
           const p=document.createElement('p');p.className='diaginfo';
           const f=FONTES_OK===null?'conferindo':FONTES_OK?'ok':'não carregaram neste aparelho';
-          p.textContent='Versão 84 · Letra do app: '+f;
+          p.textContent='Versão 85 · Letra do app: '+f;
           m.appendChild(p);
         }
       }

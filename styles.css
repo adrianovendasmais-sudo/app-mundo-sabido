@@ -1297,3 +1297,43 @@ body.mundo .top::after{display:none!important}
 /* v84: linha de diagnóstico na Área dos adultos */
 .diaginfo{margin:18px auto 8px;font-size:13px;color:var(--muted);text-align:center}
 body.mundo #main>p.diaginfo{background:transparent;box-shadow:none;color:#56608E}
+/* v85: desafio da semana */
+.semana{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:22px;padding:12px 14px;margin-bottom:10px;color:#fff;
+  background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(0,0,0,.2)),var(--c);box-shadow:0 6px 0 rgba(20,30,80,.22),0 16px 24px -14px rgba(20,30,80,.5);min-height:72px;position:relative;overflow:hidden;cursor:pointer}
+.semana .sico{font-size:34px;line-height:1;flex:none;width:52px;height:52px;display:grid;place-items:center;background:#fff;border-radius:16px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.6)}
+.semana .st{display:grid;line-height:1.15;min-width:0;gap:2px}
+.semana .slab{font:800 12px var(--f-display);letter-spacing:.06em;text-transform:uppercase;opacity:.95}
+.semana b{font:700 18px var(--f-display)}
+.semana .ssub{font-size:13px;font-weight:700;opacity:.95}
+.semana .sright{margin-left:auto;display:grid;justify-items:end;gap:6px;flex:none}
+.semana .cb{background:rgba(255,255,255,.28);border-radius:999px;padding:3px 10px;font:800 14px var(--f-display);white-space:nowrap}
+.sdots{display:flex;gap:4px}
+.sdots i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 12px var(--f-display);font-style:normal;background:rgba(255,255,255,.25);color:#fff}
+.sdots i.on{background:#fff;color:var(--c)}
+.semana:active{transform:translateY(3px)}
+body.mundo .semana::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.25) 50%,transparent 65%);transform:translateX(-120%);animation:shine 6s ease-in-out infinite;pointer-events:none}
+@media (prefers-reduced-motion:reduce){body.mundo .semana::after{animation:none}}
+body.no-anim .semana::after{animation:none}
+@media (max-width:440px){.semana .sico{width:44px;height:44px;font-size:28px}.semana b{font-size:16px}.semana .ssub{font-size:12px}.sdots i{width:18px;height:18px;font-size:10px}}
+@media (min-width:1024px){body[data-view="home"] #main>.semana{grid-column:1/-1}}
+.semtela{display:grid;gap:12px}
+.semtop{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.semcapi .mascot,.semcapi .cfig{width:110px;height:auto}
+.semtop .bubble h2{margin:2px 0 4px;color:var(--c)}
+.semtop .bubble p{margin:0}
+.semtop .slab{font:800 13px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.setapas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 4px}
+.setapa{display:grid;justify-items:center;gap:4px;text-align:center}
+.setapa span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:800 20px var(--f-display);background:#EEF1FA;color:#5A648F;box-shadow:inset 0 0 0 3px #D9DEEF}
+.setapa.on span{background:var(--c);color:#fff;box-shadow:none}
+.setapa.now span{box-shadow:inset 0 0 0 3px var(--c);color:var(--c);background:#fff}
+.setapa.selo span{font-size:24px;filter:grayscale(1);opacity:.65}
+.setapa.selo.on span{filter:none;opacity:1;background:#FFF3BF;box-shadow:inset 0 0 0 3px #F59F00}
+.setapa small{font-size:13px;font-weight:700;color:#3B4470;line-height:1.2}
+.semtela .smsg{margin:6px 0;font-weight:700;color:#2B356B}
+.semtela .btn{width:100%;--c:var(--c)}
+.semtela .sfim{margin:8px 0 0;font-size:14px;color:#5A648F;text-align:center}
+.selos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.selo1{display:grid;justify-items:center;gap:2px;width:78px;padding:8px 4px;border-radius:14px;background:#FFF9DB;box-shadow:inset 0 0 0 2px #FFE066}
+.selo1 b{font-size:28px;line-height:1}.selo1 small{font-size:12px;font-weight:700;color:#5C4400;text-align:center;line-height:1.1}
+.semh{margin:18px 0 8px}
