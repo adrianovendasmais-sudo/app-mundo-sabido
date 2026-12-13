@@ -1204,3 +1204,56 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 .opts .opt{animation:rise .38s var(--ease,ease) both}
 .opts .opt:nth-child(1){animation-delay:.04s}.opts .opt:nth-child(2){animation-delay:.09s}.opts .opt:nth-child(3){animation-delay:.14s}.opts .opt:nth-child(4){animation-delay:.19s}
 @media (prefers-reduced-motion:reduce){.qcard,.opts .opt{animation:none}html{scroll-behavior:auto}}
+
+/* ===== v80: barra em pílula, destaque que desliza, ícones animados e gestos de deslizar ===== */
+.bnav.pill{isolation:isolate}
+.bnav.pill button{position:relative;z-index:1;background:none!important;box-shadow:none!important;transform:none!important;border-radius:999px;transition:color .25s var(--ease,ease)}
+.bnav.pill button[aria-current="page"]{color:#fff}
+.bnav.pill button:active svg{transform:scale(.86)}
+.bnav.pill button svg{transition:transform .18s var(--ease,ease);transform-origin:50% 80%}
+.bnav.pill .bglide{position:absolute;left:0;top:0;z-index:0;border-radius:999px;pointer-events:none;
+  background:linear-gradient(180deg,#4F8FF5,#1F55C9);box-shadow:0 3px 0 #14388C,inset 0 2px 0 rgba(255,255,255,.4);
+  transition:transform .42s cubic-bezier(.34,1.45,.5,1),width .3s var(--ease,ease),height .3s var(--ease,ease)}
+.bnav.pill button[aria-current="page"] svg{filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+/* celular e tablet: pílula flutuante, centralizada e com botões grandes */
+@media (max-width:1023px){
+  .bnav.pill{left:50%;right:auto;transform:translateX(-50%);width:min(calc(100% - 24px),460px);max-width:none;
+    bottom:calc(12px + env(safe-area-inset-bottom,0px));border-radius:999px;padding:6px;gap:2px;
+    box-shadow:0 10px 0 -4px rgba(130,160,225,.55),0 18px 34px -10px rgba(20,36,107,.45)!important}
+  .bnav.pill button{min-height:62px;font-size:12.5px;white-space:nowrap;gap:3px;align-content:center}
+  .bnav.pill button svg{width:28px;height:28px}
+  body.hasnav{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:420px){
+  .bnav.pill{width:calc(100% - 20px);bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .bnav.pill button{min-height:58px;font-size:12px}
+}
+@media (max-width:340px){.bnav.pill button{font-size:11px}}
+/* computador: a coluna lateral também vira pílula */
+@media (min-width:1024px){.bnav.pill{border-radius:999px;padding:10px 8px}.bnav.pill button{min-height:74px}.bnav.pill button:hover{transform:none!important;color:var(--c-letras)}.bnav.pill button[aria-current="page"]:hover{color:#fff}}
+/* ícones animados: cada aba tem o seu jeito de pular */
+.bnav button[data-go="home"] svg.hop{animation:ic-jump .55s cubic-bezier(.3,1.6,.5,1)}
+.bnav button[data-go="progress"] svg.hop{animation:ic-grow .55s cubic-bezier(.3,1.5,.5,1)}
+.bnav button[data-go="achv"] svg.hop{animation:ic-wiggle .6s ease}
+.bnav button[data-go="who"] svg.hop{animation:ic-nod .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes ic-jump{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-9px) scale(1.12,.92)}55%{transform:translateY(0) scale(.92,1.08)}75%{transform:translateY(-3px)}100%{transform:none}}
+@keyframes ic-grow{0%{transform:scaleY(.35)}55%{transform:scaleY(1.18)}100%{transform:scaleY(1)}}
+@keyframes ic-wiggle{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-14deg) scale(1.15)}40%{transform:rotate(12deg) scale(1.15)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+@keyframes ic-nod{0%{transform:scale(1)}35%{transform:scale(1.2) rotate(-8deg)}65%{transform:scale(.95) rotate(5deg)}100%{transform:none}}
+/* troca de aba deslizando: a tela entra pelo lado certo */
+#main.swin-r{animation:swin-r .3s var(--ease,ease) both}
+#main.swin-l{animation:swin-l .3s var(--ease,ease) both}
+@keyframes swin-r{from{opacity:.25;transform:translateX(42px)}to{opacity:1;transform:none}}
+@keyframes swin-l{from{opacity:.25;transform:translateX(-42px)}to{opacity:1;transform:none}}
+/* bolinha que aparece no canto enquanto a criança desliza */
+.swhint{position:fixed;top:50%;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;pointer-events:none;opacity:0;
+  background:#fff;color:#1F55C9;border:3px solid #fff;box-shadow:0 6px 0 rgba(130,160,225,.7),0 14px 26px -8px rgba(20,36,107,.5);transition:background .15s,color .15s}
+.swhint.l{left:0}.swhint.r{right:0}
+.swhint.ready{background:linear-gradient(180deg,#4F8FF5,#1F55C9);color:#fff}
+.swhint.end{color:#9AA6CF}
+.swhint .swic{display:grid;place-items:center}
+/* sem animações (Adultos > Conforto sensorial) ou com "reduzir movimento" no aparelho */
+body.no-anim .bnav.pill .bglide,body.no-anim .bnav.pill button svg{transition:none!important}
+body.no-anim .bnav svg.hop,body.no-anim #main.swin-r,body.no-anim #main.swin-l{animation:none!important}
+@media (prefers-reduced-motion:reduce){.bnav.pill .bglide,.bnav.pill button svg{transition:none!important}.bnav svg.hop,#main.swin-r,#main.swin-l{animation:none!important}}
+@media print{.swhint{display:none!important}}

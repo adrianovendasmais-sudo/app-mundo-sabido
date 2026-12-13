@@ -40,7 +40,7 @@ screens.parents=m=>{
   <details class="panel" open><summary><h3>Conforto sensorial</h3></summary>
   <p>Escolha o que fica ligado para esta criança. Tudo é opcional.</p>
   <div class="row" style="margin-top:0"><button class="btn" data-act="calmOn">Modo calmo (sem sons, confete, animações e fundo)</button><button class="btn" data-act="defaults">Restaurar padrão</button></div>
-  <div class="seg">${PT('fx','Sons de efeito')}${PT('conf','Confete')}${PT('anim','Animações')}${PT('masc','Mascote')}${PT('dots','Fundo com bolinhas')}</div>
+  <div class="seg">${PT('fx','Sons de efeito')}${PT('conf','Confete')}${PT('anim','Animações')}${PT('masc','Mascote')}${PT('dots','Fundo com bolinhas')}${PT('swipe','Gestos de deslizar')}</div>
   <label class="fl" for="vol">Volume dos sons e da voz</label><input type="range" id="vol" min="0" max="1" step="0.1" value="${S.vol}" aria-label="Volume">
   <label class="fl" for="rate">Velocidade da voz</label><input type="range" id="rate" min="0.6" max="1.1" step="0.05" value="${S.rate}" aria-label="Velocidade da voz"><p id="rateV">Velocidade: ${Number(S.rate).toFixed(2)}x. Mais devagar costuma ajudar a acompanhar.</p>
   <div class="seg">${PT('vrec','Voz gravada da Capi')}</div><p class="hint">Ligada: a Capi usa uma voz gravada (igual em todos os aparelhos) e, quando a frase não está gravada, a voz do aparelho. Desligada: só a voz do aparelho. Escolher uma voz abaixo também usa a voz do aparelho.</p>
@@ -108,7 +108,7 @@ function syncAdult(){
 actions.pref=b=>{const k=b.dataset.k;S[k]=!S[k];save();applyPrefs();syncAdult();};
 actions.setpref=b=>{S[b.dataset.k]=JSON.parse(b.dataset.v);save();applyPrefs();syncAdult();};
 actions.calmOn=()=>{S.calm=true;save();applyPrefs();syncAdult();};
-actions.defaults=()=>{['fx','conf','anim','masc','dots','vol'].forEach(k=>{S[k]=DEFAULT_PREFS[k];});save();applyPrefs();syncAdult();};
+actions.defaults=()=>{['fx','conf','anim','masc','dots','vol','swipe'].forEach(k=>{S[k]=DEFAULT_PREFS[k];});save();applyPrefs();syncAdult();};
 actions.rt=b=>{const k=b.dataset.k,i=P.routine.indexOf(k);if(i>=0)P.routine.splice(i,1);else if(P.routine.length<6)P.routine.push(k);save();syncAdult();};
 actions.rtClear=()=>{P.routine=[];save();syncAdult();};
 actions.tokReset=()=>{P.tokens.n=0;save();};

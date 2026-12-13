@@ -16,7 +16,7 @@ const PRIV_CONTACT='WhatsApp (83) 99365-9725 ou e-mail '+SUP_MAIL;         /* no
    Estrelas, rodadas, dia e tema também ficam no aluno. S guarda só a lista de alunos e o aluno atual. */
 const DEFAULT_PREFS={rate:0.85,sound:true,auto:'listen',upper:true,big:false,legible:false,
   fx:true,conf:true,anim:true,masc:true,dots:true,vol:1,fewOpts:false,mediated:false,
-  pv:2,pausebtn:true,pauseSec:120,reinf:'stars',goalTokens:5,reward:'Hora de brincar!',interest:'',vPt:'',vEn:'',vrec:true,noite:'off'};
+  pv:2,swipe:true,pausebtn:true,pauseSec:120,reinf:'stars',goalTokens:5,reward:'Hora de brincar!',interest:'',vPt:'',vEn:'',vrec:true,noite:'off'};
 const GUEST=Object.assign({},DEFAULT_PREFS);
 let S={cur:null,profiles:[]};
 let P=null,SESS=null;
