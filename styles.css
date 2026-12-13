@@ -1284,3 +1284,11 @@ body.mundo[data-view="home"] .mhero{margin-bottom:24px}
 .certgate{display:grid;justify-items:center;gap:12px;max-width:420px}
 .certgate .inp{max-width:220px;text-align:center;font-size:28px}
 .trophy .certchip{margin-top:6px;font-size:14px;min-height:36px;padding:4px 12px}
+
+/* ===== v83: perguntas e frases nítidas, sem sombra ===== */
+/* a sombra deslocada de 4px atrás da pergunta parecia uma cópia borrada do texto */
+body.mundo .stem{filter:none}
+.stemtext{font-weight:800;color:var(--ink)}
+/* textos longos de leitura: letra de leitura, em negrito, com mais espaço entre linhas */
+.stemtext[style*="text-align:left"]{font-family:var(--f-body);font-weight:800;line-height:1.45}
+.prompt{font-weight:800;color:#2B356B}
