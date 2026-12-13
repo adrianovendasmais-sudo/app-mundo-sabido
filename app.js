@@ -3714,7 +3714,7 @@ const NEW_ACTS=[
  ['maismenos','contas','Onde tem mais?','Compare grupos de figuras','⚖️',qMaisMenos,['pre']],
  ['igual','mente','Qual é igual?','Ache a figura igualzinha','👀',qIgualPre,['pre']],
  ['somanimal','mente','Quem faz esse som?','Ouça e ache o animal','🔊',qSomAnimal,['pre']],
- ['rimas','leitura','Palavras que rimam','Qual palavra rima?','🎵',qRimas,['m1']],
+ ['rimas','leitura','Rimas fáceis','Escolha entre 3 palavras','🔔',qRimas,['m1']], /* v81: nome e ícone diferentes do "Quem rima?" para não parecer repetido */
  ['numsil','letras','Quantas sílabas?','Conte os pedacinhos da palavra','👏',qNumSilabas,['m1']],
  ['antesdepois','contas','Antes e depois','Qual número vem antes ou depois?','↔️',qAntesDepois,['m1']],
  ['parimpar','contas','Par ou ímpar?','Descubra o tipo do número','2️⃣',qParImpar,['m1']],
