@@ -1,6 +1,6 @@
 /* ========== progresso salvo ========== */
 const KEY='ferias-sabidas-v1';
-const PRIV_V=3;                /* suba este número se o uso dos dados mudar: o aviso inicial volta a aparecer */
+const PRIV_V=4;                /* suba este número se o uso dos dados mudar: o aviso inicial volta a aparecer */
 const LIC_URL='https://mundo-licenca.adriano-vendasmais.workers.dev';              /* endereço do Worker de licença (veja worker/LEIAME.md). Vazio = app 100% liberado, sem venda. */
 const BUY_HOTMART='';          /* link de compra no Hotmart */
 const BUY_KIWIFY=[           /* links de compra na Kiwify, um por plano */

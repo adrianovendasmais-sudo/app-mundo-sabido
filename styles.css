@@ -1412,7 +1412,7 @@ body.big .htxt{font-size:24px}
 /* v87: figura de cada aluno */
 .avimg{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .avimg.capi{background:#DCEEFF;overflow:hidden;position:relative}
-.avimg.capi img{position:absolute;left:50%;top:6%;width:120%;max-width:none;transform:translateX(-50%)}
+.avimg.capi img{position:absolute;left:50%;top:10%;width:108%;max-width:none;transform:translateX(-50%)}
 .pcard .pav.fig{width:104px;height:104px;border-radius:50%;box-shadow:0 0 0 5px #fff,0 0 0 8px var(--pc,var(--c-letras)),0 8px 18px -8px rgba(20,36,107,.45);margin:6px 0 8px;font-size:0}
 .figgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:12px;margin-top:10px}
 .figbtn{appearance:none;border:0;background:transparent;padding:0;aspect-ratio:1;border-radius:50%;cursor:pointer;box-shadow:0 0 0 3px var(--line);transition:transform .15s,box-shadow .15s}
