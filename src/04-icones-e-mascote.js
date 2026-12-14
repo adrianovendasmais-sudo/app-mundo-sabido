@@ -8,7 +8,7 @@ const ICON={
 
 /* ========== mascote, confete e nível ========== */
 function mascot(mood,cls){
-  return '<span class="cfig'+(cls?' '+cls:'')+'">'+accSvg(true)+'<img class="mascot" src="'+MIMG.capy+'" alt="Capi, a capivara do aplicativo" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'mascot capifb\',textContent:\'🦫\'}))">'+accSvg(false)+'</span>';
+  return '<span class="cfig'+(cls?' '+cls:'')+'">'+accSvg(true)+'<img class="mascot" src="'+MIMG.capy+'" alt="Capi, a capivara do aplicativo" onload="capiFit(this)" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'mascot capifb\',textContent:\'🦫\'}))">'+accSvg(false)+'</span>';
 }
 function confetti(){
   if(!S.conf||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;

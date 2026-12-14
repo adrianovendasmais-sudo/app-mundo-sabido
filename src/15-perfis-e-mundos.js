@@ -52,19 +52,103 @@ actions.capi=cf=>{
 };
 /* acessórios (desbloqueiam com rodadas completas) */
 function roundsAll(){return Object.keys(S.rounds).reduce((a,k)=>a+(S.rounds[k]||0),0);}
-function petals(){return [0,72,144,216,288].map(a=>'<circle cx="0" cy="-13" r="9" fill="#ff8fb8" transform="rotate('+a+')"/>').join('');}
+/* v91: acessórios redesenhados sobre a arte atual da Capi (a-capi-oi.png, 702 x 980).
+   Os antigos foram feitos para a capy.png (411 x 460) e ficavam fora do lugar (o cachecol saía do pescoço).
+   need = rodadas completas; bau = só sai no baú do dia (fica em P.bauAcc). */
+function petals(r,cy,c){return [0,72,144,216,288].map(a=>'<circle cx="0" cy="'+(-cy)+'" r="'+r+'" fill="'+c+'" transform="rotate('+a+')"/>').join('');}
 const ACC=[
- {id:'oculos',slot:'eyes',n:'Óculos escuros',ico:'😎',need:2,svg:'<ellipse cx="152" cy="148" rx="36" ry="40" fill="#1b1b2f"/><ellipse cx="276" cy="96" rx="28" ry="26" fill="#1b1b2f"/><path d="M194 128Q224 100 242 104" stroke="#1b1b2f" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M104 120Q60 110 40 118" stroke="#1b1b2f" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="135" cy="130" rx="14" ry="9" fill="#fff" opacity=".35" transform="rotate(-25 135 130)"/><ellipse cx="266" cy="84" rx="10" ry="6" fill="#fff" opacity=".35"/>'},
- {id:'gravata',slot:'neck',n:'Gravata-borboleta',ico:'🎀',need:5,svg:'<path d="M214 266L214 304L250 285Z" fill="#E03131"/><path d="M290 266L290 304L254 285Z" fill="#E03131"/><rect x="244" y="272" width="16" height="26" rx="6" fill="#B02525"/><circle cx="228" cy="285" r="3" fill="#fff"/><circle cx="276" cy="285" r="3" fill="#fff"/>'},
- {id:'flor',slot:'ear',n:'Flor na orelha',ico:'🌸',need:9,svg:'<g transform="translate(92 92)">'+petals()+'<circle r="7" fill="#FFD43B"/></g>'},
- {id:'cachecol',slot:'neck',n:'Cachecol',ico:'🧣',need:14,svg:'<path d="M170 258Q250 305 340 258L346 282Q250 335 176 284Z" fill="#E64980"/><path d="M200 272l8-10M240 292l8-10M280 288l8-10M318 270l8-10" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M322 278L346 282L360 350L330 352Z" fill="#D6336C"/><path d="M336 300l14-4M338 322l16-4" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'},
- {id:'capa',slot:'back',n:'Capa de herói',ico:'🦸',need:20,svg:'<path d="M120 252L398 262Q420 350 410 452L8 452Q-4 360 40 300Z" fill="#E03131"/><path d="M398 262Q420 350 410 452" stroke="#B02525" stroke-width="6" fill="none"/>'}];
-const accOn=a=>roundsAll()>=a.need;
-function accSvg(back){
-  const c=(P&&P.cap)||{};
-  const s=ACC.filter(a=>(a.slot==='back')===!!back&&c[a.slot]===a.id&&accOn(a)).map(a=>a.svg).join('');
-  return s?'<svg class="cacc'+(back?' back':'')+'" viewBox="0 0 411 460" aria-hidden="true">'+s+'</svg>':'';
+ {id:'oculos',slot:'eyes',n:'Óculos escuros',ico:'😎',need:2,svg:
+  '<path d="M176 262Q150 250 128 246" stroke="#1b1b2f" stroke-width="10" fill="none" stroke-linecap="round"/>'
+  +'<path d="M276 250Q318 224 356 212" stroke="#1b1b2f" stroke-width="10" fill="none" stroke-linecap="round"/>'
+  +'<ellipse cx="370" cy="214" rx="17" ry="25" fill="#1b1b2f" transform="rotate(-14 370 214)"/>'
+  +'<ellipse cx="228" cy="274" rx="56" ry="50" fill="#1b1b2f"/>'
+  +'<ellipse cx="228" cy="274" rx="56" ry="50" fill="none" stroke="#3b3b58" stroke-width="5"/>'
+  +'<ellipse cx="206" cy="252" rx="20" ry="11" fill="#fff" opacity=".35" transform="rotate(-28 206 252)"/>'},
+ {id:'gravata',slot:'neck',n:'Gravata-borboleta',ico:'🎀',need:5,svg:
+  '<g transform="translate(300 478) rotate(-8)">'
+  +'<path d="M-6 -4L-58 -36Q-70 0 -58 34Z" fill="#E03131"/><path d="M6 -4L58 -36Q70 0 58 34Z" fill="#E03131"/>'
+  +'<path d="M-50 -20L-50 18" stroke="#B02525" stroke-width="4" stroke-linecap="round"/><path d="M50 -20L50 18" stroke="#B02525" stroke-width="4" stroke-linecap="round"/>'
+  +'<rect x="-14" y="-18" width="28" height="34" rx="9" fill="#B02525"/>'
+  +'<circle cx="-36" cy="-2" r="5" fill="#fff"/><circle cx="36" cy="-2" r="5" fill="#fff"/><circle cx="-44" cy="16" r="4" fill="#fff"/><circle cx="44" cy="16" r="4" fill="#fff"/></g>'},
+ {id:'flor',slot:'ear',n:'Flor na orelha',ico:'🌸',need:9,svg:
+  '<g transform="translate(118 268)">'+petals(17,22,'#ff8fb8')+'<circle r="13" fill="#FFD43B"/><circle r="13" fill="none" stroke="#F59F00" stroke-width="3"/></g>'},
+ {id:'cachecol',slot:'neck',n:'Cachecol',ico:'🧣',need:14,svg:
+  '<path d="M132 448Q300 520 470 446L476 498Q300 578 128 500Z" fill="#E64980"/>'
+  +'<path d="M132 448Q300 520 470 446" stroke="#C2255C" stroke-width="5" fill="none"/>'
+  +'<path d="M190 478l12-18M240 494l12-18M292 502l12-18M344 498l12-18M396 486l12-18M444 468l10-16" stroke="#fff" stroke-width="9" stroke-linecap="round"/>'
+  +'<path d="M430 486Q470 470 492 492L520 610Q496 626 470 618Z" fill="#D6336C"/>'
+  +'<path d="M462 540l40-10M470 574l40-10" stroke="#fff" stroke-width="8" stroke-linecap="round"/>'
+  +'<path d="M474 620l4 22M488 622l4 22M502 618l4 22" stroke="#D6336C" stroke-width="6" stroke-linecap="round"/>'
+  +'<ellipse cx="452" cy="486" rx="30" ry="26" fill="#C2255C"/>'},
+ {id:'capa',slot:'back',n:'Capa de herói',ico:'🦸',need:20,svg:
+  '<path d="M150 440L470 440Q560 640 556 850Q500 880 450 856Q400 880 350 858Q300 882 250 858Q200 880 150 856Q96 878 44 850Q14 680 110 470Z" fill="#E03131"/>'
+  +'<path d="M470 440Q560 640 556 850" stroke="#B02525" stroke-width="8" fill="none"/>'
+  +'<path d="M110 470Q14 680 44 850" stroke="#B02525" stroke-width="8" fill="none"/>'},
+ /* surpresas do baú */
+ {id:'balao',slot:'hand',n:'Balão vermelho',ico:'🎈',bau:1,svg:
+  '<path d="M628 466Q598 380 636 320Q664 276 622 236" stroke="#555" stroke-width="4" fill="none"/>'
+  +'<path d="M622 236L610 250L636 252Z" fill="#C92A2A"/>'
+  +'<ellipse cx="622" cy="168" rx="62" ry="74" fill="#E03131"/>'
+  +'<ellipse cx="598" cy="138" rx="16" ry="26" fill="#fff" opacity=".45" transform="rotate(20 598 138)"/>'},
+ {id:'pirulito',slot:'hand',n:'Pirulito colorido',ico:'🍭',bau:1,svg:
+  '<path d="M646 470L652 360" stroke="#f1f3f5" stroke-width="12" stroke-linecap="round"/><path d="M646 470L652 360" stroke="#ced4da" stroke-width="3" stroke-linecap="round"/>'
+  +'<circle cx="652" cy="326" r="38" fill="#FF6B6B"/>'
+  +'<path d="M652 326m-26 0a26 26 0 1 1 26 26a19 19 0 1 1 -19 -19a12 12 0 1 1 12 12" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>'
+  +'<circle cx="652" cy="326" r="38" fill="none" stroke="#E03131" stroke-width="4"/>'},
+ {id:'tenis',slot:'feet',n:'Tênis de corrida',ico:'👟',bau:1,svg:
+  ['<g transform="translate(207 906)">','<g transform="translate(410 902)">'].map(g=>g
+  +'<path d="M-68 14Q-72 -22 -42 -34Q-4 -46 34 -32Q68 -18 70 14Z" fill="#228BE6"/>'
+  +'<path d="M-50 -22Q-6 -36 36 -20" stroke="#74C0FC" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>'
+  +'<path d="M-72 12L72 12Q74 28 60 32L-60 32Q-74 28 -72 12Z" fill="#fff"/><path d="M-72 12L72 12" stroke="#1971C2" stroke-width="4"/>'
+  +'<path d="M-24 -30l10 16M-4 -34l10 16M16 -32l10 16" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'
+  +'<path d="M-60 0Q-40 -6 -24 4" stroke="#FFD43B" stroke-width="7" fill="none" stroke-linecap="round"/></g>').join('')},
+ {id:'bigode',slot:'face',n:'Bigode engraçado',ico:'🥸',bau:1,svg:
+  '<g transform="translate(0 -6)">'+'<path d="M404 300Q372 276 340 290Q312 304 296 292Q300 330 340 326Q376 322 404 306Q432 322 466 322Q500 324 506 290Q488 302 466 290Q436 276 404 300Z" fill="#4a2b14"/>'
+  +'<path d="M340 296Q366 290 396 302" stroke="#6b4423" stroke-width="4" fill="none"/></g>'},
+ {id:'asas',slot:'back',n:'Asas de borboleta',ico:'🦋',bau:1,svg:
+  ['<g transform="translate(470 450) rotate(-18)">','<g transform="translate(150 450) scale(-1 1) rotate(-18)">'].map(g=>g
+  +'<path d="M0 0Q60 -190 190 -170Q230 -90 120 -20Z" fill="#9775FA"/><path d="M0 0Q60 -190 190 -170Q230 -90 120 -20Z" fill="none" stroke="#6741D9" stroke-width="6"/>'
+  +'<path d="M0 10Q120 10 160 80Q120 150 30 90Z" fill="#F783AC"/><path d="M0 10Q120 10 160 80Q120 150 30 90Z" fill="none" stroke="#D6336C" stroke-width="6"/>'
+  +'<circle cx="120" cy="-110" r="22" fill="#FFD43B"/><circle cx="96" cy="62" r="16" fill="#fff" opacity=".8"/></g>').join('')},
+ {id:'colar',slot:'neck',n:'Colar de flores',ico:'🌺',bau:1,svg:
+  (function(){let s='';for(let i=0;i<=8;i++){const t=i/8,x=(1-t)*(1-t)*140+2*(1-t)*t*300+t*t*462,y=(1-t)*(1-t)*462+2*(1-t)*t*548+t*t*462;const c=['#FF6B6B','#FFD43B','#F783AC','#74C0FC'][i%4];
+   s+='<g transform="translate('+x.toFixed(0)+' '+y.toFixed(0)+')">'+petals(13,15,c)+'<circle r="9" fill="#fff"/></g>';}return s;})()},
+ {id:'oculos2',slot:'eyes',n:'Óculos de leitura',ico:'🤓',bau:1,svg:
+  '<path d="M174 268Q150 252 128 246" stroke="#B8860B" stroke-width="8" fill="none" stroke-linecap="round"/>'
+  +'<path d="M282 258Q320 230 356 214" stroke="#B8860B" stroke-width="8" fill="none" stroke-linecap="round"/>'
+  +'<circle cx="228" cy="274" r="54" fill="#d0ebff" opacity=".28"/><circle cx="228" cy="274" r="54" fill="none" stroke="#E8A010" stroke-width="9"/>'
+  +'<ellipse cx="370" cy="214" rx="15" ry="23" fill="#d0ebff" opacity=".3" transform="rotate(-14 370 214)"/><ellipse cx="370" cy="214" rx="15" ry="23" fill="none" stroke="#E8A010" stroke-width="7" transform="rotate(-14 370 214)"/>'
+  +'<path d="M196 246Q212 236 228 236" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>'},
+ {id:'laco',slot:'ear',n:'Laço de bolinhas',ico:'🎀',bau:1,svg:
+  '<g transform="translate(122 266) rotate(-20)">'
+  +'<path d="M-4 0L-46 -32Q-60 0 -46 32Z" fill="#F06595"/><path d="M4 0L46 -32Q60 0 46 32Z" fill="#F06595"/>'
+  +'<circle cx="-34" cy="-8" r="5" fill="#fff"/><circle cx="-38" cy="12" r="5" fill="#fff"/><circle cx="34" cy="-8" r="5" fill="#fff"/><circle cx="38" cy="12" r="5" fill="#fff"/>'
+  +'<rect x="-12" y="-14" width="24" height="28" rx="8" fill="#D6336C"/></g>'}
+];
+const ACC_FRONT=['feet','neck','face','eyes','ear','hand'];
+const accOn=a=>a.bau?!!(P&&P.bauAcc&&P.bauAcc.indexOf(a.id)>=0):roundsAll()>=a.need;
+function accSvg(back,cap){
+  const c=cap||(P&&P.cap)||{};
+  const L=ACC.filter(a=>(a.slot==='back')===!!back&&c[a.slot]===a.id&&(cap||accOn(a)));
+  if(!back)L.sort((x,y)=>ACC_FRONT.indexOf(x.slot)-ACC_FRONT.indexOf(y.slot));
+  const s=L.map(a=>a.svg).join('');
+  return s?'<svg class="cacc'+(back?' back':'')+'" viewBox="0 0 702 980" aria-hidden="true">'+s+'</svg>':'';
 }
+/* a Capi está usando algum acessório? */
+function capVestida(){const c=(P&&P.cap)||{};return ACC.some(a=>c[a.slot]===a.id&&accOn(a));}
+/* encaixa o desenho dos acessórios exatamente sobre a imagem da Capi (mesmo quando ela aparece ampliada num círculo) */
+function capiFit(im){
+  const f=im&&im.parentNode;if(!f||!f.classList||!f.classList.contains('cfig'))return;
+  const oi=/a-capi-oi\.png/.test(im.getAttribute('src')||'');
+  f.dataset.art=oi?'oi':'x';if(!oi||!f.querySelector('.cacc'))return;
+  let k=0;(function tenta(){
+    const W=f.clientWidth,H=f.clientHeight;
+    if(!W||!H||!im.offsetWidth){if(k++<30)requestAnimationFrame(tenta);return;}
+    const l=im.offsetLeft/W*100,t=im.offsetTop/H*100,w=im.offsetWidth/W*100;
+    f.querySelectorAll('.cacc').forEach(v=>{v.style.left=l.toFixed(2)+'%';v.style.top=t.toFixed(2)+'%';v.style.width=w.toFixed(2)+'%';});
+  })();
+}
+window.capiFit=capiFit;
 /* traçar letras e números com o dedo */
 const TFONT='800 250px "Fredoka","Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif';
 function traceGame(m,kind){
@@ -138,15 +222,19 @@ ACTS['contas:tracar']=m=>traceGame(m,'contas');
 /* armário da Capi */
 screens.armario=m=>{
   const c=P.cap||(P.cap={eyes:'',neck:'',ear:'',back:''}),tot=roundsAll();
-  m.innerHTML=backBtn('home')+'<h2 class="mtitle" style="--c:var(--c-puzzle)">Armário da Capi</h2><p class="msub">Complete rodadas para ganhar acessórios. Toque para a Capi vestir ou tirar.</p>'
+  const item=a=>{const on=accOn(a),worn=c[a.slot]===a.id;
+    const sub=on?(worn?'Vestido':'Vestir'):(a.bau?'Vem no baú do dia':'Faltam '+(a.need-tot)+' rodadas');
+    return '<button class="armitem'+(worn?' worn':'')+(on?'':' lock')+(a.bau?' bauitem':'')+'" data-act="arm" data-id="'+a.id+'"'+(on?'':' disabled')+' aria-pressed="'+worn+'"><span class="ai" aria-hidden="true">'+(on?a.ico:(a.bau?'🎁':'🔒'))+'</span><b>'+a.n+'</b><small>'+sub+'</small></button>';};
+  const ganhos=ACC.filter(a=>a.bau&&accOn(a)).length,nb=ACC.filter(a=>a.bau).length;
+  m.innerHTML=backBtn('home')+'<h2 class="mtitle" style="--c:var(--c-puzzle)">Armário da Capi</h2><p class="msub">Toque para a Capi vestir ou tirar. Dá para usar uma peça de cada tipo ao mesmo tempo.</p>'
    +'<div class="armprev" id="armprev">'+mascot('happy','big')+'</div><p class="msub" style="text-align:center">'+tot+' '+(tot===1?'rodada completa':'rodadas completas')+'</p>'
-   +'<div class="armlist">'+ACC.map(a=>{const on=accOn(a),worn=c[a.slot]===a.id;
-     return '<button class="armitem'+(worn?' worn':'')+(on?'':' lock')+'" data-act="arm" data-id="'+a.id+'"'+(on?'':' disabled')+' aria-pressed="'+worn+'"><span class="ai" aria-hidden="true">'+(on?a.ico:'🔒')+'</span><b>'+a.n+'</b><small>'+(on?(worn?'Vestido':'Vestir'):'Faltam '+(a.need-tot)+' rodadas')+'</small></button>';}).join('')+'</div>';
+   +'<h3 class="sech">Ganhos nas rodadas</h3><div class="armlist">'+ACC.filter(a=>!a.bau).map(item).join('')+'</div>'
+   +'<h3 class="sech">Surpresas do baú <small class="armcount">'+ganhos+' de '+nb+'</small></h3><p class="msub">Abra o baú 🎁 todo dia: ele pode trazer uma peça nova para a Capi.</p><div class="armlist">'+ACC.filter(a=>a.bau).map(item).join('')+'</div>';
 };
 actions.arm=b=>{
   const a=ACC.find(x=>x.id===b.dataset.id);if(!a||!accOn(a))return;
   const c=P.cap||(P.cap={eyes:'',neck:'',ear:'',back:''});c[a.slot]=c[a.slot]===a.id?'':a.id;save();sfx.ok();
-  screens.armario($('#main'));
+  const y=window.scrollY;screens.armario($('#main'));try{window.scrollTo(0,y);}catch(e){}
 };
 
 /* --- letras --- */

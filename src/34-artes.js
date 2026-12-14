@@ -30,6 +30,7 @@ function arteSwap(root,key){
   screens.home=function(m){
     h.apply(this,arguments);
     const noite=document.documentElement.dataset.tod==='noite'||document.documentElement.getAttribute('data-theme')==='dark';
-    if(noite&&ARTE.leitura)arteSwap(m.querySelector('.mcap'),'leitura');
+    /* v91: com acessório vestido, fica a pose normal (os acessórios são desenhados para ela) */
+    if(noite&&ARTE.leitura&&!capVestida())arteSwap(m.querySelector('.mcap'),'leitura');
   };
 })();

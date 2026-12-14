@@ -1481,3 +1481,24 @@ body.big .htxt{font-size:24px}
   /* o fim da tela tinha dois espaços somados (corpo e conteúdo); fica só um */
   body.hasnav #app,body.hasnav main{padding-bottom:12px}
 }
+
+/* ===== v91: acessórios da Capi sobre a arte atual + surpresas do baú ===== */
+.cfig .cacc{aspect-ratio:702/980;display:none}
+.cfig[data-art="oi"] .cacc{display:block}
+.armcount{font:700 14px var(--f-display);color:var(--muted);margin-left:6px}
+.armitem.bauitem:not(.lock){border-color:#F2B632;background:linear-gradient(180deg,#fff8dc,var(--surface))}
+.armitem.bauitem.worn{border-color:var(--c-letras)}
+body.mundo .album .stk.on.bau,.stk.on.bau{background:radial-gradient(circle at 30% 25%,#fff,#ffd6f0 60%,#f7a8d8);box-shadow:0 4px 0 #d6409f,0 8px 14px rgba(214,64,159,.3)}
+.ovl.bau{gap:10px}
+.ovl.bau .bauico{font-size:92px}
+.ovl.bau .baurev{display:grid;justify-items:center;gap:6px;animation:baurev .7s .45s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes baurev{0%{opacity:0;transform:translateY(24px) scale(.6)}100%{opacity:1;transform:none}}
+.bauprize{position:relative;display:grid;place-items:center}
+.bauprize::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,90,.55),rgba(255,214,90,0) 70%);z-index:0}
+.bauprize.acc .cfig{position:relative;z-index:1;width:min(42vw,170px)}
+.bauprize.stk span{position:relative;z-index:1;font-size:88px;line-height:1.1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}
+.ovl.bau .bauwin{font:700 21px/1.25 var(--f-display);color:var(--ink);max-width:24ch}
+.ovl.bau .bauvolta{font-size:17px}
+.ovl.bau .baubtns{justify-content:center;gap:10px;margin:4px 0 0}
+@media (max-height:700px){.ovl.bau .bauico{font-size:64px}.bauprize.acc .cfig{width:min(36vw,130px)}.bauprize.stk span{font-size:70px}}
+@media (prefers-reduced-motion:reduce){.ovl.bau .baurev{animation:none}}
