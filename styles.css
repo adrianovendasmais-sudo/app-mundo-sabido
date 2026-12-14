@@ -1424,7 +1424,7 @@ body.big .htxt{font-size:24px}
    Cabeçalho em uma linha só, Capi do início menor, cartões de aluno em linha,
    espaço no fim da tela para a barra de baixo nunca cobrir nada, e bordas seguras. */
 @media (max-width:480px){
-  .top{position:relative;flex-wrap:nowrap!important;align-items:center;gap:6px;padding-block:calc(6px + env(safe-area-inset-top,0px)) 4px;padding-inline:max(0px,env(safe-area-inset-left,0px)) max(0px,env(safe-area-inset-right,0px))}
+  .top{position:relative;flex-wrap:nowrap!important;align-items:center;gap:6px;padding-block:calc(10px + env(safe-area-inset-top,0px)) 4px;padding-inline:max(0px,env(safe-area-inset-left,0px)) max(0px,env(safe-area-inset-right,0px))}
   .top .brand{flex:1 1 auto!important;min-width:0;padding:0}
   html.art-logo body.mundo .logo{width:100%;max-width:128px;min-width:72px;height:42px;background-position:left center}
   .top .tools{flex:0 0 auto!important;justify-content:flex-end;gap:5px!important}
@@ -1448,7 +1448,6 @@ body.big .htxt{font-size:24px}
   /* espaço no fim: a barra de baixo nunca cobre o último cartão */
   body.hasnav{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
   body.hasnav #main{scroll-padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
-  .bnav{left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px))}
 }
 @media (max-width:360px){
   html.art-logo body.mundo .logo{max-width:104px;height:38px}
