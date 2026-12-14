@@ -1475,3 +1475,9 @@ body.big .htxt{font-size:24px}
   .sech{font-size:19px;margin:12px 0 6px}
 }
 @media (max-width:360px){.mtile .mt{font-size:15.5px!important}}
+@media (max-width:480px){
+  .mtile .mt .mtn{display:inline;overflow-wrap:anywhere}
+  .mtile .mt .lockb{font-size:13px;margin-left:3px}
+  /* o fim da tela tinha dois espaços somados (corpo e conteúdo); fica só um */
+  body.hasnav #app,body.hasnav main{padding-bottom:12px}
+}
