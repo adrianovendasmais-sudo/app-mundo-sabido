@@ -1337,3 +1337,75 @@ body.no-anim .semana::after{animation:none}
 .selo1{display:grid;justify-items:center;gap:2px;width:78px;padding:8px 4px;border-radius:14px;background:#FFF9DB;box-shadow:inset 0 0 0 2px #FFE066}
 .selo1 b{font-size:28px;line-height:1}.selo1 small{font-size:12px;font-weight:700;color:#5C4400;text-align:center;line-height:1.1}
 .semh{margin:18px 0 8px}
+/* v86: histórias de dormir */
+.hcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:22px;padding:12px 14px;margin-bottom:10px;color:#fff;cursor:pointer;min-height:72px;
+  background:radial-gradient(circle at 90% 20%,#FFE9A8 0 7px,transparent 8px),linear-gradient(135deg,#2B3A8C,#14215E);box-shadow:0 6px 0 rgba(20,30,80,.25),0 16px 24px -14px rgba(20,30,80,.5)}
+.hcard .hico{font-size:32px;flex:none;width:52px;height:52px;display:grid;place-items:center;background:rgba(255,255,255,.14);border-radius:16px}
+.hcard .st{display:grid;line-height:1.15;min-width:0;gap:2px}
+.hcard .slab{font:800 12px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:#FFD43B}
+.hcard b{font:700 17px var(--f-display)}
+.hcard .ssub{font-size:13px;font-weight:700;color:#D6DDFF}
+.hcard .cb{margin-left:auto;font-size:26px;flex:none}
+.htela .hcapi{width:110px;height:auto;display:block}
+.htela .semtop .bubble h2{color:#2B3A8C}.htela .semtop .slab{color:#5F3DC4}
+.hnova{width:100%;margin:12px 0 4px;--c:#5F3DC4}
+.hlista{display:grid;gap:8px}
+.hitem{display:flex;gap:6px;align-items:stretch}
+.hopen{flex:1;display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:2px solid #E3E7F5;border-left:8px solid var(--c);border-radius:16px;padding:10px 12px;min-height:60px;cursor:pointer;color:#1E2A5E}
+.hopen .hi{font-size:30px;flex:none}
+.hopen b{display:block;font:700 16px var(--f-display);line-height:1.2}
+.hopen small{display:block;font-size:13px;font-weight:700;color:#5A648F;margin-top:2px}
+.hdel{flex:none;width:52px;border:2px solid #E3E7F5;background:#fff;border-radius:16px;font-size:20px;cursor:pointer}
+.hpriv{font-size:13px;color:#5A648F;text-align:center;margin:14px 0 0}
+.hvazia{text-align:center}
+.hform .hlab{display:block;font:700 16px var(--f-display);color:#1E2A5E;margin:16px 0 8px}
+.hform .seg .chip{min-height:48px;font-size:16px}
+.hform .chip.on{background:#5F3DC4;border-color:#5F3DC4;color:#fff}
+.hidades .chip{min-width:52px;justify-content:center}
+.htemas{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.htema{display:flex;align-items:center;gap:8px;border:2px solid #E3E7F5;background:#fff;border-radius:16px;padding:10px 12px;min-height:56px;font:700 15px var(--f-display);color:#1E2A5E;cursor:pointer;text-align:left}
+.htema span{font-size:26px}
+.htema.on{border-color:var(--c);box-shadow:inset 0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+.hcriar{width:100%;margin-top:18px;--c:#5F3DC4}
+.hler .htit{font:700 22px var(--f-display);color:var(--c);text-align:center;margin:6px 0 10px;line-height:1.2}
+.hpag{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px -14px rgba(20,30,80,.45);border:2px solid #E3E7F5}
+.hpag.hin{animation:hIn .35s ease-out}
+@keyframes hIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.hcena{position:relative;height:210px;overflow:hidden}
+.hcena .he{position:absolute;line-height:1;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+.hcena .he0{font-size:96px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.hcena .he1{font-size:54px;left:12%;top:16%}
+.hcena .he2{font-size:54px;right:12%;top:22%}
+body:not(.no-anim) .hcena .he0{animation:hFlut 3.2s ease-in-out infinite}
+@keyframes hFlut{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-56%)}}
+@media (prefers-reduced-motion:reduce){.hcena .he0,.hpag.hin{animation:none!important}}
+.hcena .hcapi2{position:absolute;right:8px;bottom:0;height:150px;width:auto}
+.hcena .hheroi{position:absolute;left:10px;bottom:8px;display:grid;justify-items:center;gap:2px}
+.hcena .hheroi b{font-size:48px;line-height:1}
+.hcena .hheroi small{background:#fff;color:#1E2A5E;font:700 13px var(--f-display);padding:2px 10px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.hcena .hstars{position:absolute;inset:0;opacity:0}
+.hbg-noite,.hbg-espaco{background:linear-gradient(#14215E,#2B3A8C)}
+.hbg-espaco{background:linear-gradient(#0B0F33,#3B2A7A)}
+.hbg-noite .hstars,.hbg-espaco .hstars{opacity:1;background:radial-gradient(2px 2px at 12% 20%,#fff,transparent),radial-gradient(2px 2px at 30% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 48% 14%,#fff,transparent),radial-gradient(2px 2px at 66% 40%,#fff,transparent),radial-gradient(1.5px 1.5px at 82% 12%,#fff,transparent),radial-gradient(2px 2px at 90% 64%,#fff,transparent),radial-gradient(1.5px 1.5px at 22% 44%,#fff,transparent)}
+.hbg-dia{background:linear-gradient(#8FD3FF,#E7F6FF)}
+.hbg-campo{background:linear-gradient(#9AD8FF 0 62%,#8ED83F 62%)}
+.hbg-floresta{background:linear-gradient(#BDEBC4 0 60%,#4CAF50 60%)}
+.hbg-tarde{background:linear-gradient(#FFB36B,#FF7EB3 70%,#9C6ADE)}
+.hbg-mar{background:linear-gradient(#4DC3F0,#1864AB)}
+.hbg-praia{background:linear-gradient(#8FD3FF 0 45%,#4DC3F0 45% 70%,#FFE3A3 70%)}
+.hbg-castelo{background:linear-gradient(#F8C6E3,#C9B8FF)}
+.hbg-estadio{background:linear-gradient(#9AD8FF 0 50%,#40C057 50%)}
+.htxt{font:600 20px/1.5 var(--f-body);color:#1E2A5E;margin:0;padding:16px 18px 18px}
+body.big .htxt{font-size:24px}
+.hfimtag{margin:-8px 0 14px;text-align:center;font:700 18px var(--f-display);color:var(--c)}
+.hnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}
+.hnav .iconbtn{width:56px;height:56px;font:800 32px/1 var(--f-display);border-radius:18px;background:var(--c);color:#fff;border:0}
+.hnav .iconbtn:disabled{opacity:.3}
+.hdots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.hdots i{width:10px;height:10px;border-radius:50%;background:#D3D9EE}
+.hdots i.lido{background:color-mix(in srgb,var(--c) 45%,#fff)}
+.hdots i.on{background:var(--c);width:24px;border-radius:6px}
+.hcontrol{justify-content:center;gap:10px}
+.hcontrol .btn{flex:1;min-width:140px}
+.hshare{margin-top:14px;text-align:center}
+.hshare .row{justify-content:center}
