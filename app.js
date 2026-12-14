@@ -2177,7 +2177,7 @@ screens.pform=(m,arg)=>{
     ${AN_F.map(x=>`<label class="fl" for="an-${x[0]}">${x[1]}</label><textarea id="an-${x[0]}" class="inp" rows="2" maxlength="500">${esc(an[x[0]]||'')}</textarea>`).join('')}
   </details>
   <div class="panel"><h3>Tema</h3><div class="skins">
-<button class="skincard" data-act="pskin" data-v="mundo" aria-pressed="${d.skin==='mundo'}" style="background:linear-gradient(160deg,#8EC9FF,#3F86F0);color:#0F1F66"><span class="sk-emo" aria-hidden="true">🦫🌎⭐</span><b>Mundo das Descobertas</b><small>Céu azul e a capivara Capi</small></button>
+<button class="skincard" data-act="pskin" data-v="mundo" aria-pressed="${d.skin==='mundo'}" style="background:linear-gradient(160deg,#8EC9FF,#3F86F0);color:#0F1F66"><span class="sk-emo" aria-hidden="true">🌎⭐🎒</span><b>Mundo das Descobertas</b><small>Céu azul e a capivara Capi</small></button>
     <button class="skincard" data-act="pskin" data-v="algodao" aria-pressed="${d.skin==='algodao'}" style="background:linear-gradient(135deg,#FFD3E8,#FF9CC9);color:#5A1F42"><span class="sk-emo" aria-hidden="true">🎀🍭🦄</span><b>Algodão-doce</b><small>Tudo em tons de rosa</small></button>
     <button class="skincard" data-act="pskin" data-v="aventura" aria-pressed="${d.skin==='aventura'}" style="background:linear-gradient(135deg,#1B3A6B,#0B7285);color:#FFFFFF"><span class="sk-emo" aria-hidden="true">🦖🚀⚽</span><b>Aventura</b><small>Azul, verde e laranja</small></button>
   </div></div>
@@ -2940,7 +2940,7 @@ function applySkin(){document.documentElement.setAttribute('data-skin',normSkin(
 screens.skin=m=>{
   m.innerHTML=`<section class="hero"><h1>Quem vai estudar?</h1><p>Escolha o tema. Dá para trocar quando quiser.</p></section>
   <div class="skins">
-<button class="skincard" data-act="skin" data-v="mundo" style="background:linear-gradient(160deg,#8EC9FF,#3F86F0);color:#0F1F66"><span class="sk-emo" aria-hidden="true">🦫🌎⭐</span><b>Mundo das Descobertas</b><small>Céu azul e a capivara Capi</small></button>
+<button class="skincard" data-act="skin" data-v="mundo" style="background:linear-gradient(160deg,#8EC9FF,#3F86F0);color:#0F1F66"><span class="sk-emo" aria-hidden="true">🌎⭐🎒</span><b>Mundo das Descobertas</b><small>Céu azul e a capivara Capi</small></button>
     <button class="skincard" data-act="skin" data-v="algodao" style="background:linear-gradient(135deg,#FFD3E8,#FF9CC9);color:#5A1F42"><span class="sk-emo" aria-hidden="true">🎀🍭🦄</span><b>Algodão-doce</b><small>Tudo em tons de rosa</small></button>
   <button class="skincard" data-act="skin" data-v="aventura" style="background:linear-gradient(135deg,#1B3A6B,#0B7285);color:#FFFFFF"><span class="sk-emo" aria-hidden="true">🦖🚀⚽</span><b>Aventura</b><small>Azul, verde e laranja</small></button>
   </div>`;
@@ -5656,6 +5656,47 @@ actions.fotoTirar=()=>{FOTO_NOVA=null;FOTO_TIRAR=true;if(FIG_ESC==='foto'||FIG_E
   /* apagar tudo: as fotos saem também */
   const _wy=actions.wipeYes;
   actions.wipeYes=function(){try{localStorage.removeItem(FOTOS_KEY);}catch(e){}return _wy.apply(this,arguments);};
+})();
+/* ========== v89: celular mais moderno ==========
+   1) Nos cartões dos mundos, "Mundo das" vira uma linha pequena em cima e o nome
+      do mundo fica grande ("Letras", "Números"), mais fácil de achar.
+   2) Nas Conquistas, o álbum mostra as figurinhas ganhas e as primeiras vagas;
+      o resto abre com "Ver todas", em vez de uma parede de pontos de interrogação. */
+(function(){
+  const ALBUM_MIN=18;
+  const _r=render;
+  render=function(){
+    const out=_r.apply(this,arguments);
+    try{
+      $$('#main .mtile .mt').forEach(el=>{
+        if(el.querySelector('.mtk'))return;
+        const t=el.firstChild;
+        if(!t||t.nodeType!==3)return;
+        const m=/^\s*(Mundo d[aeo]s?)\s+(.+)$/.exec(t.nodeValue);
+        if(!m)return;
+        const k=document.createElement('small');k.className='mtk';k.textContent=m[1];
+        const n=document.createElement('span');n.className='mtn';n.textContent=m[2];
+        el.replaceChild(n,t);el.insertBefore(k,n);
+      });
+      $$('#main .album').forEach(a=>{
+        if(a.dataset.fold)return;
+        const all=a.querySelectorAll('.stk').length;
+        if(all<=ALBUM_MIN+6)return;
+        a.dataset.fold='1';a.classList.add('fechado');
+        const b=document.createElement('button');
+        b.className='chip albtoggle';b.type='button';
+        b.setAttribute('aria-expanded','false');
+        b.textContent='Ver todas as '+all+' figurinhas';
+        b.addEventListener('click',()=>{
+          const f=a.classList.toggle('fechado');
+          b.setAttribute('aria-expanded',String(!f));
+          b.textContent=f?'Ver todas as '+all+' figurinhas':'Mostrar menos';
+        });
+        a.insertAdjacentElement('afterend',b);
+      });
+    }catch(e){}
+    return out;
+  };
 })();
 /* ========== início ========== */
 applyPrefs();

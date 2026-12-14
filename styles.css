@@ -1455,3 +1455,23 @@ body.big .htxt{font-size:24px}
   .top .tools{gap:4px!important}
   .top .starpill{padding:2px 7px 2px 4px}
 }
+
+/* ===== v89: celular mais moderno ===== */
+.mtile .mt .mtk{display:block;font:800 10.5px/1.1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;opacity:.78;margin-bottom:1px}
+.mtile .mt .mtn{display:block}
+.album.fechado .stk:nth-child(n+19):not(.on){display:none}
+.albtoggle{display:flex;margin:2px auto 14px}
+@media (max-width:480px){
+  .mtile{min-height:68px}
+  .mtile .mt{font-size:17px!important;line-height:1.1}
+  .mtile img{width:42px;height:40px}
+  .wb{grid-template-columns:112px minmax(0,1fr) 40px;gap:8px;margin:5px 0}
+  .wbn{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wbt{height:14px}
+  .wb b{font-size:14px}
+  .album{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important;padding:10px!important}
+  body.mundo .album .stk{font-size:20px;border-radius:12px}
+  body.mundo .album .stk.on{font-size:24px}
+  .sech{font-size:19px;margin:12px 0 6px}
+}
+@media (max-width:360px){.mtile .mt{font-size:15.5px!important}}
