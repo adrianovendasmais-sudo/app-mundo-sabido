@@ -1832,11 +1832,11 @@ function petals(r,cy,c){return [0,72,144,216,288].map(a=>'<circle cx="0" cy="'+(
 const ACC=[
  {id:'oculos',slot:'eyes',n:'Óculos escuros',ico:'😎',need:2,svg:
   '<path d="M174 262Q150 250 128 246" stroke="#1b1b2f" stroke-width="10" fill="none" stroke-linecap="round"/>'
-  +'<path d="M276 262Q286 244 296 238" stroke="#1b1b2f" stroke-width="10" fill="none" stroke-linecap="round"/>'
-  +'<ellipse cx="336" cy="230" rx="44" ry="42" fill="#1b1b2f" transform="rotate(-10 336 230)"/>'
+  +'<path d="M274 250Q312 200 352 178" stroke="#1b1b2f" stroke-width="11" fill="none" stroke-linecap="round"/>'
+  +'<ellipse cx="384" cy="160" rx="36" ry="34" fill="#1b1b2f" transform="rotate(-20 384 160)"/>'
   +'<ellipse cx="226" cy="272" rx="54" ry="50" fill="#1b1b2f"/>'
   +'<ellipse cx="204" cy="250" rx="18" ry="10" fill="#fff" opacity=".35" transform="rotate(-28 204 250)"/>'
-  +'<ellipse cx="320" cy="212" rx="14" ry="8" fill="#fff" opacity=".35" transform="rotate(-28 320 212)"/>'},
+  +'<ellipse cx="372" cy="146" rx="11" ry="7" fill="#fff" opacity=".35" transform="rotate(-28 372 146)"/>'},
  {id:'gravata',slot:'neck',n:'Gravata-borboleta',ico:'🎀',need:5,svg:
   '<g transform="translate(300 476) rotate(-8) scale(1.35)">'
   +'<path d="M-6 -4L-58 -36Q-70 0 -58 34Z" fill="#E03131"/><path d="M6 -4L58 -36Q70 0 58 34Z" fill="#E03131"/>'
@@ -1890,12 +1890,12 @@ const ACC=[
    s+='<g transform="translate('+x.toFixed(0)+' '+y.toFixed(0)+')">'+petals(13,15,c)+'<circle r="9" fill="#fff"/></g>';}return s;})()},
  {id:'oculos2',slot:'eyes',n:'Óculos de leitura',ico:'🤓',bau:1,svg:
   '<path d="M174 266Q150 252 128 246" stroke="#B8860B" stroke-width="8" fill="none" stroke-linecap="round"/>'
-  +'<path d="M278 262Q286 246 294 240" stroke="#E8A010" stroke-width="8" fill="none" stroke-linecap="round"/>'
-  +'<ellipse cx="336" cy="230" rx="42" ry="40" fill="#d0ebff" opacity=".3" transform="rotate(-10 336 230)"/>'
-  +'<ellipse cx="336" cy="230" rx="42" ry="40" fill="none" stroke="#E8A010" stroke-width="8" transform="rotate(-10 336 230)"/>'
+  +'<path d="M276 252Q312 202 350 180" stroke="#E8A010" stroke-width="8" fill="none" stroke-linecap="round"/>'
+  +'<ellipse cx="384" cy="160" rx="34" ry="32" fill="#d0ebff" opacity=".3" transform="rotate(-20 384 160)"/>'
+  +'<ellipse cx="384" cy="160" rx="34" ry="32" fill="none" stroke="#E8A010" stroke-width="8" transform="rotate(-20 384 160)"/>'
   +'<circle cx="226" cy="272" r="52" fill="#d0ebff" opacity=".28"/><circle cx="226" cy="272" r="52" fill="none" stroke="#E8A010" stroke-width="9"/>'
   +'<path d="M194 246Q210 236 226 236" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>'
-  +'<path d="M310 210Q322 202 336 202" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>'},
+  +'<path d="M364 142Q374 136 386 136" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>'},
  {id:'laco',slot:'ear',n:'Laço de bolinhas',ico:'🎀',bau:1,svg:
   '<g transform="translate(118 262) rotate(-20) scale(1.35)">'
   +'<path d="M-4 0L-46 -32Q-60 0 -46 32Z" fill="#F06595"/><path d="M4 0L46 -32Q60 0 46 32Z" fill="#F06595"/>'
@@ -4993,7 +4993,7 @@ try{garantirFontes();}catch(e){}
         if(m&&!m.querySelector('.diaginfo')){
           const p=document.createElement('p');p.className='diaginfo';
           const f=FONTES_OK===null?'conferindo':FONTES_OK?'ok':'não carregaram neste aparelho';
-          p.textContent='Versão 92 · Letra do app: '+f;
+          p.textContent='Versão 93 · Letra do app: '+f;
           m.appendChild(p);
         }
       }
