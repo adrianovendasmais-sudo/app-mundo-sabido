@@ -58,20 +58,20 @@ function roundsAll(){return Object.keys(S.rounds).reduce((a,k)=>a+(S.rounds[k]||
 function petals(r,cy,c){return [0,72,144,216,288].map(a=>'<circle cx="0" cy="'+(-cy)+'" r="'+r+'" fill="'+c+'" transform="rotate('+a+')"/>').join('');}
 const ACC=[
  {id:'oculos',slot:'eyes',n:'Óculos escuros',ico:'😎',need:2,svg:
-  '<path d="M176 262Q150 250 128 246" stroke="#1b1b2f" stroke-width="10" fill="none" stroke-linecap="round"/>'
-  +'<path d="M276 250Q318 224 356 212" stroke="#1b1b2f" stroke-width="10" fill="none" stroke-linecap="round"/>'
-  +'<ellipse cx="370" cy="214" rx="17" ry="25" fill="#1b1b2f" transform="rotate(-14 370 214)"/>'
-  +'<ellipse cx="228" cy="274" rx="56" ry="50" fill="#1b1b2f"/>'
-  +'<ellipse cx="228" cy="274" rx="56" ry="50" fill="none" stroke="#3b3b58" stroke-width="5"/>'
-  +'<ellipse cx="206" cy="252" rx="20" ry="11" fill="#fff" opacity=".35" transform="rotate(-28 206 252)"/>'},
+  '<path d="M174 262Q150 250 128 246" stroke="#1b1b2f" stroke-width="10" fill="none" stroke-linecap="round"/>'
+  +'<path d="M276 262Q286 244 296 238" stroke="#1b1b2f" stroke-width="10" fill="none" stroke-linecap="round"/>'
+  +'<ellipse cx="336" cy="230" rx="44" ry="42" fill="#1b1b2f" transform="rotate(-10 336 230)"/>'
+  +'<ellipse cx="226" cy="272" rx="54" ry="50" fill="#1b1b2f"/>'
+  +'<ellipse cx="204" cy="250" rx="18" ry="10" fill="#fff" opacity=".35" transform="rotate(-28 204 250)"/>'
+  +'<ellipse cx="320" cy="212" rx="14" ry="8" fill="#fff" opacity=".35" transform="rotate(-28 320 212)"/>'},
  {id:'gravata',slot:'neck',n:'Gravata-borboleta',ico:'🎀',need:5,svg:
-  '<g transform="translate(300 478) rotate(-8)">'
+  '<g transform="translate(300 476) rotate(-8) scale(1.35)">'
   +'<path d="M-6 -4L-58 -36Q-70 0 -58 34Z" fill="#E03131"/><path d="M6 -4L58 -36Q70 0 58 34Z" fill="#E03131"/>'
   +'<path d="M-50 -20L-50 18" stroke="#B02525" stroke-width="4" stroke-linecap="round"/><path d="M50 -20L50 18" stroke="#B02525" stroke-width="4" stroke-linecap="round"/>'
   +'<rect x="-14" y="-18" width="28" height="34" rx="9" fill="#B02525"/>'
   +'<circle cx="-36" cy="-2" r="5" fill="#fff"/><circle cx="36" cy="-2" r="5" fill="#fff"/><circle cx="-44" cy="16" r="4" fill="#fff"/><circle cx="44" cy="16" r="4" fill="#fff"/></g>'},
  {id:'flor',slot:'ear',n:'Flor na orelha',ico:'🌸',need:9,svg:
-  '<g transform="translate(118 268)">'+petals(17,22,'#ff8fb8')+'<circle r="13" fill="#FFD43B"/><circle r="13" fill="none" stroke="#F59F00" stroke-width="3"/></g>'},
+  '<g transform="translate(116 262) scale(1.35)">'+petals(17,22,'#ff8fb8')+'<circle r="13" fill="#FFD43B"/><circle r="13" fill="none" stroke="#F59F00" stroke-width="3"/></g>'},
  {id:'cachecol',slot:'neck',n:'Cachecol',ico:'🧣',need:14,svg:
   '<path d="M132 448Q300 520 470 446L476 498Q300 578 128 500Z" fill="#E64980"/>'
   +'<path d="M132 448Q300 520 470 446" stroke="#C2255C" stroke-width="5" fill="none"/>'
@@ -83,7 +83,9 @@ const ACC=[
  {id:'capa',slot:'back',n:'Capa de herói',ico:'🦸',need:20,svg:
   '<path d="M150 440L470 440Q560 640 556 850Q500 880 450 856Q400 880 350 858Q300 882 250 858Q200 880 150 856Q96 878 44 850Q14 680 110 470Z" fill="#E03131"/>'
   +'<path d="M470 440Q560 640 556 850" stroke="#B02525" stroke-width="8" fill="none"/>'
-  +'<path d="M110 470Q14 680 44 850" stroke="#B02525" stroke-width="8" fill="none"/>'},
+  +'<path d="M110 470Q14 680 44 850" stroke="#B02525" stroke-width="8" fill="none"/>',
+  svgFront:'<path d="M150 452Q300 520 458 452L462 478Q300 548 146 480Z" fill="#E03131"/><path d="M150 452Q300 520 458 452" stroke="#B02525" stroke-width="5" fill="none"/>'
+  +'<circle cx="300" cy="500" r="20" fill="#FFD43B" stroke="#E8A010" stroke-width="5"/><path d="M300 488l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" fill="#E8A010"/>'},
  /* surpresas do baú */
  {id:'balao',slot:'hand',n:'Balão vermelho',ico:'🎈',bau:1,svg:
   '<path d="M628 466Q598 380 636 320Q664 276 622 236" stroke="#555" stroke-width="4" fill="none"/>'
@@ -91,10 +93,10 @@ const ACC=[
   +'<ellipse cx="622" cy="168" rx="62" ry="74" fill="#E03131"/>'
   +'<ellipse cx="598" cy="138" rx="16" ry="26" fill="#fff" opacity=".45" transform="rotate(20 598 138)"/>'},
  {id:'pirulito',slot:'hand',n:'Pirulito colorido',ico:'🍭',bau:1,svg:
-  '<path d="M646 470L652 360" stroke="#f1f3f5" stroke-width="12" stroke-linecap="round"/><path d="M646 470L652 360" stroke="#ced4da" stroke-width="3" stroke-linecap="round"/>'
-  +'<circle cx="652" cy="326" r="38" fill="#FF6B6B"/>'
-  +'<path d="M652 326m-26 0a26 26 0 1 1 26 26a19 19 0 1 1 -19 -19a12 12 0 1 1 12 12" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>'
-  +'<circle cx="652" cy="326" r="38" fill="none" stroke="#E03131" stroke-width="4"/>'},
+  '<path d="M646 470L640 362" stroke="#f1f3f5" stroke-width="12" stroke-linecap="round"/><path d="M646 470L640 362" stroke="#ced4da" stroke-width="3" stroke-linecap="round"/>'
+  +'<circle cx="636" cy="318" r="46" fill="#FF6B6B"/>'
+  +'<path d="M636 318m-32 0a32 32 0 1 1 32 32a23 23 0 1 1 -23 -23a14 14 0 1 1 14 14" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>'
+  +'<circle cx="636" cy="318" r="46" fill="none" stroke="#E03131" stroke-width="4"/>'},
  {id:'tenis',slot:'feet',n:'Tênis de corrida',ico:'👟',bau:1,svg:
   ['<g transform="translate(207 906)">','<g transform="translate(410 902)">'].map(g=>g
   +'<path d="M-68 14Q-72 -22 -42 -34Q-4 -46 34 -32Q68 -18 70 14Z" fill="#228BE6"/>'
@@ -114,13 +116,15 @@ const ACC=[
   (function(){let s='';for(let i=0;i<=8;i++){const t=i/8,x=(1-t)*(1-t)*140+2*(1-t)*t*300+t*t*462,y=(1-t)*(1-t)*462+2*(1-t)*t*548+t*t*462;const c=['#FF6B6B','#FFD43B','#F783AC','#74C0FC'][i%4];
    s+='<g transform="translate('+x.toFixed(0)+' '+y.toFixed(0)+')">'+petals(13,15,c)+'<circle r="9" fill="#fff"/></g>';}return s;})()},
  {id:'oculos2',slot:'eyes',n:'Óculos de leitura',ico:'🤓',bau:1,svg:
-  '<path d="M174 268Q150 252 128 246" stroke="#B8860B" stroke-width="8" fill="none" stroke-linecap="round"/>'
-  +'<path d="M282 258Q320 230 356 214" stroke="#B8860B" stroke-width="8" fill="none" stroke-linecap="round"/>'
-  +'<circle cx="228" cy="274" r="54" fill="#d0ebff" opacity=".28"/><circle cx="228" cy="274" r="54" fill="none" stroke="#E8A010" stroke-width="9"/>'
-  +'<ellipse cx="370" cy="214" rx="15" ry="23" fill="#d0ebff" opacity=".3" transform="rotate(-14 370 214)"/><ellipse cx="370" cy="214" rx="15" ry="23" fill="none" stroke="#E8A010" stroke-width="7" transform="rotate(-14 370 214)"/>'
-  +'<path d="M196 246Q212 236 228 236" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>'},
+  '<path d="M174 266Q150 252 128 246" stroke="#B8860B" stroke-width="8" fill="none" stroke-linecap="round"/>'
+  +'<path d="M278 262Q286 246 294 240" stroke="#E8A010" stroke-width="8" fill="none" stroke-linecap="round"/>'
+  +'<ellipse cx="336" cy="230" rx="42" ry="40" fill="#d0ebff" opacity=".3" transform="rotate(-10 336 230)"/>'
+  +'<ellipse cx="336" cy="230" rx="42" ry="40" fill="none" stroke="#E8A010" stroke-width="8" transform="rotate(-10 336 230)"/>'
+  +'<circle cx="226" cy="272" r="52" fill="#d0ebff" opacity=".28"/><circle cx="226" cy="272" r="52" fill="none" stroke="#E8A010" stroke-width="9"/>'
+  +'<path d="M194 246Q210 236 226 236" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>'
+  +'<path d="M310 210Q322 202 336 202" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>'},
  {id:'laco',slot:'ear',n:'Laço de bolinhas',ico:'🎀',bau:1,svg:
-  '<g transform="translate(122 266) rotate(-20)">'
+  '<g transform="translate(118 262) rotate(-20) scale(1.35)">'
   +'<path d="M-4 0L-46 -32Q-60 0 -46 32Z" fill="#F06595"/><path d="M4 0L46 -32Q60 0 46 32Z" fill="#F06595"/>'
   +'<circle cx="-34" cy="-8" r="5" fill="#fff"/><circle cx="-38" cy="12" r="5" fill="#fff"/><circle cx="34" cy="-8" r="5" fill="#fff"/><circle cx="38" cy="12" r="5" fill="#fff"/>'
   +'<rect x="-12" y="-14" width="24" height="28" rx="8" fill="#D6336C"/></g>'}
@@ -131,8 +135,10 @@ function accSvg(back,cap){
   const c=cap||(P&&P.cap)||{};
   const L=ACC.filter(a=>(a.slot==='back')===!!back&&c[a.slot]===a.id&&(cap||accOn(a)));
   if(!back)L.sort((x,y)=>ACC_FRONT.indexOf(x.slot)-ACC_FRONT.indexOf(y.slot));
-  const s=L.map(a=>a.svg).join('');
-  return s?'<svg class="cacc'+(back?' back':'')+'" viewBox="0 0 702 980" aria-hidden="true">'+s+'</svg>':'';
+  let s=L.map(a=>a.svg).join('');
+  /* v92: peças de trás que também têm uma parte na frente (a gola e o broche da capa) */
+  if(!back)s=ACC.filter(a=>a.slot==='back'&&a.svgFront&&c[a.slot]===a.id&&(cap||accOn(a))).map(a=>a.svgFront).join('')+s;
+  return s?'<svg class="cacc'+(back?' tras':'')+'" viewBox="0 0 702 980" aria-hidden="true">'+s+'</svg>':'';
 }
 /* a Capi está usando algum acessório? */
 function capVestida(){const c=(P&&P.cap)||{};return ACC.some(a=>c[a.slot]===a.id&&accOn(a));}

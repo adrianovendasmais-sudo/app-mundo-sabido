@@ -534,7 +534,8 @@ body.no-anim .rain{display:none}
 .cfig{position:relative;display:block;line-height:0}
 .cfig .mascot{display:block;width:100%;height:auto;position:relative}
 .cfig .cacc{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:411/460;pointer-events:none}
-.cfig .cacc.back{z-index:0}.cfig .mascot{z-index:1}.cfig .cacc:not(.back){z-index:2}
+/* v92: a camada de trás se chama "tras" (a classe "back" é a do botão Voltar, que ganhava fundo branco) */
+.cfig .cacc.tras{z-index:0}.cfig .mascot{z-index:1}.cfig .cacc:not(.tras){z-index:2}
 .cfig.jump{animation:cjump .7s ease!important}
 .hero2>div:first-child,.mcap{position:relative}
 .capi{display:flex;align-items:center;gap:8px;margin-top:10px;min-height:64px}
