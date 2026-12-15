@@ -1503,3 +1503,98 @@ body.mundo .album .stk.on.bau,.stk.on.bau{background:radial-gradient(circle at 3
 .ovl.bau .baubtns{justify-content:center;gap:10px;margin:4px 0 0}
 @media (max-height:700px){.ovl.bau .bauico{font-size:64px}.bauprize.acc .cfig{width:min(36vw,130px)}.bauprize.stk span{font-size:70px}}
 @media (prefers-reduced-motion:reduce){.ovl.bau .baurev{animation:none}}
+
+/* ===== v94: novo visual dos mundos ===== */
+/* cada mundo com sua cor (Relógios, Dinheiro e Formas deixam de repetir a cor de outro mundo) */
+:root[data-skin="mundo"]{--c-relogio:#B86E00;--c-dinheiro:#1E9A57;--c-formas:#D23C7C}
+/* céu, morros e cenário de cada mundo */
+#scene .wp{display:none}
+body.mundo[data-world] #scene .castle{display:none}
+:root[data-skin="mundo"]:not([data-tod="noite"]) body.mundo[data-world="letras"]{--bg-img:linear-gradient(180deg,#8FCBFF 0,#C4DCFF 260px,#EDEFFF 560px,#EDEFFF 100%);--sc-h0:#A9D8C0;--sc-h1:#86CF8E;--sc-h2:#62BC66;--sc-h3:#4CAB4C}
+:root[data-skin="mundo"]:not([data-tod="noite"]) body.mundo[data-world="letras"]::before{background:#8FCBFF}
+body.mundo[data-world="letras"] #scene .wp-letras{display:inline}
+body[data-world="letras"]{--wsky1:#8FCBFF;--wsky2:#C4DCFF;--whill:#86CF8E;--whill2:#62BC66;--wico:"🔤"}
+:root[data-skin="mundo"]:not([data-tod="noite"]) body.mundo[data-world="contas"]{--bg-img:linear-gradient(180deg,#A8E6A1 0,#DDF5C4 260px,#FBFBE6 560px,#FBFBE6 100%);--sc-h0:#C2E59A;--sc-h1:#A6DB6C;--sc-h2:#86C94A;--sc-h3:#6DB43A}
+:root[data-skin="mundo"]:not([data-tod="noite"]) body.mundo[data-world="contas"]::before{background:#A8E6A1}
+body.mundo[data-world="contas"] #scene .wp-contas{display:inline}
+body[data-world="contas"]{--wsky1:#A8E6A1;--wsky2:#DDF5C4;--whill:#A6DB6C;--whill2:#86C94A;--wico:"🔢"}
+:root[data-skin="mundo"]:not([data-tod="noite"]) body.mundo[data-world="puzzle"]{--bg-img:linear-gradient(180deg,#CDA8FF 0,#E4D0FF 260px,#F8F1FF 560px,#F8F1FF 100%);--sc-h0:#C8B3EE;--sc-h1:#B092E3;--sc-h2:#9473D4;--sc-h3:#7C5BC4}
+:root[data-skin="mundo"]:not([data-tod="noite"]) body.mundo[data-world="puzzle"]::before{background:#CDA8FF}
+body.mundo[data-world="puzzle"] #scene .wp-puzzle{display:inline}
+body[data-world="puzzle"]{--wsky1:#CDA8FF;--wsky2:#E4D0FF;--whill:#B092E3;--whill2:#9473D4;--wico:"🧩"}
+:root[data-skin="mundo"]:not([data-tod="noite"]) body.mundo[data-world="ingles"]{--bg-img:linear-gradient(180deg,#FFB27A 0,#FFD7B5 260px,#FFF3E6 560px,#FFF3E6 100%);--sc-h0:#E8D49A;--sc-h1:#D9C06E;--sc-h2:#C5A94E;--sc-h3:#AE913A}
+:root[data-skin="mundo"]:not([data-tod="noite"]) body.mundo[data-world="ingles"]::before{background:#FFB27A}
+body.mundo[data-world="ingles"] #scene .wp-ingles{display:inline}
+body[data-world="ingles"]{--wsky1:#FFB27A;--wsky2:#FFD7B5;--whill:#D9C06E;--whill2:#C5A94E;--wico:"🌎"}
+:root[data-skin="mundo"]:not([data-tod="noite"]) body.mundo[data-world="leitura"]{--bg-img:linear-gradient(180deg,#74D8C8 0,#B9EEE5 260px,#EAFBF7 560px,#EAFBF7 100%);--sc-h0:#9FDCC4;--sc-h1:#74CFA6;--sc-h2:#4DBA88;--sc-h3:#36A372}
+:root[data-skin="mundo"]:not([data-tod="noite"]) body.mundo[data-world="leitura"]::before{background:#74D8C8}
+body.mundo[data-world="leitura"] #scene .wp-leitura{display:inline}
+body[data-world="leitura"]{--wsky1:#74D8C8;--wsky2:#B9EEE5;--whill:#74CFA6;--whill2:#4DBA88;--wico:"📚"}
+:root[data-skin="mundo"]:not([data-tod="noite"]) body.mundo[data-world="mente"]{--bg-img:linear-gradient(180deg,#F2A8D8 0,#F8CDEA 260px,#FFF0F8 560px,#FFF0F8 100%);--sc-h0:#E7B5DA;--sc-h1:#D995C8;--sc-h2:#C676B5;--sc-h3:#AF5D9F}
+:root[data-skin="mundo"]:not([data-tod="noite"]) body.mundo[data-world="mente"]::before{background:#F2A8D8}
+body.mundo[data-world="mente"] #scene .wp-mente{display:inline}
+body[data-world="mente"]{--wsky1:#F2A8D8;--wsky2:#F8CDEA;--whill:#D995C8;--whill2:#C676B5;--wico:"🧠"}
+:root[data-skin="mundo"]:not([data-tod="noite"]) body.mundo[data-world="relogio"]{--bg-img:linear-gradient(180deg,#FFD27A 0,#FFE7B3 260px,#FFF8E6 560px,#FFF8E6 100%);--sc-h0:#B8DE8A;--sc-h1:#96D063;--sc-h2:#76BB45;--sc-h3:#5EA535}
+:root[data-skin="mundo"]:not([data-tod="noite"]) body.mundo[data-world="relogio"]::before{background:#FFD27A}
+body.mundo[data-world="relogio"] #scene .wp-relogio{display:inline}
+body[data-world="relogio"]{--wsky1:#FFD27A;--wsky2:#FFE7B3;--whill:#96D063;--whill2:#76BB45;--wico:"⏰"}
+:root[data-skin="mundo"]:not([data-tod="noite"]) body.mundo[data-world="dinheiro"]{--bg-img:linear-gradient(180deg,#6FDCB0 0,#B5F0D6 260px,#EBFFF5 560px,#EBFFF5 100%);--sc-h0:#8FD9A8;--sc-h1:#5FC98A;--sc-h2:#3DB272;--sc-h3:#28995E}
+:root[data-skin="mundo"]:not([data-tod="noite"]) body.mundo[data-world="dinheiro"]::before{background:#6FDCB0}
+body.mundo[data-world="dinheiro"] #scene .wp-dinheiro{display:inline}
+body[data-world="dinheiro"]{--wsky1:#6FDCB0;--wsky2:#B5F0D6;--whill:#5FC98A;--whill2:#3DB272;--wico:"💰"}
+:root[data-skin="mundo"]:not([data-tod="noite"]) body.mundo[data-world="formas"]{--bg-img:linear-gradient(180deg,#FF9BB5 0,#FFC9D7 260px,#FFF0F4 560px,#FFF0F4 100%);--sc-h0:#F5B8C8;--sc-h1:#EE96AE;--sc-h2:#E27596;--sc-h3:#CC5A7E}
+:root[data-skin="mundo"]:not([data-tod="noite"]) body.mundo[data-world="formas"]::before{background:#FF9BB5}
+body.mundo[data-world="formas"] #scene .wp-formas{display:inline}
+body[data-world="formas"]{--wsky1:#FF9BB5;--wsky2:#FFC9D7;--whill:#EE96AE;--whill2:#E27596;--wico:"🎨"}
+body.mundo[data-world] #scene .wsk{animation:wflut 7s ease-in-out infinite}
+body.mundo[data-world] #scene .wfl{animation:wflut 9s ease-in-out infinite reverse}
+@keyframes wflut{50%{transform:translateY(-6px)}}
+/* faixa da Capi no topo do mundo */
+.wban{position:relative;display:flex;align-items:flex-end;gap:8px;min-height:118px;margin:10px 0 12px;padding:0 6px 0 6px;border-radius:26px;overflow:hidden;border:3px solid #fff;box-shadow:var(--shadow);
+  background:linear-gradient(180deg,var(--wsky1,#8FCBFF),var(--wsky2,#C4DCFF))}
+.wbhill{position:absolute;left:0;right:0;bottom:0;width:100%;height:48px;z-index:0;display:block}
+.wbcap{position:relative;z-index:1;flex:none;width:96px;height:112px;overflow:hidden;align-self:flex-end}
+.wbcap .cfig{width:96px;filter:drop-shadow(0 4px 6px rgba(20,36,107,.18))}
+.wbico{font-size:52px;display:grid;place-items:center;height:100px}
+.wbtxt{position:relative;z-index:1;align-self:center;display:grid;gap:2px;min-width:0;flex:1;background:rgba(255,255,255,.92);border-radius:18px;padding:8px 12px;margin:10px 0 34px;box-shadow:0 4px 10px -6px rgba(20,36,107,.35)}
+.wbtxt::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;background:inherit;transform:translateY(-50%) rotate(45deg)}
+.wbtxt small{font:800 11.5px/1.1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.wbtxt b{font:700 17px/1.2 var(--f-display);color:var(--ink)}
+.wbland{position:relative;z-index:1;flex:none;width:74px;height:95px;align-self:flex-end;margin-bottom:4px}
+@media (max-width:360px){.wbland{display:none}.wbtxt b{font-size:16px}}
+body:not(.no-anim) .wbcap .cfig{animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+/* selo do mundo no círculo da Capi durante o jogo */
+body.mundo[data-world] .capi::after{content:var(--wico);position:absolute;left:46px;top:-6px;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:16px;line-height:1;box-shadow:0 2px 6px rgba(20,36,107,.3);z-index:3;pointer-events:none}
+/* acerto: estrelas voando, brilhos e Capi pulando */
+.wvoa{position:fixed;z-index:59;pointer-events:none;font-style:normal;line-height:1;transform:translate(-50%,-50%)}
+.wvoa{z-index:61;font-size:28px;opacity:0;filter:drop-shadow(0 3px 4px rgba(230,149,0,.45));animation:wvoa 1s cubic-bezier(.45,0,.6,1) forwards}
+@keyframes wvoa{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}55%{opacity:1;transform:translate(calc(-50% + var(--mx)),calc(-50% + var(--my))) scale(1)}100%{opacity:.3;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(.45)}}
+.capi.wyay .cfig{animation:wyay .85s cubic-bezier(.3,1.4,.5,1)!important}
+@keyframes wyay{0%{transform:none}15%{transform:translateY(4px) scale(1.12,.86)}45%{transform:translateY(-26px) scale(.94,1.08) rotate(-10deg)}70%{transform:translateY(0) scale(1.08,.92)}85%{transform:translateY(-6px) rotate(4deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.wvoa{display:none}.capi.wyay .cfig,.wbcap .cfig{animation:none!important}#scene .wsk,#scene .wfl{animation:none!important}}
+body.no-anim .wvoa{display:none}body.no-anim #scene .wsk,body.no-anim #scene .wfl,body.no-anim .capi.wyay .cfig{animation:none!important}
+/* modo noite na leitura das histórias de dormir */
+.hnoiterow{justify-content:center;margin:-4px 0 10px}
+html:has(body.hnoite){background:#0B1030}
+body.hnoite{--bg-img:linear-gradient(180deg,#0B1030 0,#141B45 340px,#1D2456 100%);--ink:#E9E6F5;--muted:#A9B0D6;--surface:#1B2350;--line:#2C3670;--soft:#252E66;background-color:#0F1538!important;background-image:var(--bg-img)!important;color:#E9E6F5}
+body.hnoite::before{background:#0B1030!important}
+body.hnoite #scene{filter:brightness(.25) saturate(.6)}
+body.hnoite.mundo .top::after{background:radial-gradient(circle at 38% 38%,#FFF8E1,#FFE9A8 60%,#F2CF6B);box-shadow:0 0 30px 10px rgba(255,233,168,.22)}
+body.hnoite .top .iconbtn,body.hnoite .top .starpill,body.hnoite .top .brand,body.hnoite .top .chip{filter:brightness(.72) saturate(.8)}
+body.hnoite.scrolled.mundo .top{background:rgba(11,16,48,.8)}
+body.hnoite .back{color:#C9CEF0!important;background:rgba(255,255,255,.08)!important;border-color:transparent!important;box-shadow:none!important}
+body.hnoite .hler .htit{color:#FFE3A3}
+body.hnoite .hpag{background:#182049;border-color:#28316A;box-shadow:0 10px 30px -14px rgba(0,0,0,.6)}
+body.hnoite .htxt{color:#EDE6D6}
+body.hnoite .hfimtag{color:#FFE3A3}
+body.hnoite .hcena:not(.hbg-noite):not(.hbg-espaco){filter:brightness(.6) saturate(.8)}
+body.hnoite .hcena .hcapi2{filter:brightness(.85)}
+body.hnoite .hcena .hheroi small{background:#2C3670;color:#FFE3A3;box-shadow:none}
+body.hnoite .hdots i{background:#2C3670}body.hnoite .hdots i.lido{background:#6B6FA8}body.hnoite .hdots i.on{background:#FFE3A3}
+body.hnoite .hcontrol .btn.primary{--c:#5B4DB5}
+body.hnoite .btn:not(.primary):not(.mission),body.hnoite.mundo .btn:not(.primary):not(.mission),body.hnoite .iconbtn,body.hnoite .chip{background:#232C62!important;border-color:#2F3A7A!important;color:#E6E9FF!important;box-shadow:0 4px 0 #141A40!important}
+body.hnoite .iconbtn:disabled{opacity:.35}
+body.hnoite .xp{background:#1B2350;border-color:#28316A;color:#E9E6F5}body.hnoite .hshare .hlab{color:#FFE3A3}
+body.hnoite .bnav{background:rgba(18,24,62,.94)!important;border-color:rgba(255,255,255,.08)!important;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)!important}
+body.hnoite .bnav.pill .bglide{background:#3E3A92!important;box-shadow:none!important}
+body.hnoite .bnav button{color:#9EA6D6!important}body.hnoite .bnav button[aria-current="page"]{color:#FFE3A3!important}
