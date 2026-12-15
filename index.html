@@ -27,5 +27,6 @@
 <div id="app"></div>
 <noscript><p style="padding:24px">Ative o JavaScript para usar o aplicativo.</p></noscript>
 
+<script>/* SÓ PRÉVIA: ?demo=1 cria a aluna Ana com a versão completa por 6 horas, só no endereço da prévia */(function(){try{if(!/^mundos-v94\./.test(location.hostname))return;var q=new URLSearchParams(location.search);if(!q.get('demo'))return;var now=Date.now();var p={id:'pdemo',name:'Ana',birth:'2019-03-01',skin:'mundo',stars:12,rounds:{letras:3},day:{d:'',m:{}},log:[],sessions:[],prefs:{pv:2},stick:[],cap:{eyes:'',neck:'',ear:'',back:''},onb:1,histo:{ult:null,lista:[{id:'h1',s:5,n:'Ana',g:'a',a:6,t:'dino',d:'2026-12-14'}]}};localStorage.setItem('ferias-sabidas-v1',JSON.stringify({cur:'pdemo',profiles:[p],privOk:4,lic:{ok:1,chk:now,exp:now+6*36e5,plano:'demo'}}));history.replaceState(null,'',location.pathname);}catch(e){}})();</script>
 <script src="app.js"></script>
 <script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
